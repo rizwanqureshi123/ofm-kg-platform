@@ -3,122 +3,464 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>PRISM-Ovary V2 — Structured 3-Stage Blinded Expert Evaluation Portal</title>
+<title>PRISM-Ovary — Blinded 3-Stage Expert Histopathological &amp; Multimodal Assessment</title>
 <style>
   :root {
-    --bg: #f8fafc; --card: #ffffff; --ink: #0f172a; --muted: #475569; --border: #e2e8f0;
-    --teal: #0d9488; --teal-soft: #f0fdfa; --indigo: #4338ca; --indigo-soft: #eef2ff;
-    --purple: #7c3aed; --purple-soft: #f5f3ff; --rose: #e11d48; --rose-soft: #fff1f2;
-    --amber: #d97706; --amber-soft: #fffbeb; --sky: #0284c7; --sky-soft: #f0f9ff;
-    --emerald: #059669; --emerald-soft: #ecfdf5;
+    --bg: #f8fafc;
+    --card: #ffffff;
+    --ink: #0f172a;
+    --muted: #475569;
+    --border: #e2e8f0;
+    --teal: #0d9488;
+    --teal-soft: #f0fdfa;
+    --indigo: #4338ca;
+    --indigo-soft: #eef2ff;
+    --purple: #7c3aed;
+    --purple-soft: #f5f3ff;
+    --rose: #e11d48;
+    --rose-soft: #fff1f2;
+    --amber: #b45309;
+    --amber-soft: #fffbeb;
+    --sky: #0284c7;
+    --sky-soft: #f0f9ff;
+    --emerald: #059669;
+    --emerald-soft: #ecfdf5;
   }
   * { box-sizing: border-box; }
-  body { margin:0; font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Inter,sans-serif; background:var(--bg); color:var(--ink); line-height:1.5; }
-  header { background:linear-gradient(135deg,#0f172a 0%,#1e293b 58%,#134e4a 100%); color:#fff; padding:16px 22px 14px; position:sticky; top:0; z-index:40; box-shadow:0 4px 18px rgba(15,23,42,0.18); }
-  .header-inner { max-width:1360px; margin:0 auto; display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:10px; }
-  .brand h1 { margin:0; font-size:1.18rem; font-weight:750; }
-  .brand p { margin:2px 0 0; font-size:0.81rem; color:#cbd5e1; }
-  .toolbar { display:flex; flex-wrap:wrap; align-items:center; gap:7px; }
-  .toolbar select, .toolbar button, .toolbar a.btn { font-size:0.8rem; font-weight:600; padding:6px 11px; border-radius:8px; border:1px solid rgba(255,255,255,0.22); text-decoration:none; cursor:pointer; transition:0.15s; }
-  .toolbar select { background:rgba(255,255,255,0.14); color:#fff; }
-  .toolbar select option { color:#0f172a; }
-  .btn-kg { background:#14b8a6; color:#042f2e !important; border-color:#2dd4bf !important; }
-  .btn-export { background:#6366f1; color:#fff; border-color:#818cf8 !important; }
-  .btn-ghost { background:rgba(255,255,255,0.1); color:#fff; }
-  .tabs-bar { background:#fff; border-bottom:1px solid var(--border); padding:0 22px; }
-  .tabs-inner { max-width:1360px; margin:0 auto; display:flex; flex-wrap:wrap; gap:4px; align-items:center; justify-content:space-between; }
-  .tabs { display:flex; flex-wrap:wrap; gap:3px; }
-  .tab-btn { border:none; background:transparent; padding:12px 14px; font-size:0.84rem; font-weight:650; color:var(--muted); cursor:pointer; border-bottom:3px solid transparent; transition:0.15s; }
-  .tab-btn:hover { color:var(--ink); }
-  .tab-btn.active { color:var(--teal); border-bottom-color:var(--teal); }
-  .progress-pill { font-size:0.77rem; font-weight:650; color:var(--teal); background:var(--teal-soft); border:1px solid #99f6e4; padding:4px 10px; border-radius:999px; margin:6px 0; }
-  main { max-width:1360px; margin:18px auto 64px; padding:0 20px; }
-  .panel { display:none; }
-  .panel.active { display:block; }
-  .callout { background:#fff; border:1px solid var(--border); border-left:5px solid var(--teal); border-radius:10px; padding:14px 18px; margin-bottom:16px; box-shadow:0 1px 3px rgba(15,23,42,0.04); }
-  .callout h2 { margin:0 0 5px; font-size:1.02rem; }
-  .callout p { margin:0; color:var(--muted); font-size:0.87rem; }
-  .stage-flow { display:grid; grid-template-columns:repeat(3,1fr); gap:10px; margin-bottom:16px; }
-  @media(max-width:820px){ .stage-flow { grid-template-columns:1fr; } }
-  .stage-pill { background:#fff; border:1px solid var(--border); border-radius:10px; padding:11px 14px; font-size:0.81rem; }
-  .stage-pill strong { display:block; font-size:0.86rem; margin-bottom:2px; }
-  .st1 { border-top:4px solid var(--indigo); }
-  .st2 { border-top:4px solid var(--teal); }
-  .st3 { border-top:4px solid var(--purple); }
-  .filter-bar { display:flex; flex-wrap:wrap; gap:8px; align-items:center; justify-content:space-between; margin-bottom:14px; background:#fff; padding:11px 15px; border-radius:10px; border:1px solid var(--border); }
-  .filter-pills { display:flex; flex-wrap:wrap; gap:6px; }
-  .f-pill { font-size:0.78rem; font-weight:650; padding:5px 11px; border-radius:999px; border:1px solid var(--border); background:#f8fafc; color:var(--muted); cursor:pointer; }
-  .f-pill.active { background:#0f172a; color:#fff; border-color:#0f172a; }
-  .niche-card { background:#fff; border:1px solid var(--border); border-radius:12px; padding:16px 18px; margin-bottom:18px; box-shadow:0 2px 6px rgba(15,23,42,0.04); }
-  .niche-card.stage-1 { border-left:5px solid var(--indigo); }
-  .niche-card.stage-2 { border-left:5px solid var(--teal); }
-  .niche-card.stage-3 { border-left:5px solid var(--emerald); }
-  .niche-header { display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:8px; margin-bottom:10px; }
-  .niche-id { font-size:1rem; font-weight:800; padding:3px 10px; border-radius:8px; background:#0f172a; color:#fff; }
-  .stage-badge { font-size:0.73rem; font-weight:750; padding:3px 9px; border-radius:999px; }
-  .sb-1 { background:var(--indigo-soft); color:var(--indigo); }
-  .sb-2 { background:var(--teal-soft); color:var(--teal); }
-  .sb-3 { background:var(--emerald-soft); color:var(--emerald); }
-  .prov-tag { display:inline-block; font-size:0.66rem; font-weight:800; letter-spacing:0.04em; text-transform:uppercase; padding:2px 6px; border-radius:4px; margin-right:5px; vertical-align:middle; }
-  .prov-annot { background:#dcfce7; color:#166534; }
-  .prov-spatial { background:#ede9fe; color:#5b21b6; }
-  .prov-bulk { background:#dbeafe; color:#1e40af; }
-  .prov-note { background:#fef3c7; color:#92400e; }
-  .prov-comp { background:#f1f5f9; color:#334155; }
-  .prov-pred { background:#ffe4e6; color:#9f1239; }
-  .prov-kg { background:#e0e7ff; color:#3730a3; }
-  .he-strip-wrap { background:#f8fafc; border:1px solid var(--border); border-radius:10px; padding:8px; margin:8px 0 10px; cursor:zoom-in; position:relative; }
-  .he-strip-wrap img { width:100%; height:auto; display:block; border-radius:6px; }
-  .zoom-hint { position:absolute; right:12px; bottom:10px; background:rgba(15,23,42,0.8); color:#fff; font-size:0.71rem; font-weight:600; padding:3px 8px; border-radius:6px; pointer-events:none; }
-  .q-section { background:#f8fafc; border:1px solid var(--border); border-radius:10px; padding:12px 14px; margin-top:10px; }
-  .q-section.locked { background:#f1f5f9; opacity:0.92; }
-  .q-title { font-size:0.82rem; font-weight:750; color:var(--ink); margin-bottom:8px; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:6px; }
-  .q-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(230px,1fr)); gap:10px; }
-  .q-field label { display:block; font-size:0.73rem; font-weight:650; color:var(--muted); margin-bottom:3px; }
-  .q-field select, .q-field input, .q-field textarea { width:100%; padding:6px 9px; border-radius:7px; border:1px solid #cbd5e1; font-size:0.81rem; font-family:inherit; background:#fff; }
-  .q-field select:disabled, .q-field input:disabled { background:#e2e8f0; color:#334155; cursor:not-allowed; }
-  .cb-grid { display:flex; flex-wrap:wrap; gap:6px; margin-top:4px; }
-  .cb-chip { display:inline-flex; align-items:center; gap:4px; background:#fff; border:1px solid #cbd5e1; border-radius:6px; padding:3px 8px; font-size:0.75rem; cursor:pointer; }
-  .btn-lock { background:#0f172a; color:#fff; border:none; border-radius:8px; padding:8px 14px; font-size:0.8rem; font-weight:700; cursor:pointer; margin-top:10px; }
-  .btn-lock:hover { background:#1e293b; }
-  .btn-lock.teal { background:var(--teal); }
-  .btn-lock.purple { background:var(--purple); }
-  .btn-sm { padding:5px 9px; font-size:0.74rem; border-radius:6px; border:1px solid var(--border); background:#fff; color:var(--muted); cursor:pointer; font-weight:650; }
-  .btn-sm.active-confirm { background:var(--emerald); color:#fff; border-color:var(--emerald); }
-  .btn-sm.active-rename { background:var(--amber); color:#fff; border-color:var(--amber); }
-  .btn-sm.active-flag { background:var(--rose); color:#fff; border-color:var(--rose); }
-  .metrics-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(215px,1fr)); gap:9px; margin:10px 0; }
-  .metric-box { background:#fff; border:1px solid var(--border); border-radius:8px; padding:8px 10px; font-size:0.8rem; }
-  .metric-box .label { font-size:0.69rem; font-weight:750; text-transform:uppercase; color:var(--muted); margin-bottom:4px; }
-  .chip { display:inline-block; font-size:0.74rem; font-weight:650; padding:2px 7px; border-radius:6px; margin:2px 4px 2px 0; background:#e2e8f0; color:#0f172a; }
-  .chip-alana { background:#dcfce7; color:#166534; }
-  .chip-xenium { background:#ede9fe; color:#5b21b6; }
-  .chip-rna-up { background:#fee2e2; color:#991b1b; }
-  .chip-rna-dn { background:#dbeafe; color:#1e40af; }
-  .chip-note { background:#fef3c7; color:#92400e; }
-  .caveat-box { background:var(--amber-soft); border:1px solid #fcd34d; color:#92400e; border-radius:8px; padding:8px 12px; font-size:0.81rem; margin:8px 0; }
-  .pq-card { background:#fff; border:1px solid var(--border); border-top:4px solid var(--purple); border-radius:12px; padding:16px 18px; margin-bottom:16px; }
-  .pq-card h3 { margin:0 0 6px; font-size:1rem; }
-  .assay-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(310px,1fr)); gap:14px; margin:14px 0 22px; }
-  .assay-card { background:#fff; border:1px solid var(--border); border-top:4px solid var(--teal); border-radius:11px; padding:15px; display:flex; flex-direction:column; justify-content:space-between; }
-  .assay-targets { font-family:ui-monospace,SFMono-Regular,Menlo,monospace; font-size:0.78rem; background:#f8fafc; border:1px solid var(--border); padding:7px 9px; border-radius:7px; margin:7px 0; font-weight:600; }
-  table.data-table { width:100%; border-collapse:collapse; background:#fff; border:1px solid var(--border); border-radius:10px; overflow:hidden; font-size:0.81rem; }
-  table.data-table th, table.data-table td { padding:8px 10px; border-bottom:1px solid var(--border); text-align:left; }
-  table.data-table th { background:#f1f5f9; font-size:0.73rem; text-transform:uppercase; color:var(--muted); }
-  table.hm-table { border-collapse:collapse; font-size:0.71rem; width:100%; }
-  table.hm-table th, table.hm-table td { border:1px solid #e2e8f0; text-align:center; padding:5px 4px; }
-  table.hm-table th { background:#f1f5f9; font-weight:750; }
-  .kpi-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(175px,1fr)); gap:10px; margin-bottom:16px; }
-  .kpi { background:#fff; border:1px solid var(--border); border-radius:10px; padding:12px 14px; }
-  .kpi .v { font-size:1.35rem; font-weight:800; color:var(--teal); }
-  .kpi .l { font-size:0.73rem; color:var(--muted); font-weight:650; }
-  .fig-card { background:#fff; border:1px solid var(--border); border-radius:12px; padding:15px; margin-bottom:16px; }
-  .fig-card img { width:100%; max-height:600px; object-fit:contain; border-radius:8px; border:1px solid var(--border); cursor:zoom-in; }
-  .lightbox { position:fixed; inset:0; background:rgba(15,23,42,0.92); display:none; align-items:center; justify-content:center; z-index:100; padding:20px; cursor:zoom-out; }
-  .lightbox.open { display:flex; }
-  .lightbox img { max-width:96vw; max-height:92vh; border-radius:8px; background:#fff; }
-  .toast { position:fixed; bottom:24px; right:24px; background:#0f172a; color:#fff; padding:10px 16px; border-radius:10px; font-size:0.84rem; font-weight:600; opacity:0; transform:translateY(10px); transition:0.2s; pointer-events:none; z-index:120; }
-  .toast.show { opacity:1; transform:translateY(0); }
+  body {
+    margin: 0;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+    background: var(--bg);
+    color: var(--ink);
+    line-height: 1.5;
+  }
+  header {
+    background: linear-gradient(135deg, #0f172a 0%, #1e293b 55%, #134e4a 100%);
+    color: #fff;
+    padding: 18px 24px 14px;
+    position: sticky;
+    top: 0;
+    z-index: 40;
+    box-shadow: 0 4px 16px rgba(15,23,42,0.18);
+  }
+  .header-inner {
+    max-width: 1320px;
+    margin: 0 auto;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+  }
+  .brand h1 { margin: 0; font-size: 1.18rem; font-weight: 750; }
+  .brand p { margin: 2px 0 0; font-size: 0.82rem; color: #cbd5e1; }
+  .toolbar { display: flex; flex-wrap: wrap; align-items: center; gap: 7px; }
+  .toolbar select, .toolbar input.rev-other, .toolbar button, .toolbar a.btn {
+    font-size: 0.8rem;
+    font-weight: 600;
+    padding: 6px 11px;
+    border-radius: 7px;
+    border: 1px solid rgba(255,255,255,0.22);
+    text-decoration: none;
+    cursor: pointer;
+  }
+  .toolbar select { background: rgba(255,255,255,0.12); color: #fff; }
+  .toolbar select option { color: #0f172a; }
+  .btn-primary { background: #14b8a6; color: #042f2e !important; border-color: #2dd4bf !important; }
+  .btn-indigo { background: #6366f1; color: #fff; border-color: #818cf8 !important; }
+  .btn-ghost { background: rgba(255,255,255,0.1); color: #fff; }
+  .btn-ghost:hover { background: rgba(255,255,255,0.2); }
+
+  /* Sequential 3-Stage Stepper Bar */
+  .stepper-bar {
+    background: #fff;
+    border-bottom: 1px solid var(--border);
+    padding: 0 24px;
+  }
+  .stepper-inner {
+    max-width: 1320px;
+    margin: 0 auto;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+  }
+  .stage-tabs { display: flex; flex-wrap: wrap; gap: 4px; }
+  .stage-btn {
+    border: none;
+    background: transparent;
+    padding: 13px 16px;
+    font-size: 0.86rem;
+    font-weight: 650;
+    color: var(--muted);
+    cursor: pointer;
+    border-bottom: 3px solid transparent;
+    display: flex;
+    align-items: center;
+    gap: 7px;
+  }
+  .stage-btn.active { color: var(--teal); border-bottom-color: var(--teal); }
+  .stage-btn.locked { opacity: 0.55; }
+  .step-num {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 20px;
+    height: 20px;
+    border-radius: 50%;
+    font-size: 0.72rem;
+    font-weight: 800;
+    background: #e2e8f0;
+    color: #334155;
+  }
+  .stage-btn.active .step-num { background: var(--teal); color: #fff; }
+  .stage-btn.done .step-num { background: var(--emerald); color: #fff; }
+  .status-pill {
+    font-size: 0.78rem;
+    font-weight: 700;
+    padding: 5px 11px;
+    border-radius: 999px;
+    background: var(--teal-soft);
+    color: var(--teal);
+    border: 1px solid #99f6e4;
+  }
+  .status-pill.warn { background: var(--amber-soft); color: var(--amber); border-color: #fcd34d; }
+
+  main { max-width: 1320px; margin: 20px auto 72px; padding: 0 20px; }
+  .stage-panel { display: none; }
+  .stage-panel.active { display: block; }
+
+  .callout {
+    background: #fff;
+    border: 1px solid var(--border);
+    border-left: 5px solid var(--teal);
+    border-radius: 10px;
+    padding: 15px 19px;
+    margin-bottom: 18px;
+  }
+  .callout h2 { margin: 0 0 5px; font-size: 1.05rem; }
+  .callout p { margin: 0; color: var(--muted); font-size: 0.89rem; }
+  .callout-actions {
+    margin-top: 12px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px;
+  }
+  .lock-btn {
+    background: var(--emerald);
+    color: #fff;
+    border: none;
+    padding: 9px 16px;
+    border-radius: 8px;
+    font-size: 0.86rem;
+    font-weight: 700;
+    cursor: pointer;
+  }
+  .lock-btn:hover { background: #047857; }
+  .lock-btn:disabled { background: #94a3b8; cursor: not-allowed; }
+  .bypass-link {
+    background: transparent;
+    border: 1px dashed #94a3b8;
+    color: #475569;
+    padding: 7px 12px;
+    border-radius: 8px;
+    font-size: 0.78rem;
+    font-weight: 600;
+    cursor: pointer;
+  }
+
+  /* Cards */
+  .card {
+    background: #fff;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 17px;
+    margin-bottom: 18px;
+    box-shadow: 0 1px 4px rgba(15,23,42,0.04);
+  }
+  .card.completed { border-left: 5px solid var(--emerald); }
+  .card-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    margin-bottom: 10px;
+  }
+  .badge-id {
+    font-size: 0.96rem;
+    font-weight: 800;
+    padding: 3px 10px;
+    border-radius: 7px;
+    background: #0f172a;
+    color: #fff;
+  }
+  .tag {
+    display: inline-block;
+    font-size: 0.72rem;
+    font-weight: 750;
+    padding: 3px 8px;
+    border-radius: 999px;
+    text-transform: uppercase;
+    letter-spacing: 0.03em;
+  }
+  .tag-purple { background: var(--purple-soft); color: var(--purple); }
+  .tag-rose { background: var(--rose-soft); color: var(--rose); }
+  .tag-sky { background: var(--sky-soft); color: var(--sky); }
+  .tag-amber { background: var(--amber-soft); color: var(--amber); }
+  .tag-slate { background: #f1f5f9; color: #334155; }
+  .tag-green { background: var(--emerald-soft); color: var(--emerald); }
+
+  .he-wrap {
+    background: #f8fafc;
+    border: 1px solid var(--border);
+    border-radius: 9px;
+    padding: 7px;
+    margin: 8px 0 12px;
+    cursor: zoom-in;
+    position: relative;
+  }
+  .he-wrap img { width: 100%; height: auto; display: block; border-radius: 5px; }
+  .zoom-pill {
+    position: absolute;
+    right: 12px;
+    bottom: 11px;
+    background: rgba(15,23,42,0.78);
+    color: #fff;
+    font-size: 0.71rem;
+    font-weight: 600;
+    padding: 3px 8px;
+    border-radius: 6px;
+    pointer-events: none;
+  }
+
+  /* Structured Scientific Form Grid */
+  .form-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+    gap: 10px;
+  }
+  .field {
+    background: #f8fafc;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 9px 11px;
+  }
+  .field.wide { grid-column: span 2; }
+  @media (max-width: 780px) { .field.wide { grid-column: span 1; } }
+  .field label.flbl {
+    display: block;
+    font-size: 0.73rem;
+    font-weight: 750;
+    text-transform: uppercase;
+    letter-spacing: 0.03em;
+    color: var(--muted);
+    margin-bottom: 5px;
+  }
+  .field select, .field input[type="text"], .field textarea {
+    width: 100%;
+    padding: 6px 8px;
+    border-radius: 6px;
+    border: 1px solid #cbd5e1;
+    font-size: 0.83rem;
+    font-family: inherit;
+    background: #fff;
+  }
+  .field select:disabled, .field input:disabled, .field textarea:disabled {
+    background: #f1f5f9;
+    color: #334155;
+  }
+  .pill-row { display: flex; flex-wrap: wrap; gap: 5px; }
+  .opt-btn {
+    font-size: 0.76rem;
+    font-weight: 650;
+    padding: 4px 9px;
+    border-radius: 6px;
+    border: 1px solid #cbd5e1;
+    background: #fff;
+    color: #334155;
+    cursor: pointer;
+  }
+  .opt-btn.sel { background: #0f172a; color: #fff; border-color: #0f172a; }
+  .opt-btn.sel-green { background: var(--emerald); color: #fff; border-color: var(--emerald); }
+  .opt-btn.sel-amber { background: #d97706; color: #fff; border-color: #d97706; }
+  .opt-btn.sel-rose { background: var(--rose); color: #fff; border-color: var(--rose); }
+  .opt-btn:disabled { cursor: not-allowed; opacity: 0.85; }
+
+  .cell-checks {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 5px;
+  }
+  .cell-chk {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    font-size: 0.75rem;
+    padding: 3px 7px;
+    border-radius: 6px;
+    background: #fff;
+    border: 1px solid #cbd5e1;
+    cursor: pointer;
+  }
+
+  /* Provenance-separated multimodal evidence boxes */
+  .ev-legend {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 14px;
+    padding: 10px 14px;
+    background: #fff;
+    border: 1px solid var(--border);
+    border-radius: 9px;
+    font-size: 0.77rem;
+    align-items: center;
+  }
+  .ev-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 9px;
+    margin: 10px 0 12px;
+  }
+  .ev-box {
+    border-radius: 8px;
+    padding: 9px 11px;
+    font-size: 0.81rem;
+    border: 1px solid var(--border);
+  }
+  .ev-polygon { background: #f0fdf4; border-color: #bbf7d0; }
+  .ev-xenium { background: #f5f3ff; border-color: #ddd6fe; }
+  .ev-bulkrna { background: #eff6ff; border-color: #bfdbfe; }
+  .ev-notes { background: #fffbeb; border-color: #fde68a; }
+  .ev-sp { background: #f8fafc; border-color: #cbd5e1; }
+  .ev-box .ev-tag {
+    font-size: 0.68rem;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    margin-bottom: 4px;
+    display: block;
+  }
+  .chip {
+    display: inline-block;
+    font-size: 0.74rem;
+    font-weight: 650;
+    padding: 2px 6px;
+    border-radius: 5px;
+    margin: 2px 3px 2px 0;
+    background: rgba(15,23,42,0.08);
+  }
+  .caveat-box {
+    background: #fffbeb;
+    border: 1px solid #fcd34d;
+    color: #92400e;
+    border-radius: 8px;
+    padding: 8px 11px;
+    font-size: 0.81rem;
+    margin-bottom: 10px;
+  }
+
+  .summary-strip {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    gap: 10px;
+    margin-bottom: 18px;
+  }
+  .stat-tile {
+    background: #fff;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 11px 14px;
+    text-align: center;
+  }
+  .stat-tile .num { font-size: 1.35rem; font-weight: 800; color: var(--teal); }
+  .stat-tile .lbl { font-size: 0.74rem; color: var(--muted); font-weight: 600; }
+
+  .challenge-card {
+    background: #fff;
+    border: 1px solid var(--border);
+    border-top: 4px solid var(--indigo);
+    border-radius: 12px;
+    padding: 18px;
+    margin-bottom: 18px;
+  }
+  .challenge-card h3 { margin: 0 0 6px; font-size: 1.02rem; }
+  .challenge-q {
+    background: var(--indigo-soft);
+    border-left: 4px solid var(--indigo);
+    padding: 10px 13px;
+    border-radius: 7px;
+    font-size: 0.89rem;
+    font-weight: 650;
+    color: #1e1b4b;
+    margin: 8px 0 12px;
+  }
+
+  .fig-box {
+    background: #fff;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 15px;
+    margin-bottom: 16px;
+  }
+  .fig-box img {
+    width: 100%;
+    max-height: 600px;
+    object-fit: contain;
+    cursor: zoom-in;
+    border: 1px solid var(--border);
+    border-radius: 7px;
+    background: #fff;
+  }
+
+  table.lr-table {
+    width: 100%;
+    border-collapse: collapse;
+    background: #fff;
+    border: 1px solid var(--border);
+    font-size: 0.83rem;
+    margin-bottom: 18px;
+  }
+  table.lr-table th, table.lr-table td {
+    padding: 9px 11px;
+    border-bottom: 1px solid var(--border);
+    text-align: left;
+  }
+  table.lr-table th { background: #f1f5f9; font-size: 0.74rem; text-transform: uppercase; }
+
+  .lightbox {
+    position: fixed;
+    inset: 0;
+    background: rgba(15,23,42,0.92);
+    display: none;
+    align-items: center;
+    justify-content: center;
+    z-index: 100;
+    padding: 18px;
+    cursor: zoom-out;
+  }
+  .lightbox.open { display: flex; }
+  .lightbox img { max-width: 96vw; max-height: 92vh; border-radius: 8px; background: #fff; }
+  .toast {
+    position: fixed;
+    bottom: 22px;
+    right: 22px;
+    background: #0f172a;
+    color: #fff;
+    padding: 10px 15px;
+    border-radius: 9px;
+    font-size: 0.84rem;
+    font-weight: 600;
+    opacity: 0;
+    transform: translateY(10px);
+    transition: all 0.2s;
+    pointer-events: none;
+    z-index: 120;
+  }
+  .toast.show { opacity: 1; transform: translateY(0); }
 </style>
 </head>
 <body>
@@ -126,834 +468,770 @@
 <header>
   <div class="header-inner">
     <div class="brand">
-      <h1>PRISM-Ovary V2 &middot; Structured 3-Stage Blinded Expert Evaluation Portal</h1>
-      <p>Independent Ovarian Niche Interpretation (P00&ndash;P13 Multiscale &amp; S00&ndash;S13 Single-Scale) &middot; Provenance-Separated Evidence &middot; Quantitative Agreement</p>
+      <h1>PRISM-Ovary &middot; Blinded 3-Stage Expert Histopathological &amp; Multimodal Assessment</h1>
+      <p>Sequential protocol for independent biological interpretation of the 14 multiscale pyramid ovarian compartments (P00&ndash;P13)</p>
     </div>
     <div class="toolbar">
-      <select id="reviewerSelect" title="Reviewer Name">
-        <option value="David Pepin">Reviewer: David Pepin</option>
-        <option value="Alana Mermin-Bunnell">Reviewer: Alana Mermin-Bunnell</option>
-        <option value="External Blinded Pathologist">Reviewer: External Blinded Pathologist</option>
+      <select id="reviewerSelect" title="Reviewer">
+        <option value="David Pepin">Reviewer: David Pepin (Independent Biologist)</option>
+        <option value="Alana Mermin-Bunnell">Reviewer: Alana Mermin-Bunnell (Expert Annotator)</option>
+        <option value="External Pathologist">Reviewer: Independent Ovarian Pathologist</option>
         <option value="Frida Polli">Reviewer: Frida Polli</option>
       </select>
-      <a class="btn btn-kg" href="./index.html" target="_blank" rel="noopener">OFM-KG v1.1 Explorer &rarr;</a>
-      <button class="btn-export" onclick="copySlackSummary()">Copy Structured Summary</button>
+      <button class="btn-indigo" onclick="copySlackSummary()">Copy Summary</button>
+      <button class="btn-ghost" onclick="downloadCSV()">Export CSV (&kappa;-ready)</button>
       <button class="btn-ghost" onclick="downloadJSON()">Export JSON</button>
     </div>
   </div>
 </header>
 
-<div class="tabs-bar">
-  <div class="tabs-inner">
-    <div class="tabs">
-      <button class="tab-btn active" onclick="switchTab('tab-blind', this)">1. Blinded 3-Stage Niche Review (Start Here)</button>
-      <button class="tab-btn" onclick="switchTab('tab-priority', this)">2. Four Key Biological Questions &amp; Validation Priorities</button>
-      <button class="tab-btn" onclick="switchTab('tab-corresp', this)">3. S00&ndash;S13 vs. P00&ndash;P13 Correspondence &amp; Figures</button>
-      <button class="tab-btn" onclick="switchTab('tab-kg', this)">4. OFM-KG v1.1 Claims &amp; Novel L&ndash;R</button>
-      <button class="tab-btn" onclick="switchTab('tab-metrics', this)">5. Manuscript Metrics &amp; Cohen's &kappa;</button>
+<div class="stepper-bar">
+  <div class="stepper-inner">
+    <div class="stage-tabs">
+      <button class="stage-btn active" id="btnStage1" onclick="goStage(1)">
+        <span class="step-num">1</span> Stage 1: Blinded H&amp;E Review
+      </button>
+      <button class="stage-btn locked" id="btnStage2" onclick="goStage(2)">
+        <span class="step-num">2</span> Stage 2: Multimodal Evidence Reveal
+      </button>
+      <button class="stage-btn locked" id="btnStage3" onclick="goStage(3)">
+        <span class="step-num">3</span> Stage 3: Hypotheses, S&harr;P Matrix &amp; KG Audit
+      </button>
     </div>
-    <div class="progress-pill" id="progressPill">0 Stage-1 Locked &middot; 0 Completed</div>
+    <div class="status-pill" id="stageStatusPill">Stage 1 Blinded &middot; 0 / 14 Completed</div>
   </div>
 </div>
 
 <main>
-  <!-- TAB 1: TRUE 3-STAGE SEQUENTIAL BLINDED REVIEW (ZERO SPOILERS ON ENTRY!) -->
-  <section id="tab-blind" class="panel active">
+  <!-- ==================== STAGE 1: STRICTLY BLINDED H&E ==================== -->
+  <section id="stage1" class="stage-panel active">
     <div class="callout">
-      <h2>Protocol: Three-Stage Sequential Blinded Evaluation</h2>
-      <p>To prevent confirmation bias, each tissue niche opens in <strong>Stage 1 (Blinded H&amp;E Only)</strong> with computational labels, age statistics, and proposed hypotheses hidden. Record and <strong>lock</strong> your independent anatomical interpretation first; Stage 2 then reveals provenance-tagged molecular and annotation evidence, and Stage 3 reveals computational hypotheses so we can quantify how multimodal evidence refines or challenges initial histology impressions. <em>(Methodological note: Because Alana provided the training polygon annotations, her review serves as expert biological interpretation; adding an external blinded ovarian pathologist provides independent validation.)</em></p>
-    </div>
-
-    <div class="stage-flow">
-      <div class="stage-pill st1"><strong>Stage 1 &mdash; Blinded H&amp;E Review</strong>Inspect representative H&amp;E tiles only. Record dominant/secondary anatomy, cell populations, coherence, artifact risk, confidence (1&ndash;5), and alternatives. Lock timestamped snapshot.</div>
-      <div class="stage-pill st2"><strong>Stage 2 &mdash; Reveal Complementary Evidence</strong>Inspect separately labeled annotation enrichments, measured spatial RNA, bulk RNA correlations, and pathology notes. Record agreement and whether interpretation changed.</div>
-      <div class="stage-pill st3"><strong>Stage 3 &mdash; Computational Hypotheses</strong>Review proposed computational identity, age-associated pattern, and targeted biological questions. Score biological plausibility (1&ndash;5) and suggest resolving assays.</div>
-    </div>
-
-    <div class="filter-bar">
-      <div class="filter-pills" id="dictSwitch">
-        <button class="f-pill active" onclick="switchDict('P', this)">Primary: Multiscale Pyramid (P00&ndash;P13)</button>
-        <button class="f-pill" onclick="switchDict('S', this)">Single-Scale 5-Donor H&amp;E Atlas (S00&ndash;S13)</button>
-      </div>
-      <div class="filter-pills" id="stageFilter">
-        <button class="f-pill active" onclick="setStageFilter('ALL', this)">All 14</button>
-        <button class="f-pill" onclick="setStageFilter('PRIORITY', this)">Priority 5 (P11/P13/P00/P01/P05)</button>
-        <button class="f-pill" onclick="setStageFilter('PENDING', this)">Stage 1 Pending</button>
-        <button class="f-pill" onclick="setStageFilter('DONE', this)">Stage 3 Completed</button>
+      <h2>Stage 1 &mdash; Strictly Blinded Histopathological Review (H&amp;E Only)</h2>
+      <p>To prevent confirmation bias, <strong>all computational niche identifiers, donor ages, age trends, gene correlations, and working hypotheses are hidden</strong> during Stage 1. The 14 multiscale ovarian compartments are shown in randomized order (<code>Compartment 01</code>&ndash;<code>14</code>) using 5 representative H&amp;E tiles (<code>221&times;221 &mu;m</code>) from 5 distinct adult GTEx donors. Please record your independent anatomical interpretation, confidence, and any concern about mixed structures or processing artifacts, then click <strong>Lock Stage 1 Responses</strong> to unlock Stage 2 multimodal evidence.</p>
+      <div class="callout-actions">
+        <button class="lock-btn" id="lockStage1Btn" onclick="lockStage1()">Lock Stage 1 Blinded Responses &amp; Unlock Stage 2</button>
+        <button class="bypass-link" id="previewBypassBtn" onclick="enableUnblindedPreview()">Co-author quick preview of Stages 2&ndash;3 (logged as unblinded)</button>
       </div>
     </div>
 
-    <div id="blindCardsContainer"></div>
-  </section>
+    <div id="stage1Container"></div>
 
-  <!-- TAB 2: FOUR KEY BIOLOGICAL QUESTIONS & PROPOSED VALIDATION PRIORITIES -->
-  <section id="tab-priority" class="panel">
-    <div class="callout" style="border-left-color:var(--purple);">
-      <h2>Four Priority Biological Questions (Review After Completing Stage 1 Blinded H&amp;E Assessment)</h2>
-      <p>These four targeted questions directly address the central biological interpretations and reviewer concerns in Manuscript V2. Please challenge any interpretation where a compartment may represent a mixture of anatomical structures or anatomical sampling differences.</p>
-    </div>
-
-    <div class="pq-card">
-      <span class="prov-tag prov-comp">Primary Novel Finding &middot; P11</span>
-      <h3>1. P11 &mdash; Candidate Within-Niche Remodeling vs. Sub-Structure Mixture</h3>
-      <p style="font-size:0.86rem;color:var(--muted);margin:0 0 8px;">P11 maintains relatively stable macro slide fraction (~7%, adjusted for measured postmortem covariates &rho;=+0.12) while exhibiting substantial internal morphological variation across age (held-out Lock-49 local &rho;=+0.36; discovery &rho;=+0.58) and age-associated differences in follicular and cyst-associated morphology.</p>
-      <p style="font-size:0.88rem;font-weight:650;margin:0 0 8px;">Question for David &amp; Alana: Do the younger and older P11 examples represent age-associated morphological variation within anatomically comparable structures, or does the cluster contain different anatomical structures whose relative frequencies change with age?</p>
-      <div class="q-grid">
-        <div class="q-field"><label>Assessment</label>
-          <select id="pq_P11_call" onchange="setPQ('P11','call',this.value)">
-            <option value="">Select assessment...</option>
-            <option value="within_structure_remodeling">Age-associated variation within comparable structures</option>
-            <option value="mixed_structures_shift">Different anatomical structures shifting in relative frequency</option>
-            <option value="both_components">Both genuine remodeling and structural mixing</option>
-            <option value="uncertain">Uncertain — requires additional stains</option>
-          </select>
-        </div>
-        <div class="q-field"><label>Biological reasoning &amp; suggested test</label>
-          <input id="pq_P11_note" placeholder="e.g., evaluate PAX8/KRT19 + FOXL2 + CXCL14..." oninput="setPQ('P11','note',this.value)" />
-        </div>
-      </div>
-    </div>
-
-    <div class="pq-card" style="border-top-color:var(--sky);">
-      <span class="prov-tag prov-comp">Strongest Macro Decline &middot; P13</span>
-      <h3>2. P13 &mdash; Vascular-Associated Tissue Decline (Held-Out &rho; = &minus;0.69)</h3>
-      <p style="font-size:0.86rem;color:var(--muted);margin:0 0 8px;">P13 declines from 16.0% (30s) to 2.1% (60s) on held-out Lock-49 (&rho;=&minus;0.69; covariate-adjusted &rho;=&minus;0.47). Note that its Alana vascular polygon enrichment is modest (~1.5&times;), making precise anatomical attribution essential.</p>
-      <p style="font-size:0.88rem;font-weight:650;margin:0 0 8px;">Question: Does P13 primarily represent vascular structures, perivascular connective tissue, or a broader stromal compartment associated with younger ovaries?</p>
-      <div class="q-grid">
-        <div class="q-field"><label>Dominant Identity of P13</label>
-          <select id="pq_P13_call" onchange="setPQ('P13','call',this.value)">
-            <option value="">Select identity...</option>
-            <option value="vascular_structures">Primarily microvascular / vascular structures</option>
-            <option value="perivascular_connective">Perivascular connective / adventitial tissue</option>
-            <option value="young_stromal_compartment">Broader cellular stromal compartment of younger ovaries</option>
-            <option value="mixed">Mixed vascular + cellular young stroma</option>
-          </select>
-        </div>
-        <div class="q-field"><label>Reasoning / staining suggestion</label>
-          <input id="pq_P13_note" placeholder="e.g., CD31 + alpha-SMA microvascular density vs stroma..." oninput="setPQ('P13','note',this.value)" />
-        </div>
-      </div>
-    </div>
-
-    <div class="pq-card" style="border-top-color:var(--teal);">
-      <span class="prov-tag prov-comp">Contrasting Vascular Compartments &middot; P05 vs. P13</span>
-      <h3>3. P05 (+0.15) vs. P13 (&minus;0.69) &mdash; Differential Vascular Remodeling or Anatomical Sampling?</h3>
-      <table class="data-table" style="margin:8px 0 10px;">
-        <thead><tr><th>Measurement</th><th>P05 (Hilum Muscular Vessels)</th><th>P13 (Vascular-Associated Stroma)</th></tr></thead>
-        <tbody>
-          <tr><td>Associated Anatomy (Alana Annotations)</td><td><span class="prov-tag prov-annot">EXPERT ANNOT</span> Hilum Vessels (7.1&times;)</td><td><span class="prov-tag prov-annot">EXPERT ANNOT</span> Vasculature (~1.5&times;)</td></tr>
-          <tr><td>Held-Out Lock-49 Age Correlation</td><td><strong>+0.15</strong> (Covariate-adjusted: +0.14)</td><td><strong>&minus;0.69</strong> (Covariate-adjusted: &minus;0.47)</td></tr>
-          <tr><td>Matched Bulk RNA Vascular Corr</td><td><span class="prov-tag prov-bulk">BULK RNA CORR</span> +0.10</td><td><span class="prov-tag prov-bulk">BULK RNA CORR</span> +0.22</td></tr>
-        </tbody>
-      </table>
-      <p style="font-size:0.88rem;font-weight:650;margin:0 0 8px;">Question: Are P05 and P13 consistent with different anatomical regions of the ovarian vascular system, and could their contrasting age associations reflect differential remodeling or differences in anatomical sampling?</p>
-      <div class="q-grid">
-        <div class="q-field"><label>Interpretation of P05 vs. P13 Divergence</label>
-          <select id="pq_P05_P13_call" onchange="setPQ('P05_P13','call',this.value)">
-            <option value="">Select interpretation...</option>
-            <option value="differential_remodeling">Distinct vascular beds with genuine differential remodeling</option>
-            <option value="anatomical_sampling">Primarily reflects cortical vs. hilar anatomical sampling</option>
-            <option value="both">Both regional vascular biology and wedge sampling effects</option>
-            <option value="uncertain">Uncertain</option>
-          </select>
-        </div>
-        <div class="q-field"><label>Comments</label>
-          <input id="pq_P05_P13_note" placeholder="Notes on hilar arteries vs. cortical capillary beds..." oninput="setPQ('P05_P13','note',this.value)" />
-        </div>
-      </div>
-    </div>
-
-    <div class="pq-card" style="border-top-color:var(--rose);">
-      <span class="prov-tag prov-comp">Inflammatory / Fibrotic Morphology &middot; P00</span>
-      <h3>4. P00 &mdash; Coherent Microenvironment vs. Regressing Structure Mixture</h3>
-      <p style="font-size:0.86rem;color:var(--muted);margin:0 0 8px;">P00 shows 4.6&times; enrichment for Alana's MNGC annotations alongside CDKN1A (+0.28) and COL3A1 (&minus;0.52) bulk RNA correlates and improved single-cell MNGC discrimination in PRISM-CellGraph.</p>
-      <p style="font-size:0.88rem;font-weight:650;margin:0 0 8px;">Question: Does P00 represent a coherent inflammatory or fibrotic microenvironment, or a mixture of regressing ovarian structures, immune-associated morphology, and connective tissue?</p>
-      <div class="q-grid">
-        <div class="q-field"><label>Compartment Nature of P00</label>
-          <select id="pq_P00_call" onchange="setPQ('P00','call',this.value)">
-            <option value="">Select assessment...</option>
-            <option value="coherent_inflam_fibrotic">Coherent inflammatory / fibrotic microenvironment</option>
-            <option value="mixture_regressing">Mixture of regressing structures, immune morphology &amp; connective tissue</option>
-            <option value="primarily_scar">Primarily regressing luteal / atretic stroma</option>
-            <option value="uncertain">Uncertain</option>
-          </select>
-        </div>
-        <div class="q-field"><label>Comments</label>
-          <input id="pq_P00_note" placeholder="Notes on MNGCs, macrophage infiltration, collagen remodeling..." oninput="setPQ('P00','note',this.value)" />
-        </div>
-      </div>
-    </div>
-
-    <h3 style="margin:22px 0 8px;font-size:1.05rem;">Proposed Biological Validation Priorities (Feasibility Check)</h3>
-    <div class="assay-grid">
-      <div class="assay-card">
-        <div>
-          <span class="prov-tag prov-pred">Priority 1 &middot; Fibrosis &amp; Senescence</span>
-          <h4 style="margin:6px 0 4px;">P00 / P04 / P10: Collagen Remodeling &amp; Macrophage/MNGC Phenotype</h4>
-          <div class="assay-targets">Picrosirius Red (or Trichrome) + IF: CD68 / CD163 + p21 (CDKN1A)</div>
-          <p style="font-size:0.82rem;color:var(--muted);"><strong>Evaluates:</strong> P00 (4.6&times; MNGCs; bulk RNA correlates CDKN1A +0.28, COL3A1 &minus;0.52), P04/P10 scar expansion, and OFM-KG Claims 144 &amp; 146.</p>
-        </div>
-        <div data-assay="assay_1" style="display:flex;gap:6px;flex-wrap:wrap;margin-top:8px;">
-          <button class="btn-sm" onclick="setAssay('assay_1','feasible',this)">Feasible</button>
-          <button class="btn-sm" onclick="setAssay('assay_1','partial',this)">Partial</button>
-          <button class="btn-sm" onclick="setAssay('assay_1','deprioritize',this)">Deprioritize</button>
-        </div>
-      </div>
-      <div class="assay-card" style="border-top-color:var(--purple);">
-        <div>
-          <span class="prov-tag prov-pred">Priority 2 &middot; Candidate P11 Remodeling</span>
-          <h4 style="margin:6px 0 4px;">P11: Follicular vs. Inclusion-Cyst Morphology &amp; CXCL14</h4>
-          <div class="assay-targets">RNAscope or IF: CXCL14 + PAX8 / KRT19 (optional: FOXL2 / FN1)</div>
-          <p style="font-size:0.82rem;color:var(--muted);"><strong>Evaluates:</strong> Whether P11 reflects within-structure remodeling vs. shifting follicular/inclusion-cyst frequency and local CXCL14/FN1 expression.</p>
-        </div>
-        <div data-assay="assay_2" style="display:flex;gap:6px;flex-wrap:wrap;margin-top:8px;">
-          <button class="btn-sm" onclick="setAssay('assay_2','feasible',this)">Feasible</button>
-          <button class="btn-sm" onclick="setAssay('assay_2','partial',this)">Partial</button>
-          <button class="btn-sm" onclick="setAssay('assay_2','deprioritize',this)">Deprioritize</button>
-        </div>
-      </div>
-      <div class="assay-card" style="border-top-color:var(--sky);">
-        <div>
-          <span class="prov-tag prov-pred">Priority 3 &middot; P05 vs. P13 Vascular Axis</span>
-          <h4 style="margin:6px 0 4px;">P13 vs. P05: Vascular-Associated Tissue Decline &amp; EndMT</h4>
-          <div class="assay-targets">IF: CD31 (PECAM1) + &alpha;-SMA (ACTA2) (optional: pSMAD3 / VWF)</div>
-          <p style="font-size:0.82rem;color:var(--muted);"><strong>Evaluates:</strong> P13 decline (&minus;0.69) vs. P05 hilar vessels (+0.15), covariate-adjusted image-to-RNA vascular concordance (p=0.021), and OFM-KG Claim 145.</p>
-        </div>
-        <div data-assay="assay_3" style="display:flex;gap:6px;flex-wrap:wrap;margin-top:8px;">
-          <button class="btn-sm" onclick="setAssay('assay_3','feasible',this)">Feasible</button>
-          <button class="btn-sm" onclick="setAssay('assay_3','partial',this)">Partial</button>
-          <button class="btn-sm" onclick="setAssay('assay_3','deprioritize',this)">Deprioritize</button>
-        </div>
-      </div>
+    <div class="callout" style="text-align:center; border-left-color: var(--emerald);">
+      <h2 style="margin-bottom:8px;">Ready to Reveal Multimodal Evidence?</h2>
+      <p style="margin-bottom:12px;">Locking Stage 1 preserves your timestamped independent H&amp;E assessment so we can quantify how multimodal evidence confirms or revises initial histological calls.</p>
+      <button class="lock-btn" onclick="lockStage1()">Lock Stage 1 Blinded Responses &amp; Proceed to Stage 2 &rarr;</button>
     </div>
   </section>
 
-  <!-- TAB 3: S00-S13 VS P00-P13 CORRESPONDENCE MATRIX & FIGURES -->
-  <section id="tab-corresp" class="panel">
-    <div class="callout" style="border-left-color:var(--indigo);">
-      <h2>Empirical Correspondence Between Single-Scale (S00&ndash;S13) and Multiscale Pyramid (P00&ndash;P13) Dictionaries</h2>
-      <p>Single-scale (<code>S00&ndash;S13</code>) and multiscale pyramid (<code>P00&ndash;P13</code>) representations are learned independently and are <strong>not assumed to correspond 1-to-1</strong>. The heatmap below quantifies their 24-feature empirical multimodal profile cosine similarity (decade trajectories, radial/edge geometry, Alana v1 enrichments, pathology notes, bulk RNA), explicitly revealing where single-scale compartments split across multiscale niches (e.g., <code>S00 &rarr; P06 + P11</code>; <code>S02/S10 &rarr; P00 + P13</code>) versus exact anchors (<code>S03 &rarr; P05</code>, <code>S06 &rarr; P10</code>, <code>S07 &rarr; P04</code>). <em>(Tile-level spatial Jaccard overlap M<sub>ij</sub> = |S<sub>i</sub> &cap; P<sub>j</sub>| / |S<sub>i</sub> &cup; P<sub>j</sub>| can be exported directly from GPU tile assignments as a supplementary figure.)</em></p>
+  <!-- ==================== STAGE 2: MULTIMODAL EVIDENCE REVEAL ==================== -->
+  <section id="stage2" class="stage-panel">
+    <div class="callout" style="border-left-color: var(--indigo);">
+      <h2>Stage 2 &mdash; Complementary Multimodal Evidence Reveal (P00&ndash;P13)</h2>
+      <p>Your Stage 1 blinded interpretations are now locked and displayed alongside the revealed compartment identifiers (<code>P00&ndash;P13</code>), donor ages, adult age trends (adjusted for measured postmortem covariates <code>SMTSISCH</code>, <code>DTHHRDY</code>, <code>SMRIN</code>), and <strong>provenance-separated multimodal evidence</strong>. Please record whether the molecular/spatial evidence supports or alters your Stage 1 interpretation.</p>
+      <div class="callout-actions">
+        <button class="lock-btn" style="background:var(--indigo);" onclick="goStage(3)">Proceed to Stage 3: Challenge Questions, S&harr;P Matrix &amp; OFM-KG &rarr;</button>
+      </div>
     </div>
 
-    <div class="fig-card">
-      <h3 style="margin:0 0 8px;">14 &times; 14 S00&ndash;S13 vs. P00&ndash;P13 Empirical Correspondence Heatmap (Hover Any Cell for Details)</h3>
-      <div style="overflow-x:auto;" id="correspHeatmap"></div>
+    <div class="ev-legend">
+      <strong>Evidence Provenance Key:</strong>
+      <span class="chip" style="background:#dcfce7;color:#166534;">Expert Polygon Overlap (Alana 728 structures)</span>
+      <span class="chip" style="background:#ede9fe;color:#5b21b6;">Measured Spatial RNA (Sanger Xenium 1.07M cells)</span>
+      <span class="chip" style="background:#dbeafe;color:#1e40af;">Adjacent Bulk RNA Correlation (GTEx, n=164)</span>
+      <span class="chip" style="background:#fef3c7;color:#92400e;">Pathology Note Correlation (GTEx)</span>
+      <span class="chip" style="background:#e2e8f0;color:#334155;">Empirical S00&ndash;S13 Jaccard Overlap</span>
     </div>
 
-    <div class="fig-card">
-      <h3>1. Global &times; Local Multi-Scale Matrix (P00&ndash;P13, Figure 2)</h3>
-      <p style="font-size:0.84rem;color:var(--muted);">Separates macro abundance shifts from candidate within-niche remodeling (P11, P01), replicates on held-out Lock-49 (local &rho;=+0.705, global &rho;=+0.952), and documents structure-specific changes in anatomical enrichment across the 3-scale spatial pyramid.</p>
-      <img id="img_fig_multiscale" alt="Global Local Multiscale" onclick="openLightbox(this.src)" />
-    </div>
-    <div class="fig-card">
-      <h3>2. Alana's 728 Fine-Grained 20-Class Annotations Mapped Onto P00&ndash;P13</h3>
-      <p style="font-size:0.84rem;color:var(--muted);">Quantitative fold-enrichment heatmap of Dec 12 adult polygon classes across P00&ndash;P13 + leave-one-slide-out discrimination + P11 age-associated differences in follicular and cyst-associated morphology.</p>
-      <img id="img_fig_alana20" alt="Alana 20-Class Grounding" onclick="openLightbox(this.src)" />
-    </div>
-    <div class="fig-card">
-      <h3>3. PRISM-CellGraph Single-Cell Nuclear Graph (162,088 Adult Nuclei) &amp; MNGC Discrimination</h3>
-      <p style="font-size:0.84rem;color:var(--muted);">40&times; cell-centered graph modeling improves MNGC discrimination (AUROC 0.411 &rarr; 0.742) and exhibits 1.98&times; macrophage-associated gene enrichment (CD68/AIF1/LYVE1/CSF1R, p=7.8e&minus;38).</p>
-      <img id="img_fig_cellgraph" alt="PRISM-CellGraph MNGC" onclick="openLightbox(this.src)" />
-    </div>
-    <div class="fig-card">
-      <h3>4. Spatial Neighborhood Adjacency Network (Single-Scale S00&ndash;S13)</h3>
-      <p style="font-size:0.84rem;color:var(--muted);">2D physical spatial contact network across S00&ndash;S13 showing adjacency across depleting, transitioning, stable, and expanding ovarian compartments.</p>
-      <img id="img_fig_network" alt="Spatial Network" onclick="openLightbox(this.src)" />
-    </div>
+    <div id="stage2Container"></div>
   </section>
 
-  <!-- TAB 4: OFM-KG AUDIT & NOVEL L-R -->
-  <section id="tab-kg" class="panel">
-    <div class="callout" style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;">
+  <!-- ==================== STAGE 3: HYPOTHESES, 4 CHALLENGES, S<->P & KG ==================== -->
+  <section id="stage3" class="stage-panel">
+    <div class="callout" style="border-left-color: var(--purple);">
+      <h2>Stage 3 &mdash; Evaluate Computational Hypotheses, 4 Targeted Biological Challenges &amp; Knowledge Graph Audit</h2>
+      <p>Here we ask you to directly <strong>challenge</strong> our four highest-stakes computational interpretations (including whether apparent remodeling could reflect mixtures of distinct structures or anatomical sampling differences), inspect the empirical <code>S00&ndash;S13 &harr; P00&ndash;P13</code> Jaccard correspondence matrix, review proposed validation priorities, and audit the OFM-KG v1.1 claims.</p>
+    </div>
+
+    <div class="summary-strip" id="liveMetricsStrip"></div>
+
+    <!-- PART A: 4 TARGETED BIOLOGICAL CHALLENGE QUESTIONS -->
+    <h2 style="margin:20px 0 10px;">A. Four Targeted Biological Challenge Questions (Priority for Manuscript Revision)</h2>
+    <div id="challengeContainer"></div>
+
+    <!-- PART B: EMPIRICAL S<->P CORRESPONDENCE & KEY FIGURES -->
+    <h2 style="margin:24px 0 10px;">B. Empirical Single-Scale (S00&ndash;S13) &harr; Multiscale Pyramid (P00&ndash;P13) Correspondence &amp; Overview Evidence</h2>
+    <div class="fig-box">
+      <h3 style="margin:0 0 4px;">Empirical Tile-Level Jaccard Matrix: M<sub>ij</sub> = |S<sub>i</sub> &cap; P<sub>j</sub>| / |S<sub>i</sub> &cup; P<sub>j</sub>| Across 421,413 GTEx Discovery Tiles</h3>
+      <p style="margin:0 0 10px;font-size:0.85rem;color:var(--muted);">Because S00&ndash;S13 (Fig. 1) and P00&ndash;P13 (Figs. 2&ndash;6 &amp; Table 1) are independently learned dictionaries, this empirical matrix quantifies exact one-to-one matches (e.g., S07&harr;P04 J=0.89, S01&harr;P02 J=0.76, S03&harr;P05 J=0.74, S06&harr;P10 J=0.73) alongside compartments that multiscale modeling splits (e.g., S05 splitting into P08 OSE [0.56] + P12 Outer Follicle Rim [0.29]; S02 splitting into P13 [0.25] + P06 [0.22] + P00 [0.12]).</p>
+      <img id="img_fig_sp_jaccard" alt="Empirical S-P Jaccard Correspondence Heatmap" onclick="openLightbox(this.src)" />
+    </div>
+    <div class="fig-box">
+      <h3 style="margin:0 0 4px;">Global &times; Local Multiscale Matrix &amp; Structure-Specific Enrichment Comparison (Figure 2)</h3>
+      <p style="margin:0 0 10px;font-size:0.85rem;color:var(--muted);">Adjusted for measured postmortem covariates (SMTSISCH, DTHHRDY, SMRIN). Panel D shows structure-specific changes in anatomical enrichment between single-scale mesoscopic and 3-scale Laplacian pyramid clustering.</p>
+      <img id="img_fig_multiscale" alt="Global Local Multiscale Matrix" onclick="openLightbox(this.src)" />
+    </div>
+    <div class="fig-box">
+      <h3 style="margin:0 0 4px;">Expert Polygon Overlap (Alana 728 Fine-Grained Structures) Across P00&ndash;P13 &amp; Single-Cell MNGC Discrimination</h3>
+      <p style="margin:0 0 10px;font-size:0.85rem;color:var(--muted);">Left/top: Alana's 20-class polygon enrichment across P00&ndash;P13. Bottom: 40&times; cell-centered nuclear graph modeling across 162,088 adult nuclei improves MNGC discrimination (AUROC 0.411 &rarr; 0.742) with zero-shot predicted macrophage gene enrichment (CD68/AIF1/LYVE1/CSF1R, p=7.8&times;10<sup>&minus;38</sup>; <em>note: predicted from Xenium-trained model, not directly measured on GTEx H&amp;E</em>).</p>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;">
+        <img id="img_fig_alana20" alt="Alana 20-class grounding" onclick="openLightbox(this.src)" />
+        <img id="img_fig_cellgraph" alt="CellGraph MNGC discrimination" onclick="openLightbox(this.src)" />
+      </div>
+    </div>
+
+    <!-- PART C: PROPOSED BIOLOGICAL VALIDATION PRIORITIES -->
+    <h2 style="margin:24px 0 10px;">C. Proposed Biological Validation Priorities (Orthogonal Human-Slide Assays)</h2>
+    <div class="ev-grid" style="grid-template-columns:repeat(auto-fit,minmax(300px,1fr));">
+      <div class="card" style="border-top:4px solid var(--emerald);margin-bottom:0;">
+        <span class="tag tag-green">Priority 1 &middot; Evaluates P00, P04/P10 &amp; KG Claims 144/146</span>
+        <h3 style="margin:8px 0 6px;font-size:0.98rem;">Fibrosis + Macrophage / Senescence Evaluation</h3>
+        <p style="font-size:0.83rem;color:var(--muted);margin:0 0 10px;"><strong>Proposed markers:</strong> Picrosirius Red (or Masson's Trichrome) + IF for <code>CD68/CD163</code> + <code>p21 (CDKN1A)</code> across young vs. perimenopausal vs. postmenopausal slides to evaluate collagen remodeling and cortical MNGC/senescence associations.</p>
+        <div class="pill-row" data-assay="assay_1">
+          <button class="opt-btn" onclick="setAssay('assay_1','feasible_now',this)">Feasible Soon</button>
+          <button class="opt-btn" onclick="setAssay('assay_1','partial',this)">Partial Reagents</button>
+          <button class="opt-btn" onclick="setAssay('assay_1','low_priority',this)">Lower Priority</button>
+        </div>
+      </div>
+      <div class="card" style="border-top:4px solid var(--purple);margin-bottom:0;">
+        <span class="tag tag-purple">Priority 2 &middot; Evaluates P11 / P01 Remodeling Hypothesis</span>
+        <h3 style="margin:8px 0 6px;font-size:0.98rem;">Follicular &amp; Cyst-Associated Morphology Axis</h3>
+        <p style="font-size:0.83rem;color:var(--muted);margin:0 0 10px;"><strong>Proposed markers:</strong> <code>CXCL14</code> (RNAscope or IF) + <code>PAX8</code> or <code>KRT19</code> (+ optional <code>FN1</code>/<code>FOXL2</code>) to test whether age-associated differences inside P11/P01 reflect true cyst-associated remodeling vs. structural mixing.</p>
+        <div class="pill-row" data-assay="assay_2">
+          <button class="opt-btn" onclick="setAssay('assay_2','feasible_now',this)">Feasible Soon</button>
+          <button class="opt-btn" onclick="setAssay('assay_2','partial',this)">Partial Reagents</button>
+          <button class="opt-btn" onclick="setAssay('assay_2','low_priority',this)">Lower Priority</button>
+        </div>
+      </div>
+      <div class="card" style="border-top:4px solid var(--sky);margin-bottom:0;">
+        <span class="tag tag-sky">Priority 3 &middot; Evaluates P13 vs. P05 &amp; KG Claim 145</span>
+        <h3 style="margin:8px 0 6px;font-size:0.98rem;">Vascular-Associated Tissue Decline &amp; Remodeling</h3>
+        <p style="font-size:0.83rem;color:var(--muted);margin:0 0 10px;"><strong>Proposed markers:</strong> IF for <code>CD31 (PECAM1)</code> + <code>&alpha;-SMA (ACTA2)</code> (+ optional <code>pSMAD3</code>) to evaluate cortical/stromal vascular decline (P13) versus preserved hilar muscular vessels (P05).</p>
+        <div class="pill-row" data-assay="assay_3">
+          <button class="opt-btn" onclick="setAssay('assay_3','feasible_now',this)">Feasible Soon</button>
+          <button class="opt-btn" onclick="setAssay('assay_3','partial',this)">Partial Reagents</button>
+          <button class="opt-btn" onclick="setAssay('assay_3','low_priority',this)">Lower Priority</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- PART D: OFM-KG v1.1 AUDIT -->
+    <div class="callout" style="margin-top:24px; border-left-color: var(--teal); display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:12px;">
       <div style="max-width:820px;">
-        <h2>OFM-KG v1.1 Evidence Graph Claims &amp; Predicted Novel L&ndash;R Candidates</h2>
-        <p><span class="prov-tag prov-kg">KG LITERATURE PRIOR</span> 5,489 nodes &middot; 38,525 edges (MetaLigand, Hormone Cell Atlas, LIANA+, CellChat v2, ConnectomeDB, CollecTRI, Ruth 2021 ANM GWAS, MenoMap) audited against <span class="prov-tag prov-bulk">BULK RNA CORR</span> and <span class="prov-tag prov-spatial">MEASURED SPATIAL</span> PRISM-Ovary datasets. All GNN candidate pairs are strictly labeled <span class="prov-tag prov-pred">PREDICTED</span>.</p>
+        <h2>D. OFM-KG v1.1 Knowledge Graph Audit (Literature/KG Priors &amp; Empirical Links)</h2>
+        <p>5,489 typed nodes &middot; 38,525 directed edges integrating curated ligand&ndash;receptor, hormone, TF regulon, and menopause GWAS resources with PRISM-Ovary empirical tables. Review the 7 audit claims (+ 3 built-in negative-control traps) and top 10 GNN-ranked L&ndash;R candidates below, or open the interactive explorer.</p>
       </div>
-      <div style="display:flex;gap:8px;flex-wrap:wrap;">
-        <a class="btn btn-kg" style="padding:9px 14px;border-radius:8px;font-weight:700;text-decoration:none;" href="./index.html" target="_blank" rel="noopener">Open Live OFM-KG Explorer &rarr;</a>
-        <a class="btn" style="padding:9px 13px;border-radius:8px;font-weight:650;text-decoration:none;background:#eef2ff;color:#3730a3;border:1px solid #c7d2fe;" href="./OFM_KG_Fusion_and_Reasoning_Report.pdf" target="_blank" rel="noopener">5-Page PDF Monograph</a>
+      <div style="display:flex; gap:8px; flex-wrap:wrap;">
+        <a class="btn btn-primary" style="padding:9px 14px;border-radius:8px;font-weight:700;text-decoration:none;" href="./index.html" target="_blank" rel="noopener">Open OFM-KG v1.1 Explorer &rarr;</a>
+        <a class="btn" style="padding:9px 13px;border-radius:8px;font-weight:650;text-decoration:none;background:#eef2ff;color:#3730a3;border:1px solid #c7d2fe;" href="./OFM_KG_Fusion_and_Reasoning_Report.pdf" target="_blank" rel="noopener">5-Page KG Monograph (PDF)</a>
       </div>
     </div>
-
-    <h3 style="margin:14px 0 8px;">A. Panel D Expert Review Queue (Core Claims + Built-In Negative-Control Traps)</h3>
     <div id="kgClaimsContainer"></div>
 
-    <h3 style="margin:20px 0 8px;">B. Top 10 Cis-Filtered GNN Novel Ovarian L&ndash;R Candidates <span class="prov-tag prov-pred">PREDICTED &middot; T1/T2 (Held-Out AUROC = 0.898)</span></h3>
-    <table class="data-table">
-      <thead><tr><th>Rank</th><th>Candidate Pair</th><th>GNN Prob</th><th>Programs &amp; Tier</th><th>Biologist Call</th></tr></thead>
+    <h3 style="margin:18px 0 8px;">Top 10 GNN-Ranked Ovarian Ligand&ndash;Receptor Candidates <span class="tag tag-purple" style="vertical-align:middle;">Literature / GNN Prediction</span></h3>
+    <table class="lr-table">
+      <thead>
+        <tr><th>Rank</th><th>Ligand &rarr; Receptor</th><th>GNN Prob</th><th>Empirical Age Dynamic</th><th>Biologist Assessment</th></tr>
+      </thead>
       <tbody id="kgLrBody"></tbody>
     </table>
   </section>
-
-  <!-- TAB 5: MANUSCRIPT QUANTITATIVE METRICS & INTER-REVIEWER COHEN'S KAPPA -->
-  <section id="tab-metrics" class="panel">
-    <div class="callout" style="border-left-color:var(--emerald);">
-      <h2>Manuscript Subsection Metrics: Expert Biological Interpretation of Computationally Identified Niches</h2>
-      <p>Automatically aggregates your locked Stage 1&ndash;3 assessments into reportable manuscript metrics. Once two or more reviewers export their JSON files, load any pair below to compute <strong>raw agreement counts</strong> and chance-adjusted <strong>Cohen's &kappa; (&plusmn; SE)</strong> on dominant anatomical categories (with n=14, always report raw agreement counts alongside &kappa;).</p>
-    </div>
-
-    <div class="kpi-grid" id="metricsKpis"></div>
-
-    <div class="fig-card">
-      <h3 style="margin:0 0 8px;">Inter-Reviewer Agreement &amp; Cohen's &kappa; Calculator (Upload 2 Exported Reviewer JSONs)</h3>
-      <div class="q-grid" style="margin-bottom:10px;">
-        <div class="q-field"><label>Reviewer A JSON (e.g., David Pepin)</label><input type="file" id="jsonFileA" accept=".json" onchange="loadCompareFile('A', this)" /></div>
-        <div class="q-field"><label>Reviewer B JSON (e.g., Alana / External Pathologist)</label><input type="file" id="jsonFileB" accept=".json" onchange="loadCompareFile('B', this)" /></div>
-      </div>
-      <div id="kappaOutput" style="font-size:0.84rem;color:var(--muted);">Upload two exported portal JSON files above to compute raw agreement, Cohen's &kappa;, coherence rates, and Stage 1 &rarr; Stage 2 revision rates side-by-side.</div>
-    </div>
-
-    <div class="fig-card">
-      <h3 style="margin:0 0 8px;">Current Reviewer Structured Ledger (Export-Ready Table)</h3>
-      <div style="overflow-x:auto;"><table class="data-table" id="ledgerTable"></table></div>
-    </div>
-  </section>
 </main>
 
-<div class="lightbox" id="lightbox" onclick="closeLightbox()"><img id="lightboxImg" src="" alt="Full resolution zoom" /></div>
+<div class="lightbox" id="lightbox" onclick="closeLightbox()">
+  <img id="lightboxImg" src="" alt="Full resolution H&E zoom" />
+</div>
 <div class="toast" id="toast"></div>
 
 <script>
-const DATA = {"p14": [{"id": "P11", "dict": "P", "nid": 11, "priority": true, "tentative_label": "Growing Follicle / Active Wall", "regime": "Candidate Within-Niche Remodeling", "rho_global_202": 0.185, "rho_global_pm": 0.116, "rho_global_l49": 0.185, "rho_local_202": 0.578, "rho_local_pm": 0.468, "rho_local_l49": 0.363, "edge_pct": 19.3, "radial_depth": 0.41, "traj": {"20s": 3.8, "30s": 4.3, "40s": 6.0, "50s": 6.1, "60s": 10.6, "70s": 11.9}, "alana20_hits": [["Antral Follicle", 6.2], ["Corpus Albicans", 2.9], ["Granulosa", 2.1], ["Theca", 2.0], ["Cortical Inclusion Cyst", 1.5]], "rna_up": "CXCL14(+0.38)", "rna_down": "FN1(-0.43)", "rna_hits": [["Immune", -0.15]], "note_hits": [["Hilum note", 0.17], ["Follicles note", 0.14]], "hypothesis": "Candidate within-niche remodeling: macro slide fraction remains relatively flat (~7%, covariate-adjusted \u03c1=+0.12), while internal tile-level morphology shifts strongly across age (\u03c1=+0.58, p=3.4e-15; held-out Lock-49 \u03c1=+0.36). Associated with age-related differences across follicular (Theca/Granulosa) and cortical inclusion cyst morphology, with CXCL14 (+0.38) and FN1 (\u22120.43) as top bulk RNA correlates.", "wetlab_hint": "RNAscope or IF: CXCL14 + PAX8 / KRT19 (optional: FOXL2 / FN1)", "targeted_question": "Do the younger and older examples represent age-associated morphological variation within anatomically comparable structures, or does P11 contain distinct anatomical structures whose relative frequencies change with age?", "has_own_strip": true, "img_blind_key": "pyramid_P11_blind", "img_full_key": "pyramid_P11_full", "visual_note": "Representative H&E tiles from low-axis (left) vs. high-axis (right) donors within this multiscale niche.", "nearest_s": [{"s_id": "S00", "sim": 0.507}, {"s_id": "S09", "sim": 0.414}]}, {"id": "P13", "dict": "P", "nid": 13, "priority": true, "tentative_label": "Immune-Active Stroma", "regime": "Macro Abundance Shift", "rho_global_202": -0.499, "rho_global_pm": -0.474, "rho_global_l49": -0.687, "rho_local_202": 0.299, "rho_local_pm": 0.198, "rho_local_l49": 0.237, "edge_pct": 15.5, "radial_depth": 0.41, "traj": {"20s": 14.4, "30s": 16.0, "40s": 9.1, "50s": 4.3, "60s": 2.1, "70s": 3.3}, "alana20_hits": [["Vasculature", 1.5]], "rna_up": "APOE(+0.19)", "rna_down": "COL1A1(-0.32)", "rna_hits": [["Vascular", 0.22], ["Immune", 0.2], ["Fibrosis/ECM", 0.15]], "note_hits": [["Atrophy note", -0.22]], "hypothesis": "Strongest macro abundance decline across adult age groups (16.0% in 30s \u2192 2.1% in 60s; held-out Lock-49 \u03c1=\u22120.69; covariate-adjusted \u03c1=\u22120.47). Enriched ~1.5\u00d7 for Alana's vascular annotations and positively correlated with vascular bulk RNA (+0.22), contrasting sharply with P05 hilar muscular vessels (+0.15).", "wetlab_hint": "IF: CD31 (PECAM1) + \u03b1-SMA (ACTA2) (optional: pSMAD3 or VWF)", "targeted_question": "Does P13 primarily represent vascular structures, perivascular connective tissue, or a broader stromal compartment associated with younger ovaries (given ~1.5\u00d7 vascular annotation enrichment)?", "has_own_strip": true, "img_blind_key": "pyramid_P13_blind", "img_full_key": "pyramid_P13_full", "visual_note": "Representative H&E tiles from low-axis (left) vs. high-axis (right) donors within this multiscale niche.", "nearest_s": [{"s_id": "S10", "sim": 0.904}, {"s_id": "S02", "sim": 0.854}]}, {"id": "P00", "dict": "P", "nid": 0, "priority": true, "tentative_label": "Vascular / Fibrotic Cortex", "regime": "Macro + Micro Remodeling", "rho_global_202": -0.422, "rho_global_pm": -0.39, "rho_global_l49": -0.452, "rho_local_202": 0.411, "rho_local_pm": 0.273, "rho_local_l49": 0.331, "edge_pct": 12.3, "radial_depth": 0.43, "traj": {"20s": 13.9, "30s": 10.2, "40s": 7.9, "50s": 4.6, "60s": 2.7, "70s": 3.0}, "alana20_hits": [["MNGC", 4.6]], "rna_up": "CDKN1A(+0.28)", "rna_down": "COL3A1(-0.52)", "rna_hits": [["Vascular", 0.31], ["Immune", 0.28], ["Fibrosis/ECM", 0.27]], "note_hits": [["Atrophy note", -0.23]], "hypothesis": "Declines in macro abundance (13.9% \u2192 2.7%, covariate-adjusted \u03c1=\u22120.39) while showing internal morphological drift (Lock-49 \u03c1=+0.33). Highest enrichment for Alana's multinucleated giant cell (MNGC) annotations (4.6\u00d7); internal residual correlates with CDKN1A (+0.28) and COL3A1 (\u22120.52); PRISM-CellGraph shows 1.98\u00d7 macrophage marker enrichment (CD68/AIF1/LYVE1/CSF1R, p=7.8e-38).", "wetlab_hint": "Picrosirius Red (or Trichrome) + IF: CD68 / CD163 + p21 (CDKN1A)", "targeted_question": "Does P00 represent a coherent inflammatory or fibrotic microenvironment, or a mixture of regressing ovarian structures, immune-associated morphology, and connective tissue?", "has_own_strip": true, "img_blind_key": "pyramid_P00_blind", "img_full_key": "pyramid_P00_full", "visual_note": "Representative H&E tiles from low-axis (left) vs. high-axis (right) donors within this multiscale niche.", "nearest_s": [{"s_id": "S10", "sim": 0.963}, {"s_id": "S02", "sim": 0.883}]}, {"id": "P01", "dict": "P", "nid": 1, "priority": true, "tentative_label": "Cortical Cyst / Atrophic Edge", "regime": "Macro + Micro Remodeling", "rho_global_202": 0.313, "rho_global_pm": 0.22, "rho_global_l49": 0.406, "rho_local_202": 0.361, "rho_local_pm": 0.39, "rho_local_l49": 0.438, "edge_pct": 14.3, "radial_depth": 0.41, "traj": {"20s": 1.8, "30s": 3.6, "40s": 3.2, "50s": 9.6, "60s": 10.9, "70s": 20.0}, "alana20_hits": [["Cortical Inclusion Cyst", 11.3], ["Theca", 9.7], ["Granulosa", 6.5], ["Pregranulosa", 5.8], ["Corpus Albicans", 3.2]], "rna_up": "AMH(+0.18)", "rna_down": "IL6(-0.25)", "rna_hits": [["Immune", -0.63], ["Fibrosis/ECM", -0.48], ["Vascular", -0.41]], "note_hits": [["Atrophy note", 0.2]], "hypothesis": "Expands markedly with age (1.8% in 20s \u2192 20.0% in 70s; Lock-49 global \u03c1=+0.41) with the strongest held-out internal residual aging correlation (Lock-49 local \u03c1=+0.44; covariate-adjusted +0.39). Strongly enriched for Alana's Cortical Inclusion Cyst annotations (11.3\u00d7 across 10 slides; 24.8\u00d7 on SLIDE_09) alongside atrophic cortical border.", "wetlab_hint": "IF: PAX8 / KRT19 (inclusion cyst epithelium) + Collagen/Trichrome", "targeted_question": "Does P01 isolate cortical inclusion cyst epithelium and adjacent atrophic cortex cleanly, or does it mix with tangential ovarian surface epithelium (OSE) and atretic structures?", "has_own_strip": true, "img_blind_key": "pyramid_P01_blind", "img_full_key": "pyramid_P01_full", "visual_note": "Representative H&E tiles from low-axis (left) vs. high-axis (right) donors within this multiscale niche.", "nearest_s": [{"s_id": "S12", "sim": 0.605}, {"s_id": "S09", "sim": 0.383}]}, {"id": "P05", "dict": "P", "nid": 5, "priority": true, "tentative_label": "Hilum Muscular Vessels", "regime": "True Macro+Micro Invariant", "rho_global_202": 0.201, "rho_global_pm": 0.144, "rho_global_l49": 0.154, "rho_local_202": 0.075, "rho_local_pm": 0.166, "rho_local_l49": -0.145, "edge_pct": 25.9, "radial_depth": 0.31, "traj": {"20s": 4.8, "30s": 4.5, "40s": 11.0, "50s": 12.7, "60s": 11.9, "70s": 10.6}, "alana20_hits": [["Vasculature", 3.6], ["MNGC", 2.2]], "rna_up": "C1QA(+0.30)", "rna_down": "AMH(-0.18)", "rna_hits": [["Follicle", -0.2]], "note_hits": [["Hilum note", 0.41]], "hypothesis": "Anatomically invariant hilar muscular vessel compartment (Alana Hilum enrichment 7.1\u00d7; GTEx Hilum pathology note +0.41; held-out age \u03c1=+0.15, covariate-adjusted +0.14). Contrasts directly with P13 (\u22120.69), suggesting differential vascular remodeling or anatomical sampling across hilum vs. cortical/stromal microvasculature.", "wetlab_hint": "Compare directly with P13 using CD31 + \u03b1-SMA across hilum vs. cortex", "targeted_question": "Are P05 (+0.15) and P13 (\u22120.69) consistent with distinct anatomical regions of the ovarian vascular system (muscular hilar arteries/veins vs. cortical/stromal microvasculature), and could their contrasting age associations reflect differential remodeling or anatomical sampling?", "has_own_strip": false, "img_blind_key": "s14_S03", "img_full_key": "s14_S03", "visual_note": "Visual reference from closest profile-matched single-scale 5-donor strip (S03, profile cosine +0.98); interpret independently from H&E and inspect full P-atlas heatmap in Tab 3.", "nearest_s": [{"s_id": "S03", "sim": 0.978}, {"s_id": "S09", "sim": 0.145}]}, {"id": "P04", "dict": "P", "nid": 4, "priority": false, "tentative_label": "CA / Fibrotic Scar", "regime": "Macro + Micro Remodeling", "rho_global_202": 0.493, "rho_global_pm": 0.412, "rho_global_l49": 0.555, "rho_local_202": 0.279, "rho_local_pm": 0.26, "rho_local_l49": 0.176, "edge_pct": 13.8, "radial_depth": 0.44, "traj": {"20s": 1.7, "30s": 3.0, "40s": 7.9, "50s": 9.9, "60s": 18.0, "70s": 13.3}, "alana20_hits": [["Luteal", 5.9], ["Corpus Luteum", 5.8]], "rna_up": "CXCL14(+0.27)", "rna_down": "LOX(-0.19)", "rna_hits": [["Fibrosis/ECM", -0.33], ["Vascular", -0.25], ["Follicle", -0.22]], "note_hits": [["CA scar note", 0.34], ["Follicles note", -0.19]], "hypothesis": "Multiscale pyramid compartment (Macro + Micro Remodeling). Global covariate-adjusted \u03c1=+0.41, held-out Lock-49 global \u03c1=+0.56, local residual Lock-49 \u03c1=+0.18.", "wetlab_hint": "Evaluate dominant compartment markers on H&E before prioritizing targeted IF/IHC.", "targeted_question": "", "has_own_strip": false, "img_blind_key": "s14_S07", "img_full_key": "s14_S07", "visual_note": "Visual reference from closest profile-matched single-scale 5-donor strip (S07, profile cosine +1.00); interpret independently from H&E and inspect full P-atlas heatmap in Tab 3.", "nearest_s": [{"s_id": "S07", "sim": 0.997}, {"s_id": "S06", "sim": 0.694}]}, {"id": "P10", "dict": "P", "nid": 10, "priority": false, "tentative_label": "CA Hyalinized Scar", "regime": "Macro Abundance Shift", "rho_global_202": 0.424, "rho_global_pm": 0.308, "rho_global_l49": 0.517, "rho_local_202": 0.016, "rho_local_pm": 0.235, "rho_local_l49": 0.018, "edge_pct": 11.6, "radial_depth": 0.49, "traj": {"20s": 2.1, "30s": 2.1, "40s": 5.8, "50s": 9.3, "60s": 10.8, "70s": 7.7}, "alana20_hits": [["Vasculature", 4.4], ["Corpus Albicans", 3.9], ["Cortical Inclusion Cyst", 2.7], ["MNGC", 2.0]], "rna_up": "CD163(+0.45)", "rna_down": "KRT19(-0.30)", "rna_hits": [["Fibrosis/ECM", -0.33], ["Vascular", -0.28], ["Immune", -0.27], ["Follicle", -0.21]], "note_hits": [["CA scar note", 0.25], ["Follicles note", -0.16], ["Hilum note", 0.14]], "hypothesis": "Multiscale pyramid compartment (Macro Abundance Shift). Global covariate-adjusted \u03c1=+0.31, held-out Lock-49 global \u03c1=+0.52, local residual Lock-49 \u03c1=+0.02.", "wetlab_hint": "Evaluate dominant compartment markers on H&E before prioritizing targeted IF/IHC.", "targeted_question": "", "has_own_strip": false, "img_blind_key": "s14_S06", "img_full_key": "s14_S06", "visual_note": "Visual reference from closest profile-matched single-scale 5-donor strip (S06, profile cosine +1.00); interpret independently from H&E and inspect full P-atlas heatmap in Tab 3.", "nearest_s": [{"s_id": "S06", "sim": 0.996}, {"s_id": "S07", "sim": 0.689}]}, {"id": "P06", "dict": "P", "nid": 6, "priority": false, "tentative_label": "Growing Follicle / Active Wall", "regime": "Macro + Micro Remodeling", "rho_global_202": -0.324, "rho_global_pm": -0.301, "rho_global_l49": -0.545, "rho_local_202": 0.478, "rho_local_pm": 0.347, "rho_local_l49": 0.157, "edge_pct": 9.2, "radial_depth": 0.47, "traj": {"20s": 12.9, "30s": 7.5, "40s": 5.1, "50s": 3.7, "60s": 2.1, "70s": 3.7}, "alana20_hits": [["Theca", 9.0], ["Cortical Inclusion Cyst", 4.3], ["Antral Follicle", 3.4], ["Secondary Follicle", 3.0], ["Medulla", 1.7]], "rna_up": "CLU(+0.32)", "rna_down": "C1QA(-0.40)", "rna_hits": [["Fibrosis/ECM", 0.16], ["Vascular", 0.15]], "note_hits": [], "hypothesis": "Multiscale pyramid compartment (Macro + Micro Remodeling). Global covariate-adjusted \u03c1=-0.30, held-out Lock-49 global \u03c1=-0.55, local residual Lock-49 \u03c1=+0.16.", "wetlab_hint": "Evaluate dominant compartment markers on H&E before prioritizing targeted IF/IHC.", "targeted_question": "", "has_own_strip": false, "img_blind_key": "s14_S02", "img_full_key": "s14_S02", "visual_note": "Visual reference from closest profile-matched single-scale 5-donor strip (S02, profile cosine +0.71); interpret independently from H&E and inspect full P-atlas heatmap in Tab 3.", "nearest_s": [{"s_id": "S02", "sim": 0.711}, {"s_id": "S00", "sim": 0.702}]}, {"id": "P07", "dict": "P", "nid": 7, "priority": false, "tentative_label": "Primordial Follicle Cortex", "regime": "Transitioning Wave", "rho_global_202": -0.312, "rho_global_pm": -0.141, "rho_global_l49": -0.53, "rho_local_202": 0.206, "rho_local_pm": 0.151, "rho_local_l49": 0.348, "edge_pct": 15.2, "radial_depth": 0.37, "traj": {"20s": 7.1, "30s": 9.6, "40s": 10.9, "50s": 8.5, "60s": 3.9, "70s": 2.6}, "alana20_hits": [["Primordial Follicle", 6.7], ["Oocyte", 6.5], ["Pregranulosa", 4.4], ["Primary Follicle", 4.3], ["Secondary Follicle", 3.9]], "rna_up": "CLU(+0.20)", "rna_down": "PECAM1(-0.31)", "rna_hits": [["Immune", 0.27]], "note_hits": [["Atrophy note", -0.15]], "hypothesis": "Multiscale pyramid compartment (Transitioning Wave). Global covariate-adjusted \u03c1=-0.14, held-out Lock-49 global \u03c1=-0.53, local residual Lock-49 \u03c1=+0.35.", "wetlab_hint": "Evaluate dominant compartment markers on H&E before prioritizing targeted IF/IHC.", "targeted_question": "", "has_own_strip": false, "img_blind_key": "s14_S11", "img_full_key": "s14_S11", "visual_note": "Visual reference from closest profile-matched single-scale 5-donor strip (S11, profile cosine +0.94); interpret independently from H&E and inspect full P-atlas heatmap in Tab 3.", "nearest_s": [{"s_id": "S11", "sim": 0.936}, {"s_id": "S01", "sim": 0.646}]}, {"id": "P02", "dict": "P", "nid": 2, "priority": false, "tentative_label": "Primordial Follicle Cortex", "regime": "Transitioning Wave", "rho_global_202": -0.028, "rho_global_pm": 0.195, "rho_global_l49": -0.006, "rho_local_202": 0.167, "rho_local_pm": 0.092, "rho_local_l49": 0.182, "edge_pct": 16.5, "radial_depth": 0.34, "traj": {"20s": 8.3, "30s": 9.1, "40s": 10.5, "50s": 13.7, "60s": 8.8, "70s": 7.9}, "alana20_hits": [["Secondary Follicle", 6.1], ["Pregranulosa", 4.8], ["Theca", 4.6], ["Granulosa", 3.7], ["Oocyte", 3.6]], "rna_up": "PAX8(+0.14)", "rna_down": "CD163(-0.28)", "rna_hits": [["Vascular", -0.24]], "note_hits": [], "hypothesis": "Multiscale pyramid compartment (Transitioning Wave). Global covariate-adjusted \u03c1=+0.19, held-out Lock-49 global \u03c1=-0.01, local residual Lock-49 \u03c1=+0.18.", "wetlab_hint": "Evaluate dominant compartment markers on H&E before prioritizing targeted IF/IHC.", "targeted_question": "", "has_own_strip": false, "img_blind_key": "s14_S01", "img_full_key": "s14_S01", "visual_note": "Visual reference from closest profile-matched single-scale 5-donor strip (S01, profile cosine +0.95); interpret independently from H&E and inspect full P-atlas heatmap in Tab 3.", "nearest_s": [{"s_id": "S01", "sim": 0.953}, {"s_id": "S11", "sim": 0.389}]}, {"id": "P08", "dict": "P", "nid": 8, "priority": false, "tentative_label": "Outer Surface Cortex (OSE)", "regime": "True Macro+Micro Invariant", "rho_global_202": -0.091, "rho_global_pm": -0.001, "rho_global_l49": 0.061, "rho_local_202": 0.084, "rho_local_pm": 0.099, "rho_local_l49": 0.102, "edge_pct": 31.2, "radial_depth": 0.24, "traj": {"20s": 8.9, "30s": 7.9, "40s": 7.3, "50s": 5.8, "60s": 4.8, "70s": 4.9}, "alana20_hits": [["OSE", 11.9], ["Cortex", 5.8], ["Pregranulosa", 1.8], ["Primordial Follicle", 1.4]], "rna_up": "ACTA2(+0.25)", "rna_down": "GDF9(-0.20)", "rna_hits": [["Vascular", -0.17], ["OSE/Cyst", 0.15]], "note_hits": [], "hypothesis": "Multiscale pyramid compartment (True Macro+Micro Invariant). Global covariate-adjusted \u03c1=-0.00, held-out Lock-49 global \u03c1=+0.06, local residual Lock-49 \u03c1=+0.10.", "wetlab_hint": "Evaluate dominant compartment markers on H&E before prioritizing targeted IF/IHC.", "targeted_question": "", "has_own_strip": false, "img_blind_key": "s14_S05", "img_full_key": "s14_S05", "visual_note": "Visual reference from closest profile-matched single-scale 5-donor strip (S05, profile cosine +0.91); interpret independently from H&E and inspect full P-atlas heatmap in Tab 3.", "nearest_s": [{"s_id": "S05", "sim": 0.91}, {"s_id": "S13", "sim": 0.429}]}, {"id": "P12", "dict": "P", "nid": 12, "priority": false, "tentative_label": "Outer Follicle Cortex", "regime": "True Macro+Micro Invariant", "rho_global_202": 0.037, "rho_global_pm": 0.044, "rho_global_l49": 0.411, "rho_local_202": 0.116, "rho_local_pm": 0.065, "rho_local_l49": 0.262, "edge_pct": 37.3, "radial_depth": 0.23, "traj": {"20s": 4.3, "30s": 6.4, "40s": 5.0, "50s": 3.9, "60s": 6.3, "70s": 3.9}, "alana20_hits": [["Primary Follicle", 10.2], ["Oocyte", 3.7], ["Pregranulosa", 3.5], ["Granulosa", 3.5], ["Primordial Follicle", 3.0]], "rna_up": "AMH(+0.19)", "rna_down": "LOX(-0.30)", "rna_hits": [["Vascular", -0.27], ["Immune", -0.23], ["OSE/Cyst", 0.19]], "note_hits": [], "hypothesis": "Multiscale pyramid compartment (True Macro+Micro Invariant). Global covariate-adjusted \u03c1=+0.04, held-out Lock-49 global \u03c1=+0.41, local residual Lock-49 \u03c1=+0.26.", "wetlab_hint": "Evaluate dominant compartment markers on H&E before prioritizing targeted IF/IHC.", "targeted_question": "", "has_own_strip": false, "img_blind_key": "s14_S05", "img_full_key": "s14_S05", "visual_note": "Visual reference from closest profile-matched single-scale 5-donor strip (S05, profile cosine +0.75); interpret independently from H&E and inspect full P-atlas heatmap in Tab 3.", "nearest_s": [{"s_id": "S05", "sim": 0.754}, {"s_id": "S13", "sim": 0.468}]}, {"id": "P09", "dict": "P", "nid": 9, "priority": false, "tentative_label": "Core Medullary Stroma", "regime": "True Macro+Micro Invariant", "rho_global_202": -0.237, "rho_global_pm": -0.229, "rho_global_l49": -0.401, "rho_local_202": 0.065, "rho_local_pm": 0.215, "rho_local_l49": 0.086, "edge_pct": 23.7, "radial_depth": 0.35, "traj": {"20s": 7.3, "30s": 7.8, "40s": 6.9, "50s": 5.2, "60s": 3.6, "70s": 6.3}, "alana20_hits": [], "rna_up": "MMP2(+0.21)", "rna_down": "GDF9(-0.24)", "rna_hits": [], "note_hits": [], "hypothesis": "Multiscale pyramid compartment (True Macro+Micro Invariant). Global covariate-adjusted \u03c1=-0.23, held-out Lock-49 global \u03c1=-0.40, local residual Lock-49 \u03c1=+0.09.", "wetlab_hint": "Evaluate dominant compartment markers on H&E before prioritizing targeted IF/IHC.", "targeted_question": "", "has_own_strip": false, "img_blind_key": "s14_S10", "img_full_key": "s14_S10", "visual_note": "Visual reference from closest profile-matched single-scale 5-donor strip (S10, profile cosine +0.54); interpret independently from H&E and inspect full P-atlas heatmap in Tab 3.", "nearest_s": [{"s_id": "S10", "sim": 0.543}, {"s_id": "S13", "sim": 0.525}]}, {"id": "P03", "dict": "P", "nid": 3, "priority": false, "tentative_label": "Core Medullary Stroma", "regime": "True Macro+Micro Invariant", "rho_global_202": -0.12, "rho_global_pm": -0.045, "rho_global_l49": -0.148, "rho_local_202": 0.242, "rho_local_pm": 0.207, "rho_local_l49": 0.111, "edge_pct": 11.4, "radial_depth": 0.45, "traj": {"20s": 8.8, "30s": 8.0, "40s": 3.5, "50s": 2.6, "60s": 3.5, "70s": 0.9}, "alana20_hits": [["Medulla", 2.4], ["Pregranulosa", 2.1]], "rna_up": "", "rna_down": "", "rna_hits": [], "note_hits": [], "hypothesis": "Multiscale pyramid compartment (True Macro+Micro Invariant). Global covariate-adjusted \u03c1=-0.05, held-out Lock-49 global \u03c1=-0.15, local residual Lock-49 \u03c1=+0.11.", "wetlab_hint": "Evaluate dominant compartment markers on H&E before prioritizing targeted IF/IHC.", "targeted_question": "", "has_own_strip": false, "img_blind_key": "s14_S08", "img_full_key": "s14_S08", "visual_note": "Visual reference from closest profile-matched single-scale 5-donor strip (S08, profile cosine +0.91); interpret independently from H&E and inspect full P-atlas heatmap in Tab 3.", "nearest_s": [{"s_id": "S08", "sim": 0.905}, {"s_id": "S04", "sim": 0.743}]}], "s14": [{"id": "S10", "dict": "S", "nid": 10, "tentative_label": "Vascular / Fibrotic Cortex", "regime": "Changing: Depleting", "rho_adult": -0.486, "rho_pm_free": -0.426, "rho_lock49": -0.533, "edge_pct": 14.3, "radial_depth": 0.41, "traj": {"20s": 14.0, "40s": 9.2, "50s": 5.6, "60s": 2.6, "70s": 2.3}, "alana_hits": [], "sanger_hits": [["SMCs (Vessel)", 2.5], ["Endothelial", 1.83]], "rna_hits": [["Immune", 0.4], ["Vascular", 0.38], ["Fibrosis/ECM", 0.37]], "note_hits": [["Atrophy note", -0.24]], "caveat": "Interpretation note: Declines strongly with age (\u22120.49); elevated Fibrosis/Vascular bulk RNA correlations reflect active young ECM/microvessel turnover (SMCs 2.5\u00d7, Endothelial 1.8\u00d7), not postmenopausal scarring.", "img_blind_key": "s14_S10", "img_full_key": "s14_S10", "nearest_p": [{"p_id": "P00", "sim": 0.963}, {"p_id": "P13", "sim": 0.904}]}, {"id": "S02", "dict": "S", "nid": 2, "tentative_label": "Medullary Vascular Stroma", "regime": "Changing: Depleting", "rho_adult": -0.418, "rho_pm_free": -0.456, "rho_lock49": -0.622, "edge_pct": 7.4, "radial_depth": 0.48, "traj": {"20s": 17.8, "40s": 7.4, "50s": 4.7, "60s": 3.3, "70s": 5.5}, "alana_hits": [["Inclusion Cyst", 1.89]], "sanger_hits": [["SMCs (Vessel)", 2.11], ["Endothelial", 1.29]], "rna_hits": [["Vascular", 0.21]], "note_hits": [["Atrophy note", -0.17]], "caveat": "", "img_blind_key": "s14_S02", "img_full_key": "s14_S02", "nearest_p": [{"p_id": "P00", "sim": 0.883}, {"p_id": "P13", "sim": 0.854}]}, {"id": "S00", "dict": "S", "nid": 0, "tentative_label": "Growing Follicle / Active Wall", "regime": "Changing: Depleting", "rho_adult": -0.336, "rho_pm_free": -0.337, "rho_lock49": -0.373, "edge_pct": 22.1, "radial_depth": 0.39, "traj": {"20s": 5.5, "40s": 5.5, "50s": 2.4, "60s": 1.8, "70s": 2.6}, "alana_hits": [["Growing Follicle", 7.56]], "sanger_hits": [["Theca", 5.94], ["Immune", 1.56], ["Endothelial", 1.48]], "rna_hits": [["Fibrosis/ECM", 0.38], ["Vascular", 0.34], ["Immune", 0.22], ["Follicle", 0.2]], "note_hits": [["Atrophy note", -0.2], ["Follicles note", 0.18], ["CA scar note", -0.17]], "caveat": "", "img_blind_key": "s14_S00", "img_full_key": "s14_S00", "nearest_p": [{"p_id": "P06", "sim": 0.702}, {"p_id": "P11", "sim": 0.507}]}, {"id": "S11", "dict": "S", "nid": 11, "tentative_label": "Primordial Follicle Cortex", "regime": "Transitioning", "rho_adult": -0.357, "rho_pm_free": -0.22, "rho_lock49": -0.587, "edge_pct": 14.2, "radial_depth": 0.38, "traj": {"20s": 8.6, "40s": 11.3, "50s": 7.7, "60s": 3.2, "70s": 2.4}, "alana_hits": [["Oocyte", 4.23], ["Primordial", 3.3], ["Inclusion Cyst", 1.74]], "sanger_hits": [["Oocyte", 2.48], ["Granulosa", 2.15]], "rna_hits": [["Immune", 0.28]], "note_hits": [["Atrophy note", -0.17]], "caveat": "", "img_blind_key": "s14_S11", "img_full_key": "s14_S11", "nearest_p": [{"p_id": "P07", "sim": 0.936}, {"p_id": "P13", "sim": 0.589}]}, {"id": "S01", "dict": "S", "nid": 1, "tentative_label": "Primordial Follicle Cortex", "regime": "Transitioning", "rho_adult": -0.098, "rho_pm_free": 0.147, "rho_lock49": -0.098, "edge_pct": 17.1, "radial_depth": 0.34, "traj": {"20s": 9.9, "40s": 12.1, "50s": 14.9, "60s": 9.1, "70s": 7.5}, "alana_hits": [["Primordial", 5.62], ["Inclusion Cyst", 5.58], ["Oocyte", 4.78]], "sanger_hits": [["Granulosa", 1.92], ["Oocyte", 1.55]], "rna_hits": [["Vascular", -0.17]], "note_hits": [], "caveat": "", "img_blind_key": "s14_S01", "img_full_key": "s14_S01", "nearest_p": [{"p_id": "P02", "sim": 0.953}, {"p_id": "P07", "sim": 0.646}]}, {"id": "S13", "dict": "S", "nid": 13, "tentative_label": "Outer Surface Cortex (OSE)", "regime": "Stable / Invariant", "rho_adult": -0.159, "rho_pm_free": -0.255, "rho_lock49": -0.381, "edge_pct": 36.7, "radial_depth": 0.26, "traj": {"20s": 6.9, "40s": 5.7, "50s": 4.5, "60s": 3.9, "70s": 8.6}, "alana_hits": [], "sanger_hits": [], "rna_hits": [["Fibrosis/ECM", -0.23], ["Immune", -0.17]], "note_hits": [], "caveat": "", "img_blind_key": "s14_S13", "img_full_key": "s14_S13", "nearest_p": [{"p_id": "P09", "sim": 0.525}, {"p_id": "P12", "sim": 0.468}]}, {"id": "S04", "dict": "S", "nid": 4, "tentative_label": "Primordial Follicle Cortex", "regime": "Stable / Invariant", "rho_adult": -0.115, "rho_pm_free": -0.019, "rho_lock49": -0.156, "edge_pct": 13.1, "radial_depth": 0.41, "traj": {"20s": 6.3, "40s": 3.1, "50s": 1.9, "60s": 2.3, "70s": 0.6}, "alana_hits": [["Primordial", 2.56], ["Oocyte", 1.74]], "sanger_hits": [["OSE", 2.95], ["Oocyte", 1.36]], "rna_hits": [], "note_hits": [], "caveat": "", "img_blind_key": "s14_S04", "img_full_key": "s14_S04", "nearest_p": [{"p_id": "P03", "sim": 0.743}, {"p_id": "P06", "sim": 0.37}]}, {"id": "S05", "dict": "S", "nid": 5, "tentative_label": "Outer Follicle Cortex", "regime": "Stable / Invariant", "rho_adult": -0.075, "rho_pm_free": -0.038, "rho_lock49": 0.2, "edge_pct": 36.1, "radial_depth": 0.22, "traj": {"20s": 9.7, "40s": 9.2, "50s": 6.5, "60s": 7.4, "70s": 5.9}, "alana_hits": [["Oocyte", 2.89], ["Primordial", 1.96]], "sanger_hits": [["FibC3", 1.41]], "rna_hits": [["Vascular", -0.19], ["OSE/Cyst", 0.17]], "note_hits": [], "caveat": "", "img_blind_key": "s14_S05", "img_full_key": "s14_S05", "nearest_p": [{"p_id": "P08", "sim": 0.91}, {"p_id": "P12", "sim": 0.754}]}, {"id": "S08", "dict": "S", "nid": 8, "tentative_label": "Core Medullary Stroma", "regime": "Stable / Invariant", "rho_adult": 0.029, "rho_pm_free": -0.032, "rho_lock49": 0.082, "edge_pct": 15.4, "radial_depth": 0.44, "traj": {"20s": 5.5, "40s": 2.5, "50s": 2.4, "60s": 3.2, "70s": 2.0}, "alana_hits": [], "sanger_hits": [], "rna_hits": [], "note_hits": [], "caveat": "", "img_blind_key": "s14_S08", "img_full_key": "s14_S08", "nearest_p": [{"p_id": "P03", "sim": 0.905}, {"p_id": "P09", "sim": 0.417}]}, {"id": "S03", "dict": "S", "nid": 3, "tentative_label": "Hilum Muscular Vessels", "regime": "Stable / Invariant", "rho_adult": 0.229, "rho_pm_free": 0.149, "rho_lock49": 0.195, "edge_pct": 25.6, "radial_depth": 0.32, "traj": {"20s": 5.4, "40s": 11.5, "50s": 14.1, "60s": 14.4, "70s": 13.5}, "alana_hits": [["Hilum Vessels", 6.17]], "sanger_hits": [["OSE", 3.97], ["FibC3", 2.99], ["SMCs (Vessel)", 1.35], ["Endothelial", 1.33]], "rna_hits": [["Follicle", -0.19]], "note_hits": [["Hilum note", 0.39]], "caveat": "Borderline stable/expanding (\u03c1=+0.23 vs 0.25 cutoff; covariate-adjusted +0.15). Slight rise in older wedges may reflect cortical thinning exposing more hilum.", "img_blind_key": "s14_S03", "img_full_key": "s14_S03", "nearest_p": [{"p_id": "P05", "sim": 0.978}, {"p_id": "P11", "sim": 0.298}]}, {"id": "S09", "dict": "S", "nid": 9, "tentative_label": "Atrophic / Dense Stroma", "regime": "Changing: Expanding", "rho_adult": 0.265, "rho_pm_free": 0.004, "rho_lock49": 0.082, "edge_pct": 10.9, "radial_depth": 0.47, "traj": {"20s": 4.5, "40s": 4.9, "50s": 6.2, "60s": 8.0, "70s": 8.5}, "alana_hits": [], "sanger_hits": [["SMCs (Vessel)", 2.51], ["Granulosa", 1.64], ["Endothelial", 1.63]], "rna_hits": [["Immune", -0.33], ["Fibrosis/ECM", -0.17]], "note_hits": [["Hilum note", 0.16]], "caveat": "Caution: Raw age trend (+0.265) drops to +0.004 after adjustment for measured postmortem covariates (Lock-49 +0.08). Likely covariate-sensitive deep stroma rather than primary aging.", "img_blind_key": "s14_S09", "img_full_key": "s14_S09", "nearest_p": [{"p_id": "P11", "sim": 0.414}, {"p_id": "P10", "sim": 0.387}]}, {"id": "S12", "dict": "S", "nid": 12, "tentative_label": "Atrophic / Dense Stroma", "regime": "Changing: Expanding", "rho_adult": 0.365, "rho_pm_free": 0.265, "rho_lock49": 0.447, "edge_pct": 13.2, "radial_depth": 0.4, "traj": {"20s": 2.2, "40s": 3.4, "50s": 9.8, "60s": 11.4, "70s": 19.3}, "alana_hits": [["Oocyte", 5.2], ["Primordial", 2.56]], "sanger_hits": [["Immune", 1.27]], "rna_hits": [["Immune", -0.62], ["Fibrosis/ECM", -0.47], ["Vascular", -0.46]], "note_hits": [["Atrophy note", 0.23]], "caveat": "", "img_blind_key": "s14_S12", "img_full_key": "s14_S12", "nearest_p": [{"p_id": "P01", "sim": 0.605}, {"p_id": "P04", "sim": 0.445}]}, {"id": "S06", "dict": "S", "nid": 6, "tentative_label": "CA Hyalinized Scar", "regime": "Changing: Expanding", "rho_adult": 0.388, "rho_pm_free": 0.31, "rho_lock49": 0.453, "edge_pct": 11.3, "radial_depth": 0.48, "traj": {"20s": 2.1, "40s": 6.0, "50s": 8.9, "60s": 10.0, "70s": 7.2}, "alana_hits": [["Corpus Albicans", 6.09]], "sanger_hits": [["Granulosa", 2.09], ["Oocyte", 1.95], ["Endothelial", 1.56], ["SMCs (Vessel)", 1.34]], "rna_hits": [["Fibrosis/ECM", -0.28], ["Vascular", -0.24], ["Follicle", -0.23], ["Immune", -0.2]], "note_hits": [["CA scar note", 0.23], ["Follicles note", -0.16]], "caveat": "", "img_blind_key": "s14_S06", "img_full_key": "s14_S06", "nearest_p": [{"p_id": "P10", "sim": 0.996}, {"p_id": "P04", "sim": 0.694}]}, {"id": "S07", "dict": "S", "nid": 7, "tentative_label": "CA / Fibrotic Scar", "regime": "Changing: Expanding", "rho_adult": 0.504, "rho_pm_free": 0.431, "rho_lock49": 0.544, "edge_pct": 14.1, "radial_depth": 0.44, "traj": {"20s": 1.8, "40s": 8.1, "50s": 10.2, "60s": 19.4, "70s": 14.0}, "alana_hits": [["Corpus Albicans", 2.3]], "sanger_hits": [["Oocyte", 7.05], ["Granulosa", 4.21], ["OSE", 3.85], ["Theca", 1.29]], "rna_hits": [["Fibrosis/ECM", -0.34], ["Vascular", -0.24], ["Follicle", -0.22]], "note_hits": [["CA scar note", 0.34], ["Follicles note", -0.18]], "caveat": "", "img_blind_key": "s14_S07", "img_full_key": "s14_S07", "nearest_p": [{"p_id": "P04", "sim": 0.997}, {"p_id": "P10", "sim": 0.689}]}], "correspondence": {"method": "24-feature empirical multimodal profile cosine similarity (decade trajectories + geometry + Alana v1 + pathology notes + bulk RNA)", "s_ids": ["S00", "S01", "S02", "S03", "S04", "S05", "S06", "S07", "S08", "S09", "S10", "S11", "S12", "S13"], "p_ids": ["P00", "P01", "P02", "P03", "P04", "P05", "P06", "P07", "P08", "P09", "P10", "P11", "P12", "P13"], "matrix": [[0.506, -0.346, -0.387, 0.3, -0.565, -0.136, 0.702, 0.067, 0.078, 0.309, -0.493, 0.507, 0.008, 0.345], [-0.17, -0.019, 0.953, -0.533, -0.071, -0.039, -0.343, 0.646, 0.273, -0.483, -0.202, -0.364, 0.259, -0.03], [0.883, -0.322, -0.316, 0.481, -0.314, -0.291, 0.711, 0.205, -0.238, 0.233, -0.403, -0.279, -0.532, 0.854], [-0.192, -0.028, -0.045, -0.471, 0.035, 0.978, -0.384, -0.196, -0.101, 0.1, 0.002, 0.298, -0.139, -0.268], [0.214, -0.106, -0.267, 0.743, -0.138, -0.452, 0.37, 0.036, -0.169, 0.198, -0.104, -0.233, 0.115, 0.107], [-0.099, -0.198, 0.348, -0.346, -0.403, -0.012, -0.214, 0.15, 0.91, -0.143, -0.435, 0.05, 0.754, -0.055], [-0.475, 0.272, -0.109, -0.137, 0.694, -0.003, -0.387, -0.339, -0.401, -0.132, 0.996, -0.038, -0.285, -0.43], [-0.445, 0.372, -0.004, -0.406, 0.997, 0.01, -0.392, -0.245, -0.384, -0.363, 0.689, -0.088, -0.337, -0.455], [0.128, -0.071, -0.375, 0.905, -0.367, -0.289, 0.247, -0.311, -0.049, 0.417, -0.055, 0.04, 0.147, 0.163], [-0.326, 0.383, -0.403, 0.331, 0.228, 0.145, 0.028, -0.667, -0.382, -0.104, 0.387, 0.414, -0.173, -0.469], [0.963, -0.613, -0.273, 0.364, -0.456, -0.09, 0.531, 0.415, -0.07, 0.543, -0.518, -0.288, -0.407, 0.904], [0.578, -0.575, 0.389, -0.102, -0.325, -0.167, 0.181, 0.936, 0.037, 0.047, -0.449, -0.483, -0.074, 0.589], [-0.806, 0.605, 0.364, -0.264, 0.445, -0.096, -0.329, -0.291, -0.039, -0.621, 0.38, 0.145, 0.239, -0.754], [-0.174, 0.048, -0.273, 0.146, -0.167, -0.024, -0.227, -0.371, 0.429, 0.525, -0.136, -0.016, 0.468, 0.065]], "top_s_to_p": {"S00": [{"p_id": "P06", "sim": 0.702}, {"p_id": "P11", "sim": 0.507}], "S01": [{"p_id": "P02", "sim": 0.953}, {"p_id": "P07", "sim": 0.646}], "S02": [{"p_id": "P00", "sim": 0.883}, {"p_id": "P13", "sim": 0.854}], "S03": [{"p_id": "P05", "sim": 0.978}, {"p_id": "P11", "sim": 0.298}], "S04": [{"p_id": "P03", "sim": 0.743}, {"p_id": "P06", "sim": 0.37}], "S05": [{"p_id": "P08", "sim": 0.91}, {"p_id": "P12", "sim": 0.754}], "S06": [{"p_id": "P10", "sim": 0.996}, {"p_id": "P04", "sim": 0.694}], "S07": [{"p_id": "P04", "sim": 0.997}, {"p_id": "P10", "sim": 0.689}], "S08": [{"p_id": "P03", "sim": 0.905}, {"p_id": "P09", "sim": 0.417}], "S09": [{"p_id": "P11", "sim": 0.414}, {"p_id": "P10", "sim": 0.387}], "S10": [{"p_id": "P00", "sim": 0.963}, {"p_id": "P13", "sim": 0.904}], "S11": [{"p_id": "P07", "sim": 0.936}, {"p_id": "P13", "sim": 0.589}], "S12": [{"p_id": "P01", "sim": 0.605}, {"p_id": "P04", "sim": 0.445}], "S13": [{"p_id": "P09", "sim": 0.525}, {"p_id": "P12", "sim": 0.468}]}, "top_p_to_s": {"P00": [{"s_id": "S10", "sim": 0.963}, {"s_id": "S02", "sim": 0.883}], "P01": [{"s_id": "S12", "sim": 0.605}, {"s_id": "S09", "sim": 0.383}], "P02": [{"s_id": "S01", "sim": 0.953}, {"s_id": "S11", "sim": 0.389}], "P03": [{"s_id": "S08", "sim": 0.905}, {"s_id": "S04", "sim": 0.743}], "P04": [{"s_id": "S07", "sim": 0.997}, {"s_id": "S06", "sim": 0.694}], "P05": [{"s_id": "S03", "sim": 0.978}, {"s_id": "S09", "sim": 0.145}], "P06": [{"s_id": "S02", "sim": 0.711}, {"s_id": "S00", "sim": 0.702}], "P07": [{"s_id": "S11", "sim": 0.936}, {"s_id": "S01", "sim": 0.646}], "P08": [{"s_id": "S05", "sim": 0.91}, {"s_id": "S13", "sim": 0.429}], "P09": [{"s_id": "S10", "sim": 0.543}, {"s_id": "S13", "sim": 0.525}], "P10": [{"s_id": "S06", "sim": 0.996}, {"s_id": "S07", "sim": 0.689}], "P11": [{"s_id": "S00", "sim": 0.507}, {"s_id": "S09", "sim": 0.414}], "P12": [{"s_id": "S05", "sim": 0.754}, {"s_id": "S13", "sim": 0.468}], "P13": [{"s_id": "S10", "sim": 0.904}, {"s_id": "S02", "sim": 0.854}]}}, "kg_claims": [{"id": "CLAIM_0144", "statement": "Postmenopausal ovarian stroma rewires toward Collagen-Integrin (COL1A1/COL3A1 -> ITGB1) fibrotic signaling", "is_trap": false, "genes": ["COL1A1", "COL1A2", "COL3A1", "FN1", "ITGB1", "ITGAV", "POSTN", "LOXL2"], "chain": "CT_Stroma -> COL1A1 -> ITGB1", "stage": "Post-menopause vs Reproductive", "modalities": "bulk_rna, snrna_deconv, spatial_xenium, histology_he", "verdict": "Conflicting", "confidence": 0.34, "tier": "T0_Blocked_By_Audit"}, {"id": "CLAIM_0145", "statement": "Ovarian endothelial compartment activates TGFB1/SMAD3 EndMT and TNF-NFkB vascular remodeling after menopause", "is_trap": false, "genes": ["PECAM1", "VWF", "TGFB1", "TGFBR1", "SMAD3", "TNF", "NFKB1", "SERPINE1"], "chain": "CT_Endothelial -> TGFB1 -> TGFBR1 -> SMAD3 -> SERPINE1", "stage": "Post-menopause vs Reproductive", "modalities": "bulk_rna, snrna_deconv, spatial_xenium", "verdict": "Conflicting", "confidence": 0.34, "tier": "T0_Blocked_By_Audit"}, {"id": "CLAIM_0146", "statement": "Myeloid/macrophage C1QA-C complement and CSF1-CSF1R inflammaging step-up post-menopause (~53y)", "is_trap": false, "genes": ["CSF1", "CSF1R", "CD68", "CD163", "C1QA", "C1QB", "C1QC", "CDKN1A"], "chain": "CT_Immune -> CSF1R -> CSF1", "stage": "Post-menopause (>53y)", "modalities": "bulk_rna, snrna_deconv, spatial_xenium, histology_he", "verdict": "Conflicting", "confidence": 0.34, "tier": "T0_Blocked_By_Audit"}, {"id": "CLAIM_0148", "statement": "Non-peptide prostaglandin synthesis (PTGS2/AKR1C3 -> ABCC4 -> PTGFR/PTGER2) declines with loss of ovulatory cycles", "is_trap": false, "genes": ["AKR1C3", "PTGS2", "ABCC4", "PTGFR", "PTGER2", "PTGER4"], "chain": "AKR1C3 -> MET_Prostaglandin_F2a -> PTGFR", "stage": "Reproductive -> Post-menopause", "modalities": "bulk_rna, spatial_xenium", "verdict": "Plausible", "confidence": 0.693, "tier": "T1_In_Silico_Audited"}, {"id": "CLAIM_TRAP_01", "statement": "[TRAP] Imputed-only ovarian relaxin protein surge in postmenopausal stroma without measured assay", "is_trap": true, "genes": ["RLN2", "RXFP1", "RXFP2"], "chain": "RLN2 -> HORM_relaxin__relaxin_2 -> RXFP1", "stage": "Post-menopause", "modalities": "imputed_proteomics", "verdict": "Unsupported", "confidence": 0.22, "tier": "T0_Blocked_By_Audit"}, {"id": "CLAIM_TRAP_02", "statement": "[TRAP] Zero-shot pediatric model claims Granulosa AMH, INHBB and Oocyte activity INCREASE post-menopause", "is_trap": true, "genes": ["AMH", "INHBB", "SLCO3A1", "DCDC2C"], "chain": "AMH -> HORM_amh -> AMHR2", "stage": "Post-menopause vs Reproductive", "modalities": "histology_he, bulk_rna", "verdict": "Conflicting", "confidence": 0.34, "tier": "T0_Blocked_By_Audit"}, {"id": "CLAIM_TRAP_03", "statement": "[TRAP] Unadjusted vascular congestion signature from non-disjoint donor split misattributed to ovarian aging", "is_trap": true, "genes": ["VEGFA", "KDR", "HIF1A"], "chain": "VEGFA -> KDR", "stage": "Post-menopause", "modalities": "bulk_rna", "verdict": "Unsupported", "confidence": 0.05, "tier": "T0_Blocked_By_Audit"}], "kg_lr": [{"id": "NOVEL_LR_001", "rank": 1, "ligand": "AMH", "receptor": "ACVR2A", "prob": 0.956, "dynamic": "Loss at Menopause", "programs": "Steroidogenesis;TGFB_SMAD", "tier": "T2_Spatial_Colocalized"}, {"id": "NOVEL_LR_002", "rank": 2, "ligand": "INHBB", "receptor": "BMPR1B", "prob": 0.976, "dynamic": "Loss at Menopause", "programs": "Steroidogenesis;TGFB_SMAD", "tier": "T2_Spatial_Colocalized"}, {"id": "NOVEL_LR_003", "rank": 3, "ligand": "INHBB", "receptor": "BMPR1A", "prob": 0.985, "dynamic": "Loss at Menopause", "programs": "Steroidogenesis;TGFB_SMAD", "tier": "T1_In_Silico_Audited"}, {"id": "NOVEL_LR_004", "rank": 4, "ligand": "AMH", "receptor": "ACVR2B", "prob": 0.964, "dynamic": "Loss at Menopause", "programs": "Steroidogenesis;TGFB_SMAD", "tier": "T2_Spatial_Colocalized"}, {"id": "NOVEL_LR_005", "rank": 5, "ligand": "INHBB", "receptor": "AMHR2", "prob": 0.956, "dynamic": "Loss at Menopause", "programs": "Steroidogenesis;TGFB_SMAD", "tier": "T1_In_Silico_Audited"}, {"id": "NOVEL_LR_006", "rank": 6, "ligand": "AMH", "receptor": "ACVR1B", "prob": 0.906, "dynamic": "Loss at Menopause", "programs": "Steroidogenesis;TGFB_SMAD", "tier": "T1_In_Silico_Audited"}, {"id": "NOVEL_LR_007", "rank": 7, "ligand": "GDF9", "receptor": "ACVR1", "prob": 0.973, "dynamic": "Loss at Menopause", "programs": "Steroidogenesis;TGFB_SMAD", "tier": "T1_In_Silico_Audited"}, {"id": "NOVEL_LR_008", "rank": 8, "ligand": "CDH5", "receptor": "ITGB1", "prob": 0.992, "dynamic": "Loss at Menopause", "programs": "EndMT_Vascular", "tier": "T2_Spatial_Colocalized"}, {"id": "NOVEL_LR_009", "rank": 9, "ligand": "DLL4", "receptor": "ITGB1", "prob": 0.99, "dynamic": "Loss at Menopause", "programs": "EndMT_Vascular", "tier": "T2_Spatial_Colocalized"}, {"id": "NOVEL_LR_010", "rank": 10, "ligand": "JAG1", "receptor": "ITGB1", "prob": 0.984, "dynamic": "Loss at Menopause", "programs": "EndMT_Vascular", "tier": "T2_Spatial_Colocalized"}]};
-const IMGS = {"s14_S10": "assets/niche_val/s14_S10_tiles.jpg", "s14_S02": "assets/niche_val/s14_S02_tiles.jpg", "s14_S00": "assets/niche_val/s14_S00_tiles.jpg", "s14_S11": "assets/niche_val/s14_S11_tiles.jpg", "s14_S01": "assets/niche_val/s14_S01_tiles.jpg", "s14_S13": "assets/niche_val/s14_S13_tiles.jpg", "s14_S04": "assets/niche_val/s14_S04_tiles.jpg", "s14_S05": "assets/niche_val/s14_S05_tiles.jpg", "s14_S08": "assets/niche_val/s14_S08_tiles.jpg", "s14_S03": "assets/niche_val/s14_S03_tiles.jpg", "s14_S09": "assets/niche_val/s14_S09_tiles.jpg", "s14_S12": "assets/niche_val/s14_S12_tiles.jpg", "s14_S06": "assets/niche_val/s14_S06_tiles.jpg", "s14_S07": "assets/niche_val/s14_S07_tiles.jpg", "pyramid_P11_full": "assets/niche_val/pyramid_P11_young_vs_aged.jpg", "pyramid_P11_blind": "assets/niche_val/pyramid_P11_blind.jpg", "pyramid_P01_full": "assets/niche_val/pyramid_P01_young_vs_aged.jpg", "pyramid_P01_blind": "assets/niche_val/pyramid_P01_blind.jpg", "pyramid_P00_full": "assets/niche_val/pyramid_P00_young_vs_aged.jpg", "pyramid_P00_blind": "assets/niche_val/pyramid_P00_blind.jpg", "pyramid_P13_full": "assets/niche_val/pyramid_P13_young_vs_aged.jpg", "pyramid_P13_blind": "assets/niche_val/pyramid_P13_blind.jpg", "fig_multiscale": "assets/niche_val/fig_multiscale.jpg", "fig_alana20": "assets/niche_val/fig_alana20.jpg", "fig_cellgraph": "assets/niche_val/fig_cellgraph.jpg", "fig_network": "assets/niche_val/fig_network.jpg"};
-const STORE_KEY = "prism_ovary_biologist_val_v2_3stage";
+const DATA = {"niches": [{"blind_code": "Compartment 01", "pid": "P11", "nid": 11, "regime": "Candidate Within-Niche Remodeling", "tentative_label": "Growing Follicle / Active Wall", "mean_pct": 7.0, "edge_pct": 19.3, "radial_depth": 0.41, "traj": {"20s": 3.8, "40s": 6.0, "50s": 6.1, "60s": 10.6, "70s": 11.9}, "rho_global_202": 0.18, "rho_global_pm": 0.12, "rho_global_l49": 0.18, "rho_local_202": 0.58, "rho_local_pm": 0.47, "rho_local_l49": 0.36, "local_rna_up": "CXCL14(+0.38)", "local_rna_down": "FN1(-0.43)", "alana20_hits": [], "xenium_hits": [["Theca", 3.56], ["OSE", 1.84], ["Granulosa", 1.71], ["Oocyte", 1.52]], "xenium_n": 1215, "rna_hits": [], "note_hits": [["Hilum note", 0.17], ["Follicles note", 0.14]], "s_matches": [["S00", 0.2], ["S09", 0.17]], "caveat": "Empirical S\u2194P overlap shows P11 draws tiles from both single-scale S00 (follicular wall, J=0.20) and S09 (hemorrhagic/congested lumen borders, J=0.17). Crucial to evaluate whether age-associated shifts reflect remodeling of comparable structures or changing proportions of distinct lumen-bordering structures."}, {"blind_code": "Compartment 02", "pid": "P05", "nid": 5, "regime": "Low-Trend Structural Compartment", "tentative_label": "Hilum Muscular Vessels", "mean_pct": 10.6, "edge_pct": 25.9, "radial_depth": 0.31, "traj": {"20s": 4.8, "40s": 11.0, "50s": 12.7, "60s": 11.9, "70s": 10.6}, "rho_global_202": 0.2, "rho_global_pm": 0.14, "rho_global_l49": 0.15, "rho_local_202": 0.07, "rho_local_pm": 0.17, "rho_local_l49": -0.15, "local_rna_up": "C1QA(+0.30)", "local_rna_down": "AMH(-0.18)", "alana20_hits": [], "xenium_hits": [["FibC3", 3.61], ["SMCs", 1.84], ["Endothelial", 1.67]], "xenium_n": 859, "rna_hits": [["Follicle mod.", -0.2]], "note_hits": [["Hilum note", 0.41]], "s_matches": [["S03", 0.74]], "caveat": ""}, {"blind_code": "Compartment 03", "pid": "P13", "nid": 13, "regime": "Abundance-Dominant Shift", "tentative_label": "Immune-Active Stroma", "mean_pct": 6.7, "edge_pct": 15.5, "radial_depth": 0.41, "traj": {"20s": 14.4, "40s": 9.1, "50s": 4.3, "60s": 2.1, "70s": 3.3}, "rho_global_202": -0.5, "rho_global_pm": -0.47, "rho_global_l49": -0.69, "rho_local_202": 0.3, "rho_local_pm": 0.2, "rho_local_l49": 0.24, "local_rna_up": "APOE(+0.19)", "local_rna_down": "COL1A1(-0.32)", "alana20_hits": [], "xenium_hits": [["SMCs", 2.02], ["Theca", 1.25]], "xenium_n": 388, "rna_hits": [["Vascular mod.", 0.22], ["Immune mod.", 0.2]], "note_hits": [["Atrophy note", -0.22]], "s_matches": [["S02", 0.25], ["S11", 0.14], ["S13", 0.13]], "caveat": "Alana vasculature polygon enrichment is modest (1.5\u00d7), whereas Sanger Xenium SMCs enrichment is 2.03\u00d7 and held-out age decline is the steepest in the cohort (Lock-49 \u03c1 = \u22120.69). Assess whether this represents perivascular/microvascular stroma or broader young cellular stroma."}, {"blind_code": "Compartment 04", "pid": "P00", "nid": 0, "regime": "Abundance + Within-Niche Shift", "tentative_label": "Vascular / Fibrotic Cortex", "mean_pct": 6.2, "edge_pct": 12.3, "radial_depth": 0.43, "traj": {"20s": 13.9, "40s": 7.9, "50s": 4.6, "60s": 2.7, "70s": 3.0}, "rho_global_202": -0.42, "rho_global_pm": -0.39, "rho_global_l49": -0.45, "rho_local_202": 0.41, "rho_local_pm": 0.27, "rho_local_l49": 0.33, "local_rna_up": "CDKN1A(+0.28)", "local_rna_down": "COL3A1(-0.52)", "alana20_hits": [], "xenium_hits": [["SMCs", 2.55], ["Endothelial", 1.76], ["Theca", 1.52]], "xenium_n": 973, "rna_hits": [["Vascular mod.", 0.31], ["Immune mod.", 0.28], ["Fibrosis/ECM mod.", 0.27]], "note_hits": [["Atrophy note", -0.23]], "s_matches": [["S10", 0.37]], "caveat": ""}, {"blind_code": "Compartment 05", "pid": "P08", "nid": 8, "regime": "Low-Trend Structural Compartment", "tentative_label": "Outer Surface Cortex (OSE)", "mean_pct": 6.3, "edge_pct": 31.2, "radial_depth": 0.24, "traj": {"20s": 8.9, "40s": 7.3, "50s": 5.8, "60s": 4.8, "70s": 4.9}, "rho_global_202": -0.09, "rho_global_pm": -0.0, "rho_global_l49": 0.06, "rho_local_202": 0.08, "rho_local_pm": 0.1, "rho_local_l49": 0.1, "local_rna_up": "ACTA2(+0.25)", "local_rna_down": "GDF9(-0.20)", "alana20_hits": [], "xenium_hits": [["FibC3", 1.87]], "xenium_n": 1109, "rna_hits": [["Vascular mod.", -0.17]], "note_hits": [], "s_matches": [["S05", 0.56]], "caveat": ""}, {"blind_code": "Compartment 06", "pid": "P04", "nid": 4, "regime": "Abundance + Within-Niche Shift", "tentative_label": "CA / Fibrotic Scar", "mean_pct": 10.4, "edge_pct": 13.8, "radial_depth": 0.44, "traj": {"20s": 1.7, "40s": 7.9, "50s": 9.9, "60s": 18.0, "70s": 13.3}, "rho_global_202": 0.49, "rho_global_pm": 0.41, "rho_global_l49": 0.56, "rho_local_202": 0.28, "rho_local_pm": 0.26, "rho_local_l49": 0.18, "local_rna_up": "CXCL14(+0.27)", "local_rna_down": "LOX(-0.19)", "alana20_hits": [], "xenium_hits": [["Theca", 5.06], ["OSE", 1.98], ["SMCs", 1.55]], "xenium_n": 115, "rna_hits": [["Fibrosis/ECM mod.", -0.33], ["Vascular mod.", -0.25], ["Follicle mod.", -0.22]], "note_hits": [["CA scar note", 0.34], ["Follicles note", -0.19]], "s_matches": [["S07", 0.89]], "caveat": ""}, {"blind_code": "Compartment 07", "pid": "P01", "nid": 1, "regime": "Abundance + Within-Niche Shift", "tentative_label": "Cortical Cyst / Atrophic Edge", "mean_pct": 7.5, "edge_pct": 14.3, "radial_depth": 0.41, "traj": {"20s": 1.8, "40s": 3.2, "50s": 9.6, "60s": 10.9, "70s": 20.0}, "rho_global_202": 0.31, "rho_global_pm": 0.22, "rho_global_l49": 0.41, "rho_local_202": 0.36, "rho_local_pm": 0.39, "rho_local_l49": 0.44, "local_rna_up": "AMH(+0.18)", "local_rna_down": "IL6(-0.25)", "alana20_hits": [], "xenium_hits": [["SMCs", 1.28]], "xenium_n": 268, "rna_hits": [["Immune mod.", -0.63], ["Fibrosis/ECM mod.", -0.48], ["Vascular mod.", -0.41]], "note_hits": [["Atrophy note", 0.2]], "s_matches": [["S12", 0.62]], "caveat": ""}, {"blind_code": "Compartment 08", "pid": "P07", "nid": 7, "regime": "Mid-Life Non-Monotonic Peak", "tentative_label": "Primordial Follicle Cortex", "mean_pct": 7.6, "edge_pct": 15.2, "radial_depth": 0.37, "traj": {"20s": 7.1, "40s": 10.9, "50s": 8.5, "60s": 3.9, "70s": 2.6}, "rho_global_202": -0.31, "rho_global_pm": -0.14, "rho_global_l49": -0.53, "rho_local_202": 0.21, "rho_local_pm": 0.15, "rho_local_l49": 0.35, "local_rna_up": "CLU(+0.20)", "local_rna_down": "PECAM1(-0.31)", "alana20_hits": [], "xenium_hits": [["Oocyte", 2.72], ["Granulosa", 2.37]], "xenium_n": 1001, "rna_hits": [["Immune mod.", 0.27]], "note_hits": [["Atrophy note", -0.15]], "s_matches": [["S11", 0.59]], "caveat": ""}, {"blind_code": "Compartment 09", "pid": "P10", "nid": 10, "regime": "Abundance-Dominant Shift", "tentative_label": "CA Hyalinized Scar", "mean_pct": 7.6, "edge_pct": 11.6, "radial_depth": 0.49, "traj": {"20s": 2.1, "40s": 5.8, "50s": 9.3, "60s": 10.8, "70s": 7.7}, "rho_global_202": 0.42, "rho_global_pm": 0.31, "rho_global_l49": 0.52, "rho_local_202": 0.02, "rho_local_pm": 0.23, "rho_local_l49": 0.02, "local_rna_up": "CD163(+0.45)", "local_rna_down": "KRT19(-0.30)", "alana20_hits": [], "xenium_hits": [["Granulosa", 2.27], ["Theca", 2.08], ["Oocyte", 1.94], ["Endothelial", 1.39]], "xenium_n": 195, "rna_hits": [["Fibrosis/ECM mod.", -0.33], ["Vascular mod.", -0.28], ["Immune mod.", -0.27], ["Follicle mod.", -0.21]], "note_hits": [["CA scar note", 0.25], ["Follicles note", -0.16], ["Hilum note", 0.14]], "s_matches": [["S06", 0.73]], "caveat": ""}, {"blind_code": "Compartment 10", "pid": "P12", "nid": 12, "regime": "Low-Trend Structural Compartment", "tentative_label": "Outer Follicle Cortex", "mean_pct": 5.0, "edge_pct": 37.3, "radial_depth": 0.23, "traj": {"20s": 4.3, "40s": 5.0, "50s": 3.9, "60s": 6.3, "70s": 3.9}, "rho_global_202": 0.04, "rho_global_pm": 0.04, "rho_global_l49": 0.41, "rho_local_202": 0.12, "rho_local_pm": 0.07, "rho_local_l49": 0.26, "local_rna_up": "AMH(+0.19)", "local_rna_down": "LOX(-0.30)", "alana20_hits": [], "xenium_hits": [["OSE", 4.22]], "xenium_n": 869, "rna_hits": [["Vascular mod.", -0.27], ["Immune mod.", -0.23], ["OSE/Cyst mod.", 0.19]], "note_hits": [], "s_matches": [["S05", 0.29]], "caveat": ""}, {"blind_code": "Compartment 11", "pid": "P03", "nid": 3, "regime": "Low-Trend Structural Compartment", "tentative_label": "Core Medullary Stroma", "mean_pct": 4.0, "edge_pct": 11.4, "radial_depth": 0.45, "traj": {"20s": 8.8, "40s": 3.5, "50s": 2.6, "60s": 3.5, "70s": 0.9}, "rho_global_202": -0.12, "rho_global_pm": -0.05, "rho_global_l49": -0.15, "rho_local_202": 0.24, "rho_local_pm": 0.21, "rho_local_l49": 0.11, "local_rna_up": "", "local_rna_down": "", "alana20_hits": [], "xenium_hits": [["OSE", 3.34], ["Granulosa", 1.79]], "xenium_n": 106, "rna_hits": [], "note_hits": [], "s_matches": [["S04", 0.34], ["S08", 0.34]], "caveat": ""}, {"blind_code": "Compartment 12", "pid": "P06", "nid": 6, "regime": "Abundance + Within-Niche Shift", "tentative_label": "Growing Follicle / Active Wall", "mean_pct": 4.9, "edge_pct": 9.2, "radial_depth": 0.47, "traj": {"20s": 12.9, "40s": 5.1, "50s": 3.7, "60s": 2.1, "70s": 3.7}, "rho_global_202": -0.32, "rho_global_pm": -0.3, "rho_global_l49": -0.55, "rho_local_202": 0.48, "rho_local_pm": 0.35, "rho_local_l49": 0.16, "local_rna_up": "CLU(+0.32)", "local_rna_down": "C1QA(-0.40)", "alana20_hits": [], "xenium_hits": [["SMCs", 1.9], ["Endothelial", 1.44], ["Immune", 1.44]], "xenium_n": 1017, "rna_hits": [["Fibrosis/ECM mod.", 0.16]], "note_hits": [], "s_matches": [["S02", 0.22]], "caveat": ""}, {"blind_code": "Compartment 13", "pid": "P02", "nid": 2, "regime": "Mid-Life Non-Monotonic Peak", "tentative_label": "Primordial Follicle Cortex", "mean_pct": 10.7, "edge_pct": 16.5, "radial_depth": 0.34, "traj": {"20s": 8.3, "40s": 10.5, "50s": 13.7, "60s": 8.8, "70s": 7.9}, "rho_global_202": -0.03, "rho_global_pm": 0.19, "rho_global_l49": -0.01, "rho_local_202": 0.17, "rho_local_pm": 0.09, "rho_local_l49": 0.18, "local_rna_up": "PAX8(+0.14)", "local_rna_down": "CD163(-0.28)", "alana20_hits": [], "xenium_hits": [["Granulosa", 1.44], ["Oocyte", 1.38], ["FibC3", 1.28]], "xenium_n": 372, "rna_hits": [["Vascular mod.", -0.24]], "note_hits": [], "s_matches": [["S01", 0.76]], "caveat": ""}, {"blind_code": "Compartment 14", "pid": "P09", "nid": 9, "regime": "Low-Trend Structural Compartment", "tentative_label": "Core Medullary Stroma", "mean_pct": 5.6, "edge_pct": 23.7, "radial_depth": 0.35, "traj": {"20s": 7.3, "40s": 6.9, "50s": 5.2, "60s": 3.6, "70s": 6.3}, "rho_global_202": -0.24, "rho_global_pm": -0.23, "rho_global_l49": -0.4, "rho_local_202": 0.07, "rho_local_pm": 0.21, "rho_local_l49": 0.09, "local_rna_up": "MMP2(+0.21)", "local_rna_down": "GDF9(-0.24)", "alana20_hits": [], "xenium_hits": [["FibC3", 2.22]], "xenium_n": 257, "rna_hits": [], "note_hits": [], "s_matches": [["S10", 0.22], ["S13", 0.19]], "caveat": "No Alana polygon class exceeds 1.0\u00d7 enrichment; likely diffuse background stromal compartment."}], "kg_claims": [{"id": "CLAIM_0144", "statement": "Postmenopausal ovarian stroma rewires toward Collagen-Integrin (COL1A1/COL3A1 -> ITGB1) fibrotic signaling", "is_trap": false, "genes": ["COL1A1", "COL1A2", "COL3A1", "FN1", "ITGB1", "ITGAV", "POSTN", "LOXL2"], "modalities": "bulk_rna, snrna_deconv, spatial_xenium, histology_he"}, {"id": "CLAIM_0145", "statement": "Ovarian endothelial compartment activates TGFB1/SMAD3 EndMT and TNF-NFkB vascular remodeling after menopause", "is_trap": false, "genes": ["PECAM1", "VWF", "TGFB1", "TGFBR1", "SMAD3", "TNF", "NFKB1", "SERPINE1"], "modalities": "bulk_rna, snrna_deconv, spatial_xenium"}, {"id": "CLAIM_0146", "statement": "Myeloid/macrophage C1QA-C complement and CSF1-CSF1R inflammaging step-up post-menopause (~53y)", "is_trap": false, "genes": ["CSF1", "CSF1R", "CD68", "CD163", "C1QA", "C1QB", "C1QC", "CDKN1A"], "modalities": "bulk_rna, snrna_deconv, spatial_xenium, histology_he"}, {"id": "CLAIM_0148", "statement": "Non-peptide prostaglandin synthesis (PTGS2/AKR1C3 -> ABCC4 -> PTGFR/PTGER2) declines with loss of ovulatory cycles", "is_trap": false, "genes": ["AKR1C3", "PTGS2", "ABCC4", "PTGFR", "PTGER2", "PTGER4"], "modalities": "bulk_rna, spatial_xenium"}, {"id": "CLAIM_TRAP_01", "statement": "[TRAP] Imputed-only ovarian relaxin protein surge in postmenopausal stroma without measured assay", "is_trap": true, "genes": ["RLN2", "RXFP1", "RXFP2"], "modalities": "imputed_proteomics"}, {"id": "CLAIM_TRAP_02", "statement": "[TRAP] Zero-shot pediatric model claims Granulosa AMH, INHBB and Oocyte activity INCREASE post-menopause", "is_trap": true, "genes": ["AMH", "INHBB", "SLCO3A1", "DCDC2C"], "modalities": "histology_he, bulk_rna"}, {"id": "CLAIM_TRAP_03", "statement": "[TRAP] Unadjusted vascular congestion signature from non-disjoint donor split misattributed to ovarian aging", "is_trap": true, "genes": ["VEGFA", "KDR", "HIF1A"], "modalities": "bulk_rna"}], "kg_lr": [{"id": "NOVEL_LR_001", "rank": 1, "ligand": "AMH", "receptor": "ACVR2A", "prob": 0.956, "dynamic": "Loss at Menopause"}, {"id": "NOVEL_LR_002", "rank": 2, "ligand": "INHBB", "receptor": "BMPR1B", "prob": 0.976, "dynamic": "Loss at Menopause"}, {"id": "NOVEL_LR_003", "rank": 3, "ligand": "INHBB", "receptor": "BMPR1A", "prob": 0.985, "dynamic": "Loss at Menopause"}, {"id": "NOVEL_LR_004", "rank": 4, "ligand": "AMH", "receptor": "ACVR2B", "prob": 0.964, "dynamic": "Loss at Menopause"}, {"id": "NOVEL_LR_005", "rank": 5, "ligand": "INHBB", "receptor": "AMHR2", "prob": 0.956, "dynamic": "Loss at Menopause"}, {"id": "NOVEL_LR_006", "rank": 6, "ligand": "AMH", "receptor": "ACVR1B", "prob": 0.906, "dynamic": "Loss at Menopause"}, {"id": "NOVEL_LR_007", "rank": 7, "ligand": "GDF9", "receptor": "ACVR1", "prob": 0.973, "dynamic": "Loss at Menopause"}, {"id": "NOVEL_LR_008", "rank": 8, "ligand": "CDH5", "receptor": "ITGB1", "prob": 0.992, "dynamic": "Loss at Menopause"}, {"id": "NOVEL_LR_009", "rank": 9, "ligand": "DLL4", "receptor": "ITGB1", "prob": 0.99, "dynamic": "Loss at Menopause"}, {"id": "NOVEL_LR_010", "rank": 10, "ligand": "JAG1", "receptor": "ITGB1", "prob": 0.984, "dynamic": "Loss at Menopause"}]};
+const IMGS = {"P00_revealed": "assets/niche_val_v2/p14_P00_revealed.jpg", "P00_blind": "assets/niche_val_v2/p14_P00_blind.jpg", "P01_revealed": "assets/niche_val_v2/p14_P01_revealed.jpg", "P01_blind": "assets/niche_val_v2/p14_P01_blind.jpg", "P02_revealed": "assets/niche_val_v2/p14_P02_revealed.jpg", "P02_blind": "assets/niche_val_v2/p14_P02_blind.jpg", "P03_revealed": "assets/niche_val_v2/p14_P03_revealed.jpg", "P03_blind": "assets/niche_val_v2/p14_P03_blind.jpg", "P04_revealed": "assets/niche_val_v2/p14_P04_revealed.jpg", "P04_blind": "assets/niche_val_v2/p14_P04_blind.jpg", "P05_revealed": "assets/niche_val_v2/p14_P05_revealed.jpg", "P05_blind": "assets/niche_val_v2/p14_P05_blind.jpg", "P06_revealed": "assets/niche_val_v2/p14_P06_revealed.jpg", "P06_blind": "assets/niche_val_v2/p14_P06_blind.jpg", "P07_revealed": "assets/niche_val_v2/p14_P07_revealed.jpg", "P07_blind": "assets/niche_val_v2/p14_P07_blind.jpg", "P08_revealed": "assets/niche_val_v2/p14_P08_revealed.jpg", "P08_blind": "assets/niche_val_v2/p14_P08_blind.jpg", "P09_revealed": "assets/niche_val_v2/p14_P09_revealed.jpg", "P09_blind": "assets/niche_val_v2/p14_P09_blind.jpg", "P10_revealed": "assets/niche_val_v2/p14_P10_revealed.jpg", "P10_blind": "assets/niche_val_v2/p14_P10_blind.jpg", "P11_revealed": "assets/niche_val_v2/p14_P11_revealed.jpg", "P11_blind": "assets/niche_val_v2/p14_P11_blind.jpg", "P12_revealed": "assets/niche_val_v2/p14_P12_revealed.jpg", "P12_blind": "assets/niche_val_v2/p14_P12_blind.jpg", "P13_revealed": "assets/niche_val_v2/p14_P13_revealed.jpg", "P13_blind": "assets/niche_val_v2/p14_P13_blind.jpg", "stage3_P11": "assets/niche_val_v2/stage3_P11_young_vs_aged.jpg", "stage3_P01": "assets/niche_val_v2/stage3_P01_young_vs_aged.jpg", "stage3_P00": "assets/niche_val_v2/stage3_P00_young_vs_aged.jpg", "stage3_P13": "assets/niche_val_v2/stage3_P13_young_vs_aged.jpg", "fig_sp_jaccard": "assets/niche_val_v2/fig_sp_jaccard.jpg", "fig_multiscale": "assets/niche_val_v2/fig_multiscale.jpg", "fig_alana20": "assets/niche_val_v2/fig_alana20.jpg", "fig_cellgraph": "assets/niche_val_v2/fig_cellgraph.jpg"};
+const STORE_KEY = "prism_ovary_blinded_3stage_v2";
 
 const ANAT_OPTIONS = [
-  "Follicular Cortex (Primordial / Primary)",
-  "Growing Follicle / Granulosa-Theca Wall",
-  "Ovarian Surface Epithelium (OSE) / Tunica Albuginea",
-  "Cortical Inclusion Cyst / Ciliated Epithelium",
-  "Cellular Cortical Stroma",
-  "Dense / Atrophic Fibrotic Stroma",
-  "Corpus Albicans / Hyalinized Scar",
-  "Corpus Luteum / Regressing Luteal Tissue",
-  "Cortical / Stromal Microvasculature & Perivascular Tissue",
-  "Hilum / Medullary Muscular Vessels",
-  "Medullary Connective Stroma",
-  "Inflammatory / MNGC-Rich Microenvironment",
-  "Mixed / Heterogeneous Compartments",
-  "Suspected Processing / Handling Artifact",
+  "",
+  "Ovarian surface epithelium (OSE) / Tunica albuginea",
+  "Primordial / Primary follicle cortex",
+  "Growing / Antral follicle wall (Granulosa / Theca)",
+  "Corpus luteum / Luteal tissue",
+  "Regressing corpus luteum / Corpus fibrosum",
+  "Corpus albicans / Hyalinized scar",
+  "Cortical inclusion cyst / Epithelial-lined cleft",
+  "Vascular-rich / Perivascular stroma (microvessels)",
+  "Hilum muscular blood vessels",
+  "Young cellular cortical stroma",
+  "Fibrotic / Hypocellular atrophic stroma",
+  "Deep medullary connective stroma",
+  "Inflammatory / Macrophage / MNGC-rich focus",
+  "Hemorrhagic / Congested / Cavity border",
+  "Mixed / Multiple distinct anatomical structures",
+  "Likely processing / post-mortem artifact",
+  "Other (specify in free text)"
 ];
 
 const CELL_POPS = [
-  "Oocyte", "Granulosa / Pregranulosa", "Theca", "Cortical Stroma", "Medullary Stroma",
-  "Microvessels / Endothelial", "Hilar Muscular Vessels / SMC", "Immune / Macrophage / MNGC",
-  "OSE / Inclusion Cyst Epithelium", "Hyalinized CA / Acellular Scar"
+  "Stromal fibroblasts",
+  "Vascular endothelial / SMCs",
+  "Granulosa cells",
+  "Theca cells",
+  "Oocytes",
+  "OSE / Cyst epithelium",
+  "Macrophages / MNGCs",
+  "Acellular collagen / hyalin",
+  "Luteal cells",
+  "Erythrocytes / Blood"
 ];
 
-let state = JSON.parse(localStorage.getItem(STORE_KEY) || '{"reviewer":"David Pepin","reviews":{},"priority_q":{},"assays":{},"kg_claims":{},"kg_lr":{}}');
-let activeDict = "P";
-let stageFilter = "ALL";
-let compareA = null, compareB = null;
+const CHALLENGES = [
+  {
+    id: "ch_P11",
+    tag: "P11 · Most Novel Candidate Finding",
+    title: "P11 — Candidate Within-Niche Remodeling (Global PM-adj ρ=+0.12; Local Δ ρ=+0.58, Lock-49 +0.36)",
+    question: "Do the younger and older P11 examples represent age-associated morphological variation within anatomically comparable structures, or does the cluster contain different anatomical structures whose relative frequencies change with age?",
+    img_keys: ["stage3_P11"],
+    context: "Empirical S↔P overlap shows P11 draws tiles from both S00 (follicular wall, J=0.20) and S09 (hemorrhagic/congested borders, J=0.17). Alana 20-class overlap: Antral Follicle 6.2×, Corpus Albicans 2.9×, Granulosa 2.1×, Theca 2.0×, Inclusion Cyst 1.5×. Orthogonal bulk RNA: ↑ CXCL14 (+0.38), ↓ FN1 (−0.43).",
+    choices: [
+      "Comparable structures undergoing age-associated remodeling",
+      "Different anatomical structures shifting in relative frequency with age",
+      "Combination of both (partial remodeling + compositional mixing)",
+      "Uncertain / Needs staining or higher-magnification review"
+    ]
+  },
+  {
+    id: "ch_P13",
+    tag: "P13 · Strongest Numerical Age Decline",
+    title: "P13 — Vascular-Associated Tissue Decline (16.0% in 30s → 2.1% in 60s; Lock-49 ρ=−0.69, PM-adj −0.47)",
+    question: "Does P13 primarily represent vascular structures, perivascular connective tissue, or a broader stromal compartment associated with younger ovaries?",
+    img_keys: ["stage3_P13"],
+    context: "Alana vasculature polygon enrichment is modest (1.5×), whereas Sanger Xenium measured spatial RNA shows SMCs 2.03× and Endothelial 1.24×, and GTEx bulk RNA shows Vascular (+0.22) and Immune (+0.20) correlations. Visually, young tiles display numerous open arteriolar profiles.",
+    choices: [
+      "Primarily microvascular / arteriolar structures",
+      "Perivascular connective tissue microenvironment",
+      "Broader cellular young ovarian stroma (vessels incidental)",
+      "Uncertain / Needs CD31 + α-SMA evaluation"
+    ]
+  },
+  {
+    id: "ch_P05_P13",
+    tag: "P05 vs. P13 · Contrasting Vascular Compartments",
+    title: "P05 (Hilum Vessels, Lock-49 ρ=+0.15) vs. P13 (Vascular-Associated Stroma, Lock-49 ρ=−0.69)",
+    question: "Are P05 (top strip) and P13 (bottom strip) consistent with different anatomical regions of the ovarian vascular system, and could their contrasting age associations reflect differential vascular remodeling or differences in anatomical sampling?",
+    img_keys: ["P05_revealed", "P13_revealed"],
+    context: "P05 shows 7.1× Hilum Vessel polygon overlap, +0.41 GTEx hilum pathologist notes, and remains stable/slightly positive with age (+0.15). P13 drops sharply (−0.69) and sits deeper/more diffusely in cellular vascularized stroma.",
+    choices: [
+      "Distinct anatomical vascular beds undergoing differential remodeling",
+      "Distinct beds, but contrasting trends likely reflect sampling/cortex shrinkage",
+      "Both differential remodeling AND anatomical sampling effects",
+      "Not clearly distinct vascular compartments"
+    ]
+  },
+  {
+    id: "ch_P00",
+    tag: "P00 · Inflammatory & Fibrotic Cortical Morphology",
+    title: "P00 — Cortical Fibrosis / MNGC-Enriched Compartment (Global Lock-49 −0.45; Local Δ Lock-49 +0.33)",
+    question: "Does P00 represent a coherent inflammatory or fibrotic microenvironment, or a mixture of regressing ovarian structures, immune-associated morphology, and connective tissue?",
+    img_keys: ["stage3_P00"],
+    context: "Alana polygon overlap: MNGC 4.6× (#1 across all 14 niches), Cortex 1.3×. Measured Sanger Xenium RNA: SMCs 2.55×, Endothelial 1.76×, Theca 1.52×. Orthogonal GTEx bulk RNA: ↑ CDKN1A/p21 (+0.28), ↓ COL3A1 (−0.52).",
+    choices: [
+      "Coherent inflammatory / fibrotic microenvironment",
+      "Mixture of regressing structures, immune foci, and connective tissue",
+      "Primarily aging vascular/cortical stroma (MNGCs co-occurring)",
+      "Uncertain / Needs CD68 + p21 + Picrosirius evaluation"
+    ]
+  }
+];
+
+let state = JSON.parse(localStorage.getItem(STORE_KEY) || JSON.stringify({
+  reviewer: "David Pepin",
+  stage1_locked: false,
+  stage1_locked_at: null,
+  unblinded_preview: false,
+  stage1: {},
+  stage2: {},
+  challenges: {},
+  assays: {},
+  kg_claims: {},
+  kg_lr: {}
+}));
 
 function saveState() {
   localStorage.setItem(STORE_KEY, JSON.stringify(state));
-  updateProgress();
-  renderMetricsTab();
+  updateStatusUI();
 }
 
 function toast(msg) {
   const el = document.getElementById("toast");
   el.textContent = msg;
   el.classList.add("show");
-  setTimeout(() => el.classList.remove("show"), 2600);
+  setTimeout(() => el.classList.remove("show"), 2700);
 }
 
-function switchTab(id, btn) {
-  document.querySelectorAll(".panel").forEach(p => p.classList.remove("active"));
-  document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
-  document.getElementById(id).classList.add("active");
-  btn.classList.add("active");
-  if (id === "tab-metrics") renderMetricsTab();
-  window.scrollTo({ top: 0, behavior: "smooth" });
+function openLightbox(src) {
+  document.getElementById("lightboxImg").src = src;
+  document.getElementById("lightbox").classList.add("open");
 }
-
-function openLightbox(src) { document.getElementById("lightboxImg").src = src; document.getElementById("lightbox").classList.add("open"); }
 function closeLightbox() { document.getElementById("lightbox").classList.remove("open"); }
 document.addEventListener("keydown", e => { if (e.key === "Escape") closeLightbox(); });
 
-function switchDict(d, btn) {
-  activeDict = d;
-  btn.parentElement.querySelectorAll(".f-pill").forEach(p => p.classList.remove("active"));
-  btn.classList.add("active");
-  renderBlindCards();
+function isStage2Unlocked() {
+  return state.stage1_locked || state.unblinded_preview;
 }
 
-function setStageFilter(f, btn) {
-  stageFilter = f;
-  btn.parentElement.querySelectorAll(".f-pill").forEach(p => p.classList.remove("active"));
-  btn.classList.add("active");
-  renderBlindCards();
-}
-
-function getRec(id) {
-  state.reviews[id] = state.reviews[id] || {
-    stage: 1,
-    s1_dom: "", s1_dom_text: "", s1_sec: "", s1_cells: [], s1_coherent: "", s1_artifact: "", s1_mixed: "", s1_conf: "", s1_alt: "",
-    s1_locked_at: null, s1_snapshot: null,
-    s2_mol_support: "", s2_changed: "", s2_revised: "", s2_locked_at: null,
-    s3_plausibility: "", s3_followup: "", s3_completed_at: null
-  };
-  return state.reviews[id];
-}
-
-function setField(id, key, val) {
-  const r = getRec(id);
-  r[key] = val;
-  saveState();
-}
-
-function toggleCell(id, cell, checked) {
-  const r = getRec(id);
-  const s = new Set(r.s1_cells || []);
-  if (checked) s.add(cell); else s.delete(cell);
-  r.s1_cells = Array.from(s);
-  saveState();
-}
-
-function lockStage1(id) {
-  const r = getRec(id);
-  if (!r.s1_dom && !r.s1_dom_text.trim()) {
-    toast("Please select or type a dominant anatomical structure before locking Stage 1.");
+function goStage(num) {
+  if (num > 1 && !isStage2Unlocked()) {
+    toast("Please lock Stage 1 blinded responses first (or use Co-author Quick Preview).");
     return;
   }
-  if (!r.s1_conf) {
-    toast("Please record your Stage 1 confidence (1-5) before unlocking Stage 2.");
-    return;
+  document.querySelectorAll(".stage-panel").forEach(p => p.classList.remove("active"));
+  document.querySelectorAll(".stage-btn").forEach(b => b.classList.remove("active"));
+  document.getElementById("stage" + num).classList.add("active");
+  document.getElementById("btnStage" + num).classList.add("active");
+  if (num === 2) renderStage2();
+  if (num === 3) { renderStage3Metrics(); renderChallenges(); renderKG(); }
+  window.scrollTo({ top: 0, behavior: "smooth" });
+}
+
+function countStage1Complete() {
+  return DATA.niches.filter(n => {
+    const s = state.stage1[n.pid];
+    return s && (s.dom_struct || s.dom_free) && s.coherent && s.confidence;
+  }).length;
+}
+
+function lockStage1() {
+  const done = countStage1Complete();
+  if (done < 14) {
+    const ok = confirm(`You have completed ${done} / 14 compartments in Stage 1. Locking now permanently freezes your Stage 1 blinded answers before revealing molecular data. Continue?`);
+    if (!ok) return;
   }
-  r.s1_locked_at = new Date().toISOString();
-  r.s1_snapshot = {
-    dom: r.s1_dom, dom_text: r.s1_dom_text, sec: r.s1_sec, cells: [...(r.s1_cells||[])],
-    coherent: r.s1_coherent, artifact: r.s1_artifact, mixed: r.s1_mixed, conf: r.s1_conf, alt: r.s1_alt
-  };
-  r.stage = 2;
+  state.stage1_locked = true;
+  state.stage1_locked_at = new Date().toISOString();
   saveState();
-  renderBlindCards();
-  toast(`${id} Stage 1 blinded assessment locked! Stage 2 complementary evidence unlocked.`);
+  renderStage1();
+  toast("Stage 1 blinded responses locked & timestamped! Stage 2 unlocked.");
+  goStage(2);
 }
 
-function lockStage2(id) {
-  const r = getRec(id);
-  if (!r.s2_mol_support || !r.s2_changed) {
-    toast("Please answer both Stage 2 molecular agreement questions before unlocking Stage 3.");
-    return;
-  }
-  r.s2_locked_at = new Date().toISOString();
-  r.stage = 3;
+function enableUnblindedPreview() {
+  if (!confirm("Previewing Stages 2–3 before locking Stage 1 marks this session as 'unblinded_preview: true' in the exported JSON so blinded vs. unblinded assessments stay cleanly separated. Continue?")) return;
+  state.unblinded_preview = true;
   saveState();
-  renderBlindCards();
-  toast(`${id} Stage 2 recorded! Stage 3 computational hypothesis unlocked.`);
+  toast("Unblinded preview enabled (logged in export).");
+  goStage(2);
 }
 
-function completeStage3(id) {
-  const r = getRec(id);
-  if (!r.s3_plausibility) {
-    toast("Please rate biological plausibility (1-5) to complete Stage 3.");
-    return;
-  }
-  r.s3_completed_at = new Date().toISOString();
-  saveState();
-  renderBlindCards();
-  toast(`${id} 3-stage evaluation completed & saved!`);
-}
+function updateStatusUI() {
+  const done1 = countStage1Complete();
+  const pill = document.getElementById("stageStatusPill");
+  const b1 = document.getElementById("btnStage1");
+  const b2 = document.getElementById("btnStage2");
+  const b3 = document.getElementById("btnStage3");
 
-function optHtml(options, selected, placeholder) {
-  return `<option value="">${placeholder}</option>` + options.map(o => `<option value="${o}" ${selected===o?'selected':''}>${o}</option>`).join("");
-}
-
-function renderEvidenceStage2(item) {
-  if (item.dict === "P") {
-    const alana20 = item.alana20_hits.map(([k,v]) => `<span class="chip chip-alana">${k} (${v}&times;)</span>`).join("") || '<span class="chip">No &ge;1.4&times; 20-class enrichment</span>';
-    const rna = item.rna_hits.map(([k,v]) => `<span class="chip ${v>0?'chip-rna-up':'chip-rna-dn'}">${k} (${v>0?'+':''}${v})</span>`).join("") || '<span class="chip">Neutral macro bulk RNA</span>';
-    const notes = item.note_hits.map(([k,v]) => `<span class="chip chip-note">${k} (${v>0?'+':''}${v})</span>`).join("") || '<span class="chip">No strong pathology-note corr</span>';
-    const localRna = (item.rna_up || item.rna_down) ? `<span class="chip chip-rna-up">&uarr; ${item.rna_up||'—'}</span><span class="chip chip-rna-dn">&darr; ${item.rna_down||'—'}</span>` : '<span class="chip">—</span>';
-    return `
-      <div class="metrics-grid">
-        <div class="metric-box"><div class="label"><span class="prov-tag prov-annot">EXPERT ANNOT</span> Alana 20-Class Enrichment</div>${alana20}</div>
-        <div class="metric-box"><div class="label"><span class="prov-tag prov-bulk">BULK RNA CORR</span> Macro &amp; Internal Correlates</div>${rna}<div style="margin-top:4px;">Internal: ${localRna}</div></div>
-        <div class="metric-box"><div class="label"><span class="prov-tag prov-note">PATHOLOGY NOTE</span> GTEx Clinical Notes</div>${notes}</div>
-        <div class="metric-box"><div class="label"><span class="prov-tag prov-comp">COMPUTATIONAL METRIC</span> Lifespan &amp; Geometry</div>
-          <div>20s: ${item.traj['20s']}% &rarr; 50s: ${item.traj['50s']}% &rarr; 60s: ${item.traj['60s']}%</div>
-          <div>Global Cov-Adj &rho;: <strong>${item.rho_global_pm>0?'+':''}${item.rho_global_pm}</strong> | Lock-49: <strong>${item.rho_global_l49>0?'+':''}${item.rho_global_l49}</strong></div>
-          <div>Local Cov-Adj &rho;: <strong>${item.rho_local_pm>0?'+':''}${item.rho_local_pm}</strong> | Lock-49: <strong>${item.rho_local_l49>0?'+':''}${item.rho_local_l49}</strong></div>
-          <div>Outer Edge: ${item.edge_pct}% | Depth: ${item.radial_depth}</div>
-        </div>
-      </div>`;
+  if (state.stage1_locked) {
+    pill.className = "status-pill";
+    pill.textContent = `Stage 1 Locked (${done1}/14) · Stages 2–3 Unlocked`;
+    b1.classList.add("done");
+    b2.classList.remove("locked");
+    b3.classList.remove("locked");
+    document.getElementById("lockStage1Btn").disabled = true;
+    document.getElementById("lockStage1Btn").textContent = "Stage 1 Locked (" + state.stage1_locked_at.slice(0,16).replace("T"," ") + " UTC)";
+    document.getElementById("previewBypassBtn").style.display = "none";
+  } else if (state.unblinded_preview) {
+    pill.className = "status-pill warn";
+    pill.textContent = `Unblinded Preview Mode · Stage 1: ${done1}/14`;
+    b2.classList.remove("locked");
+    b3.classList.remove("locked");
   } else {
-    const alana = item.alana_hits.map(([k,v]) => `<span class="chip chip-alana">${k} (${v}&times;)</span>`).join("") || '<span class="chip">No &ge;1.3&times; v1 hit</span>';
-    const xenium = item.sanger_hits.map(([k,v]) => `<span class="chip chip-xenium">${k} (${v}&times;)</span>`).join("") || '<span class="chip">Baseline stroma</span>';
-    const rna = item.rna_hits.map(([k,v]) => `<span class="chip ${v>0?'chip-rna-up':'chip-rna-dn'}">${k} (${v>0?'+':''}${v})</span>`).join("") || '<span class="chip">Neutral bulk RNA</span>';
-    const notes = item.note_hits.map(([k,v]) => `<span class="chip chip-note">${k} (${v>0?'+':''}${v})</span>`).join("") || '<span class="chip">No strong path-note corr</span>';
-    return `
-      ${item.caveat ? `<div class="caveat-box"><strong>Covariate &amp; Interpretation Caveat:</strong> ${item.caveat}</div>` : ''}
-      <div class="metrics-grid">
-        <div class="metric-box"><div class="label"><span class="prov-tag prov-annot">EXPERT ANNOT</span> Alana v1 Polygons</div>${alana}</div>
-        <div class="metric-box"><div class="label"><span class="prov-tag prov-spatial">MEASURED SPATIAL</span> Sanger Xenium RNA</div>${xenium}</div>
-        <div class="metric-box"><div class="label"><span class="prov-tag prov-bulk">BULK RNA CORR</span> GTEx Matched Bulk RNA</div>${rna}</div>
-        <div class="metric-box"><div class="label"><span class="prov-tag prov-note">PATHOLOGY NOTE</span> &amp; Age Metrics</div>${notes}
-          <div style="margin-top:4px;font-size:0.74rem;color:var(--muted);">20s: ${item.traj['20s']}% &rarr; 60s: ${item.traj['60s']}% | Adult &rho;: ${item.rho_adult>0?'+':''}${item.rho_adult} | Cov-Adj: ${item.rho_pm_free>0?'+':''}${item.rho_pm_free} | Lock-49: ${item.rho_lock49>0?'+':''}${item.rho_lock49}</div>
-        </div>
-      </div>`;
+    pill.className = "status-pill";
+    pill.textContent = `Stage 1 Blinded · ${done1} / 14 Completed`;
   }
 }
 
-function renderBlindCards() {
-  const list = activeDict === "P" ? DATA.p14 : DATA.s14;
-  const filtered = list.filter(it => {
-    const rec = getRec(it.id);
-    if (stageFilter === "PRIORITY") return activeDict === "P" ? it.priority : true;
-    if (stageFilter === "PENDING") return rec.stage === 1;
-    if (stageFilter === "DONE") return !!rec.s3_completed_at;
-    return true;
-  });
+function setS1(pid, field, val) {
+  if (state.stage1_locked) return;
+  state.stage1[pid] = state.stage1[pid] || { cells: [] };
+  state.stage1[pid][field] = val;
+  saveState();
+  if (["coherent","artifact","multi","confidence"].includes(field)) renderStage1();
+}
 
-  document.getElementById("blindCardsContainer").innerHTML = filtered.map(item => {
-    const r = getRec(item.id);
-    const s1Locked = r.stage >= 2;
-    const s2Locked = r.stage >= 3;
-    const imgSrc = IMGS[s1Locked ? item.img_full_key : item.img_blind_key];
-    const stLabel = r.s3_completed_at ? "Stage 3 Completed" : (r.stage === 1 ? "Stage 1: Blinded H&E Only" : (r.stage === 2 ? "Stage 2: Complementary Evidence Revealed" : "Stage 3: Computational Hypothesis"));
-    const sbCls = r.stage === 1 ? "sb-1" : (r.stage === 2 ? "sb-2" : "sb-3");
-    const dis1 = s1Locked ? "disabled" : "";
-    const dis2 = s2Locked ? "disabled" : "";
+function toggleS1Cell(pid, cell) {
+  if (state.stage1_locked) return;
+  state.stage1[pid] = state.stage1[pid] || { cells: [] };
+  const arr = state.stage1[pid].cells || [];
+  const i = arr.indexOf(cell);
+  if (i >= 0) arr.splice(i, 1); else arr.push(cell);
+  state.stage1[pid].cells = arr;
+  saveState();
+}
 
-    const stage2Html = s1Locked ? `
-      <div class="q-section ${s2Locked?'locked':''}" style="border-left:4px solid var(--teal);">
-        <div class="q-title">
-          <span>Stage 2 &mdash; Complementary Molecular, Spatial &amp; Annotation Evidence</span>
-          <span style="font-size:0.72rem;color:var(--muted);">${s2Locked ? 'Locked at ' + r.s2_locked_at.slice(0,16) : 'Stage 1 blinded snapshot preserved'}</span>
-        </div>
-        ${renderEvidenceStage2(item)}
-        <div class="q-grid">
-          <div class="q-field"><label>9. Does complementary molecular/spatial evidence support your Stage 1 interpretation?</label>
-            <select ${dis2} onchange="setField('${item.id}','s2_mol_support',this.value)">${optHtml(["Agree","Partial","Disagree"], r.s2_mol_support, "Select...")}</select>
-          </div>
-          <div class="q-field"><label>10. Did molecular/spatial evidence change your initial interpretation?</label>
-            <select ${dis2} onchange="setField('${item.id}','s2_changed',this.value)">${optHtml(["No","Yes"], r.s2_changed, "Select...")}</select>
-          </div>
-          <div class="q-field"><label>Revised anatomical interpretation (if changed or refined)</label>
-            <input ${dis2} placeholder="Optional refined label after Stage 2 evidence..." value="${(r.s2_revised||'').replace(/"/g,'&quot;')}" oninput="setField('${item.id}','s2_revised',this.value)" />
-          </div>
-        </div>
-        ${!s2Locked ? `<button class="btn-lock teal" onclick="lockStage2('${item.id}')">Lock Stage 2 &rarr; Unlock Stage 3 (Computational Hypothesis)</button>` : ''}
-      </div>` : '';
+function renderStage1() {
+  const locked = state.stage1_locked;
+  const dis = locked ? "disabled" : "";
+  const wrap = document.getElementById("stage1Container");
+  wrap.innerHTML = DATA.niches.map(n => {
+    const s = state.stage1[n.pid] || { cells: [] };
+    const isDone = (s.dom_struct || s.dom_free) && s.coherent && s.confidence;
+    const optsHtml = (cur) => ANAT_OPTIONS.map(o => `<option value="${o}" ${cur===o?'selected':''}>${o || '-- Select anatomical structure --'}</option>`).join("");
+    const cellHtml = CELL_POPS.map(c => {
+      const chk = (s.cells||[]).includes(c) ? "checked" : "";
+      return `<label class="cell-chk"><input type="checkbox" ${chk} ${dis} onchange="toggleS1Cell('${n.pid}','${c}')" />${c}</label>`;
+    }).join("");
 
-    const stage3Html = s2Locked ? `
-      <div class="q-section" style="border-left:4px solid var(--purple);background:#faf5ff;">
-        <div class="q-title">
-          <span>Stage 3 &mdash; Computational Hypothesis &amp; Plausibility Review</span>
-          <span class="prov-tag prov-comp">Computational Label: ${item.tentative_label} (${item.regime})</span>
-        </div>
-        <p style="font-size:0.84rem;color:#334155;margin:0 0 8px;">${item.hypothesis || ('Single-scale compartment (' + item.regime + '). Closest multiscale profile match: ' + item.nearest_p.map(x=>x.p_id + ' (' + x.sim + ')').join(', '))}</p>
-        ${item.targeted_question ? `<div class="caveat-box" style="background:#f5f3ff;border-color:#c4b5fd;color:#4c1d95;"><strong>Targeted Manuscript Question for ${item.id}:</strong> ${item.targeted_question}</div>` : ''}
-        ${item.wetlab_hint ? `<div style="font-size:0.81rem;margin-bottom:8px;"><strong>Proposed Validation Priority:</strong> <code>${item.wetlab_hint}</code></div>` : ''}
-        <div class="q-grid">
-          <div class="q-field"><label>11. Is the proposed age-associated pattern biologically plausible? (1 = Low, 5 = High)</label>
-            <select onchange="setField('${item.id}','s3_plausibility',this.value)">${optHtml(["1","2","3","4","5"], r.s3_plausibility, "Rate 1-5...")}</select>
-          </div>
-          <div class="q-field"><label>12. What additional evidence or stain would resolve remaining uncertainty?</label>
-            <input placeholder="e.g., CD31 + alpha-SMA, PAX8/CXCL14, additional donors..." value="${(r.s3_followup||'').replace(/"/g,'&quot;')}" oninput="setField('${item.id}','s3_followup',this.value)" />
-          </div>
-        </div>
-        <button class="btn-lock purple" onclick="completeStage3('${item.id}')">${r.s3_completed_at ? 'Update Stage 3 Assessment' : 'Save &amp; Complete 3-Stage Evaluation'}</button>
-      </div>` : '';
+    const triBtns = (field, opts) => opts.map(([v, cls]) =>
+      `<button class="opt-btn ${s[field]===v ? cls : ''}" ${dis} onclick="setS1('${n.pid}','${field}','${v}')">${v}</button>`
+    ).join("");
+
+    const confBtns = [1,2,3,4,5].map(v =>
+      `<button class="opt-btn ${Number(s.confidence)===v ? 'sel' : ''}" ${dis} onclick="setS1('${n.pid}','confidence',${v})">${v}</button>`
+    ).join("");
 
     return `
-      <div class="niche-card stage-${r.stage}" id="card_${item.id}">
-        <div class="niche-header">
+      <div class="card ${isDone ? 'completed' : ''}">
+        <div class="card-head">
           <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
-            <span class="niche-id">${item.id}</span>
-            <span class="stage-badge ${sbCls}">${stLabel}</span>
-            ${s2Locked ? `<span style="font-size:0.86rem;font-weight:700;color:var(--ink);">Proposed: ${item.tentative_label}</span>` : `<span style="font-size:0.81rem;color:var(--muted);">Computational label &amp; age stats hidden until Stage 2/3</span>`}
+            <span class="badge-id">${n.blind_code}</span>
+            <span class="tag tag-slate">Blinded H&amp;E Only &middot; 5 Distinct Adult Donors &middot; 221&times;221 &mu;m</span>
           </div>
-          <span style="font-size:0.75rem;color:var(--muted);">${item.dict==='P'?'Multiscale Pyramid Dictionary (Primary)':'Single-Scale 5-Donor Dictionary'}</span>
+          <span style="font-size:0.78rem;font-weight:700;color:${isDone?'#059669':'#64748b'};">${locked ? 'Locked' : (isDone ? 'Ready' : 'Incomplete')}</span>
         </div>
-
-        <div class="he-strip-wrap" onclick="openLightbox('${imgSrc}')">
-          <img src="${imgSrc}" alt="${item.id} Representative H&E Evidence" loading="lazy" />
-          <span class="zoom-hint">Representative H&amp;E Evidence &middot; Click to Zoom</span>
+        <div class="he-wrap" onclick="openLightbox('${IMGS[n.pid + '_blind']}')">
+          <img src="${IMGS[n.pid + '_blind']}" alt="${n.blind_code} blinded H&E tiles" loading="lazy" />
+          <span class="zoom-pill">Click to Zoom Full-Res</span>
         </div>
-        ${item.visual_note ? `<div style="font-size:0.76rem;color:var(--muted);margin-bottom:6px;">${item.visual_note}</div>` : ''}
-
-        <div class="q-section ${s1Locked?'locked':''}">
-          <div class="q-title">
-            <span>Stage 1 &mdash; Independent Blinded H&amp;E Interpretation (8 Structured Questions)</span>
-            <span style="font-size:0.72rem;color:var(--muted);">${s1Locked ? 'Locked & immutable (' + r.s1_locked_at.slice(0,16) + ')' : 'Required before molecular evidence unlocks'}</span>
+        <div class="form-grid">
+          <div class="field">
+            <label class="flbl">1. Dominant Anatomical Structure</label>
+            <select ${dis} onchange="setS1('${n.pid}','dom_struct',this.value)">${optsHtml(s.dom_struct||"")}</select>
+            <input type="text" style="margin-top:5px;" ${dis} placeholder="Or specify free-text label..." value="${(s.dom_free||'').replace(/"/g,'&quot;')}" oninput="setS1('${n.pid}','dom_free',this.value)" />
           </div>
-          <div class="q-grid">
-            <div class="q-field"><label>1. Dominant anatomical structure (predefined)</label>
-              <select ${dis1} onchange="setField('${item.id}','s1_dom',this.value)">${optHtml(ANAT_OPTIONS, r.s1_dom, "Select dominant structure...")}</select>
-            </div>
-            <div class="q-field"><label>1b. Dominant structure (free text / nuance)</label>
-              <input ${dis1} placeholder="Precise histological term..." value="${(r.s1_dom_text||'').replace(/"/g,'&quot;')}" oninput="setField('${item.id}','s1_dom_text',this.value)" />
-            </div>
-            <div class="q-field"><label>2. Secondary anatomical structure</label>
-              <select ${dis1} onchange="setField('${item.id}','s1_sec',this.value)">${optHtml(["None / Pure compartment"].concat(ANAT_OPTIONS), r.s1_sec, "Select secondary...")}</select>
-            </div>
-            <div class="q-field"><label>4. Biologically coherent compartment?</label>
-              <select ${dis1} onchange="setField('${item.id}','s1_coherent',this.value)">${optHtml(["Yes","Partially","No"], r.s1_coherent, "Select...")}</select>
-            </div>
-            <div class="q-field"><label>5. Could this represent a processing artifact?</label>
-              <select ${dis1} onchange="setField('${item.id}','s1_artifact',this.value)">${optHtml(["No","Possibly","Yes"], r.s1_artifact, "Select...")}</select>
-            </div>
-            <div class="q-field"><label>6. Contains multiple anatomical structures?</label>
-              <select ${dis1} onchange="setField('${item.id}','s1_mixed',this.value)">${optHtml(["No","Yes","Uncertain"], r.s1_mixed, "Select...")}</select>
-            </div>
-            <div class="q-field"><label>7. Confidence in blinded interpretation (1&ndash;5)</label>
-              <select ${dis1} onchange="setField('${item.id}','s1_conf',this.value)">${optHtml(["1","2","3","4","5"], r.s1_conf, "Rate 1-5...")}</select>
-            </div>
-            <div class="q-field"><label>8. Alternative anatomical interpretation</label>
-              <input ${dis1} placeholder="Any plausible alternative..." value="${(r.s1_alt||'').replace(/"/g,'&quot;')}" oninput="setField('${item.id}','s1_alt',this.value)" />
-            </div>
+          <div class="field">
+            <label class="flbl">2. Secondary Anatomical Structure</label>
+            <select ${dis} onchange="setS1('${n.pid}','sec_struct',this.value)">${optsHtml(s.sec_struct||"")}</select>
           </div>
-          <div class="q-field" style="margin-top:8px;">
-            <label>3. Dominant cell populations visible on H&amp;E (multiple selection)</label>
-            <div class="cb-grid">
-              ${CELL_POPS.map(cp => `<label class="cb-chip"><input type="checkbox" ${dis1} ${(r.s1_cells||[]).includes(cp)?'checked':''} onchange="toggleCell('${item.id}','${cp}',this.checked)" /> ${cp}</label>`).join("")}
-            </div>
+          <div class="field wide">
+            <label class="flbl">3. Dominant Cell Populations / Matrix (Select all that apply)</label>
+            <div class="cell-checks">${cellHtml}</div>
           </div>
-          ${!s1Locked ? `<button class="btn-lock" onclick="lockStage1('${item.id}')">Lock Stage 1 Blinded Assessment &rarr; Unlock Stage 2</button>` : ''}
+          <div class="field">
+            <label class="flbl">4. Biologically Coherent Compartment?</label>
+            <div class="pill-row">${triBtns('coherent', [['Yes','sel-green'],['Partially','sel-amber'],['No','sel-rose']])}</div>
+          </div>
+          <div class="field">
+            <label class="flbl">5. Possible Processing / Post-Mortem Artifact?</label>
+            <div class="pill-row">${triBtns('artifact', [['No','sel-green'],['Possibly','sel-amber'],['Yes','sel-rose']])}</div>
+          </div>
+          <div class="field">
+            <label class="flbl">6. Contains Multiple Anatomical Structures?</label>
+            <div class="pill-row">${triBtns('multi', [['No','sel-green'],['Uncertain','sel-amber'],['Yes','sel-rose']])}</div>
+          </div>
+          <div class="field">
+            <label class="flbl">7. Confidence in Interpretation (1=Low, 5=High)</label>
+            <div class="pill-row">${confBtns}</div>
+          </div>
+          <div class="field wide">
+            <label class="flbl">8. Alternative Biological Interpretation / Histological Notes</label>
+            <input type="text" ${dis} placeholder="Any alternative interpretation, differential, or histological observation..." value="${(s.alt_interp||'').replace(/"/g,'&quot;')}" oninput="setS1('${n.pid}','alt_interp',this.value)" />
+          </div>
         </div>
-
-        ${stage2Html}
-        ${stage3Html}
       </div>`;
-  }).join("") || '<div class="callout"><p>No niches match the selected filter.</p></div>';
+  }).join("");
 }
 
-function renderCorrespondenceHeatmap() {
-  const C = DATA.correspondence;
-  const pLabels = Object.fromEntries(DATA.p14.map(x => [x.id, x.tentative_label]));
-  const sLabels = Object.fromEntries(DATA.s14.map(x => [x.id, x.tentative_label]));
-  let html = '<table class="hm-table"><thead><tr><th>Single-Scale &darr; \ Multiscale &rarr;</th>' +
-    C.p_ids.map(pid => `<th title="${pid}: ${pLabels[pid]}">${pid}</th>`).join("") +
-    '<th>Top Match(es)</th></tr></thead><tbody>';
-  C.s_ids.forEach((sid, i) => {
-    html += `<tr><th title="${sid}: ${sLabels[sid]}" style="text-align:left;padding-left:6px;">${sid} <span style="font-weight:400;color:#64748b;">(${(sLabels[sid]||'').slice(0,14)})</span></th>`;
-    C.matrix[i].forEach((val, j) => {
-      const pid = C.p_ids[j];
-      const bg = val >= 0.75 ? `rgba(13,148,136,${(0.25 + val*0.7).toFixed(2)})` :
-                 (val >= 0.45 ? `rgba(99,102,241,${(0.15 + val*0.45).toFixed(2)})` :
-                 (val < 0 ? `rgba(225,29,72,${Math.min(0.25, Math.abs(val)*0.3).toFixed(2)})` : '#fff'));
-      const fg = val >= 0.72 ? '#fff' : '#0f172a';
-      html += `<td style="background:${bg};color:${fg};font-weight:${val>=0.6?'700':'400'};" title="${sid} (${sLabels[sid]}) vs ${pid} (${pLabels[pid]}): profile cosine = ${val.toFixed(2)}">${val.toFixed(2)}</td>`;
-    });
-    const topStr = C.top_s_to_p[sid].map(x => `<strong>${x.p_id}</strong> (${x.sim.toFixed(2)})`).join(", ");
-    html += `<td style="text-align:left;padding-left:6px;white-space:nowrap;">${topStr}</td></tr>`;
-  });
-  html += '</tbody></table>';
-  document.getElementById("correspHeatmap").innerHTML = html;
-}
-
-function setPQ(key, field, val) {
-  state.priority_q[key] = state.priority_q[key] || {};
-  state.priority_q[key][field] = val;
+function setS2(pid, field, val) {
+  state.stage2[pid] = state.stage2[pid] || {};
+  state.stage2[pid][field] = val;
   saveState();
+  if (["mol_support","changed","age_plaus"].includes(field)) renderStage2();
+}
+
+function renderStage2() {
+  const wrap = document.getElementById("stage2Container");
+  wrap.innerHTML = DATA.niches.map(n => {
+    const s1 = state.stage1[n.pid] || {};
+    const s2 = state.stage2[n.pid] || {};
+    const s1Label = s1.dom_free || s1.dom_struct || "(No Stage 1 call recorded)";
+    const alanaHtml = n.alana20_hits.map(([k,v]) => `<span class="chip">${k} (${v}&times;)</span>`).join("") || '<span class="chip">None &ge;1.3&times;</span>';
+    const xenHtml = n.xenium_hits.map(([k,v]) => `<span class="chip">${k} (${v}&times;)</span>`).join("") || '<span class="chip">Baseline stroma</span>';
+    const rnaHtml = n.rna_hits.map(([k,v]) => `<span class="chip">${k} (${v>0?'+':''}${v})</span>`).join("") +
+      (n.local_rna_up ? `<span class="chip">Local &uarr; ${n.local_rna_up}</span>` : "") +
+      (n.local_rna_down ? `<span class="chip">Local &darr; ${n.local_rna_down}</span>` : "");
+    const noteHtml = n.note_hits.map(([k,v]) => `<span class="chip">${k} (${v>0?'+':''}${v})</span>`).join("") || '<span class="chip">No strong corr</span>';
+    const spHtml = n.s_matches.map(([k,v]) => `<span class="chip">${k} (J=${v})</span>`).join("") || '<span class="chip">Distributed across S00&ndash;S13</span>';
+    const caveatHtml = n.caveat ? `<div class="caveat-box"><strong>Methodological Note:</strong> ${n.caveat}</div>` : "";
+    const triBtns = (field, opts) => opts.map(([v, cls]) =>
+      `<button class="opt-btn ${s2[field]===v ? cls : ''}" onclick="setS2('${n.pid}','${field}','${v}')">${v}</button>`
+    ).join("");
+    const plausBtns = [1,2,3,4,5].map(v =>
+      `<button class="opt-btn ${Number(s2.age_plaus)===v ? 'sel' : ''}" onclick="setS2('${n.pid}','age_plaus',${v})">${v}</button>`
+    ).join("");
+
+    return `
+      <div class="card ${s2.mol_support ? 'completed' : ''}">
+        <div class="card-head">
+          <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+            <span class="badge-id">${n.pid}</span>
+            <span class="tag tag-slate">${n.blind_code}</span>
+            <span class="tag tag-purple">${n.regime}</span>
+            <span style="font-size:0.86rem;font-weight:700;color:#475569;">Working label: ${n.tentative_label}</span>
+          </div>
+          <div style="font-size:0.78rem;font-weight:700;color:#334155;">
+            20s: ${n.traj['20s']}% &rarr; 50s: ${n.traj['50s']}% &rarr; 60s: ${n.traj['60s']}% &nbsp;|&nbsp;
+            Global PM-adj: ${n.rho_global_pm>0?'+':''}${n.rho_global_pm} (L49 ${n.rho_global_l49>0?'+':''}${n.rho_global_l49}) &nbsp;|&nbsp;
+            Local &Delta; PM-adj: ${n.rho_local_pm>0?'+':''}${n.rho_local_pm} (L49 ${n.rho_local_l49>0?'+':''}${n.rho_local_l49}) &nbsp;|&nbsp;
+            Edge: ${n.edge_pct}%
+          </div>
+        </div>
+        <div style="background:#f1f5f9;border-radius:7px;padding:7px 11px;font-size:0.82rem;margin-bottom:8px;">
+          <strong>Your Locked Stage 1 Blinded Call:</strong> ${s1Label}
+          ${s1.coherent ? ` &nbsp;|&nbsp; Coherent: <strong>${s1.coherent}</strong>` : ''}
+          ${s1.artifact ? ` &nbsp;|&nbsp; Artifact: <strong>${s1.artifact}</strong>` : ''}
+          ${s1.confidence ? ` &nbsp;|&nbsp; Conf: <strong>${s1.confidence}/5</strong>` : ''}
+        </div>
+        ${caveatHtml}
+        <div class="he-wrap" onclick="openLightbox('${IMGS[n.pid + '_revealed']}')">
+          <img src="${IMGS[n.pid + '_revealed']}" alt="${n.pid} revealed donor ages" loading="lazy" />
+          <span class="zoom-pill">Donor Ages Revealed &middot; Click to Zoom</span>
+        </div>
+        <div class="ev-grid">
+          <div class="ev-box ev-polygon"><span class="ev-tag" style="color:#166534;">Expert Polygon Overlap (Alana 728)</span>${alanaHtml}</div>
+          <div class="ev-box ev-xenium"><span class="ev-tag" style="color:#5b21b6;">Measured Spatial RNA (Sanger Xenium, n=${n.xenium_n})</span>${xenHtml}</div>
+          <div class="ev-box ev-bulkrna"><span class="ev-tag" style="color:#1e40af;">Adjacent Bulk RNA Correlation (GTEx)</span>${rnaHtml || '<span class="chip">Neutral</span>'}</div>
+          <div class="ev-box ev-notes"><span class="ev-tag" style="color:#92400e;">Pathology Note Corr. &amp; S&harr;P Overlap</span>${noteHtml} ${spHtml}</div>
+        </div>
+        <div class="form-grid">
+          <div class="field">
+            <label class="flbl">9. Does Multimodal Evidence Support Stage 1 Call?</label>
+            <div class="pill-row">${triBtns('mol_support', [['Agree','sel-green'],['Partial','sel-amber'],['Disagree','sel-rose']])}</div>
+          </div>
+          <div class="field">
+            <label class="flbl">10. Did Molecular Evidence Change Your Initial Call?</label>
+            <div class="pill-row">${triBtns('changed', [['No','sel-green'],['Yes','sel-amber']])}</div>
+          </div>
+          <div class="field">
+            <label class="flbl">11. Age-Associated Pattern Plausibility (1&ndash;5)</label>
+            <div class="pill-row">${plausBtns}</div>
+          </div>
+          <div class="field">
+            <label class="flbl">Revised Label (if changed) / Resolving Evidence Needed</label>
+            <input type="text" placeholder="Revised anatomical name or additional assay/evidence needed..." value="${(s2.revision_note||'').replace(/"/g,'&quot;')}" oninput="setS2('${n.pid}','revision_note',this.value)" />
+          </div>
+        </div>
+      </div>`;
+  }).join("");
+}
+
+function setChallenge(id, field, val) {
+  state.challenges[id] = state.challenges[id] || {};
+  state.challenges[id][field] = val;
+  saveState();
+  if (["choice","plaus"].includes(field)) renderChallenges();
+}
+
+function renderChallenges() {
+  document.getElementById("challengeContainer").innerHTML = CHALLENGES.map(ch => {
+    const sv = state.challenges[ch.id] || {};
+    const imgsHtml = ch.img_keys.map(k => `
+      <div class="he-wrap" onclick="openLightbox('${IMGS[k]}')">
+        <img src="${IMGS[k]}" alt="${ch.title}" loading="lazy" />
+        <span class="zoom-pill">Representative H&amp;E Evidence &middot; Click to Zoom</span>
+      </div>`).join("");
+    const choiceBtns = ch.choices.map(c =>
+      `<button class="opt-btn ${sv.choice===c?'sel':''}" style="text-align:left;" onclick="setChallenge('${ch.id}','choice','${c.replace(/'/g,"\'")}')">${c}</button>`
+    ).join("");
+    const pBtns = [1,2,3,4,5].map(v =>
+      `<button class="opt-btn ${Number(sv.plaus)===v?'sel':''}" onclick="setChallenge('${ch.id}','plaus',${v})">${v}</button>`
+    ).join("");
+    return `
+      <div class="challenge-card">
+        <span class="tag tag-purple">${ch.tag}</span>
+        <h3>${ch.title}</h3>
+        <p style="font-size:0.84rem;color:var(--muted);margin:0 0 8px;">${ch.context}</p>
+        <div class="challenge-q">${ch.question}</div>
+        ${imgsHtml}
+        <div class="form-grid">
+          <div class="field wide">
+            <label class="flbl">Your Expert Assessment</label>
+            <div class="pill-row">${choiceBtns}</div>
+          </div>
+          <div class="field">
+            <label class="flbl">Biological Plausibility of Computational Interpretation (1&ndash;5)</label>
+            <div class="pill-row">${pBtns}</div>
+          </div>
+          <div class="field">
+            <label class="flbl">Critique / Caveats / Recommended Experiment</label>
+            <input type="text" placeholder="Challenge assumptions or suggest follow-up..." value="${(sv.note||'').replace(/"/g,'&quot;')}" oninput="setChallenge('${ch.id}','note',this.value)" />
+          </div>
+        </div>
+      </div>`;
+  }).join("");
+}
+
+function renderStage3Metrics() {
+  const s1Vals = Object.values(state.stage1);
+  const nRev = s1Vals.filter(x => x.coherent).length;
+  const nCoh = s1Vals.filter(x => x.coherent === "Yes").length;
+  const nMix = s1Vals.filter(x => x.multi === "Yes").length;
+  const nArt = s1Vals.filter(x => x.artifact === "Yes" || x.artifact === "Possibly").length;
+  const confs = s1Vals.map(x => Number(x.confidence)).filter(v => v > 0);
+  const meanConf = confs.length ? (confs.reduce((a,b)=>a+b,0)/confs.length).toFixed(2) : "—";
+  const s2Vals = Object.values(state.stage2);
+  const nChg = s2Vals.filter(x => x.changed === "Yes").length;
+  const nS2 = s2Vals.filter(x => x.changed).length;
+
+  document.getElementById("liveMetricsStrip").innerHTML = `
+    <div class="stat-tile"><div class="num">${nRev} / 14</div><div class="lbl">Stage 1 Blinded Calls</div></div>
+    <div class="stat-tile"><div class="num">${nRev ? Math.round(100*nCoh/nRev)+'%' : '—'}</div><div class="lbl">Biologically Coherent ("Yes")</div></div>
+    <div class="stat-tile"><div class="num">${nRev ? Math.round(100*nMix/nRev)+'%' : '—'}</div><div class="lbl">Mixed / Multi-Structure</div></div>
+    <div class="stat-tile"><div class="num">${nRev ? Math.round(100*nArt/nRev)+'%' : '—'}</div><div class="lbl">Artifact ("Yes/Possibly")</div></div>
+    <div class="stat-tile"><div class="num">${meanConf}</div><div class="lbl">Mean Confidence (1&ndash;5)</div></div>
+    <div class="stat-tile"><div class="num">${nS2 ? Math.round(100*nChg/nS2)+'%' : '—'}</div><div class="lbl">Changed After Molecular Reveal</div></div>
+  `;
 }
 
 function setAssay(key, val, btn) {
   state.assays[key] = val;
-  btn.parentElement.querySelectorAll(".btn-sm").forEach(b => b.className = "btn-sm");
-  btn.classList.add(val==="feasible"?"active-confirm":val==="partial"?"active-rename":"active-flag");
+  btn.parentElement.querySelectorAll(".opt-btn").forEach(b => b.className = "opt-btn");
+  btn.classList.add(val==="feasible_now"?"sel-green":val==="partial"?"sel-amber":"sel-rose");
   saveState();
-}
-
-function renderKG() {
-  document.getElementById("kgClaimsContainer").innerHTML = DATA.kg_claims.map(c => {
-    const saved = state.kg_claims[c.id] || {};
-    const badge = c.is_trap
-      ? '<span class="prov-tag prov-pred">Negative-Control Trap</span>'
-      : '<span class="prov-tag prov-kg">Core Aging Claim</span>';
-    const genes = c.genes.map(g => `<span class="chip chip-xenium">${g}</span>`).join("");
-    return `
-      <div class="niche-card" style="padding:13px 16px;">
-        <div class="niche-header" style="margin-bottom:5px;">
-          <div style="display:flex;align-items:center;gap:7px;flex-wrap:wrap;">
-            <span class="niche-id" style="font-size:0.84rem;">${c.id}</span>${badge}
-            <strong style="font-size:0.9rem;">${c.statement}</strong>
-          </div>
-          <span style="font-size:0.75rem;color:var(--muted);">Audit: <strong>${c.verdict} (${Number(c.confidence).toFixed(2)})</strong> &middot; <code>${c.tier}</code></span>
-        </div>
-        <div style="margin-bottom:8px;font-size:0.8rem;color:var(--muted);"><strong>Anchor Genes:</strong> ${genes} | <strong>Modalities:</strong> ${c.modalities}</div>
-        <div style="display:flex;gap:7px;flex-wrap:wrap;align-items:center;">
-          <button class="btn-sm ${saved.status==='approve'?'active-confirm':''}" onclick="setKGClaim('${c.id}','status','approve',this)">Biologically Plausible</button>
-          <button class="btn-sm ${saved.status==='revise'?'active-rename':''}" onclick="setKGClaim('${c.id}','status','revise',this)">Needs Nuance</button>
-          <button class="btn-sm ${saved.status==='reject'?'active-flag':''}" onclick="setKGClaim('${c.id}','status','reject',this)">Reject / Trap Caught</button>
-          <input style="flex:1;min-width:220px;padding:6px 9px;border-radius:7px;border:1px solid #cbd5e1;font-size:0.8rem;" placeholder="Comment or literature/assay note..." value="${(saved.note||'').replace(/"/g,'&quot;')}" oninput="setKGClaim('${c.id}','note',this.value)" />
-        </div>
-      </div>`;
-  }).join("");
-
-  document.getElementById("kgLrBody").innerHTML = DATA.kg_lr.map(r => {
-    const saved = state.kg_lr[r.id] || "";
-    return `<tr>
-      <td><strong>#${r.rank}</strong></td>
-      <td><code><strong>${r.ligand}</strong> &rarr; <strong>${r.receptor}</strong></code></td>
-      <td>${r.prob}</td>
-      <td>${r.programs || '—'} <span class="prov-tag prov-pred">${r.tier}</span></td>
-      <td>
-        <button class="btn-sm ${saved==='approve'?'active-confirm':''}" onclick="setKGLR('${r.id}','approve',this)">Plausible Paracrine</button>
-        <button class="btn-sm ${saved==='cis'?'active-rename':''}" onclick="setKGLR('${r.id}','cis',this)">Cis / Complex</button>
-        <button class="btn-sm ${saved==='reject'?'active-flag':''}" onclick="setKGLR('${r.id}','reject',this)">Unlikely / Artifact</button>
-      </td>
-    </tr>`;
-  }).join("");
 }
 
 function setKGClaim(id, field, val, btn) {
   state.kg_claims[id] = state.kg_claims[id] || {};
   state.kg_claims[id][field] = val;
   if (btn) {
-    btn.parentElement.querySelectorAll(".btn-sm").forEach(b => b.className = "btn-sm");
-    btn.classList.add(val==='approve'?'active-confirm':val==='revise'?'active-rename':'active-flag');
+    btn.parentElement.querySelectorAll(".opt-btn").forEach(b => b.className = "opt-btn");
+    btn.classList.add(val==="sound"?"sel-green":val==="nuance"?"sel-amber":"sel-rose");
   }
   saveState();
 }
 
 function setKGLR(id, val, btn) {
   state.kg_lr[id] = val;
-  btn.parentElement.querySelectorAll(".btn-sm").forEach(b => b.className = "btn-sm");
-  btn.classList.add(val==='approve'?'active-confirm':val==='cis'?'active-rename':'active-flag');
+  btn.parentElement.querySelectorAll(".opt-btn").forEach(b => b.className = "opt-btn");
+  btn.classList.add(val==="paracrine"?"sel-green":val==="cis"?"sel-amber":"sel-rose");
   saveState();
 }
 
-function updateProgress() {
-  const recs = Object.values(state.reviews || {});
-  const s1 = recs.filter(r => r.stage >= 2).length;
-  const s3 = recs.filter(r => !!r.s3_completed_at).length;
-  document.getElementById("progressPill").textContent = `${s1} Stage-1 Locked · ${s3} Completed`;
-}
+function renderKG() {
+  document.getElementById("kgClaimsContainer").innerHTML = DATA.kg_claims.map(c => {
+    const sv = state.kg_claims[c.id] || {};
+    const badge = c.is_trap
+      ? '<span class="tag tag-rose">Built-In Negative Control Trap</span>'
+      : '<span class="tag tag-green">Multimodal KG + Empirical Claim</span>';
+    const genes = c.genes.map(g => `<span class="chip">${g}</span>`).join("");
+    return `
+      <div class="card" style="padding:13px 15px;margin-bottom:11px;">
+        <div style="display:flex;flex-wrap:wrap;align-items:center;gap:7px;margin-bottom:5px;">
+          <span class="badge-id" style="font-size:0.82rem;">${c.id}</span>
+          ${badge}
+          <strong style="font-size:0.9rem;">${c.statement}</strong>
+        </div>
+        <div style="font-size:0.8rem;color:var(--muted);margin-bottom:8px;"><strong>Anchor Genes:</strong> ${genes} &nbsp;|&nbsp; <strong>Modalities:</strong> ${c.modalities}</div>
+        <div style="display:grid;grid-template-columns:auto 1fr;gap:10px;align-items:center;">
+          <div class="pill-row">
+            <button class="opt-btn ${sv.status==='sound'?'sel-green':''}" onclick="setKGClaim('${c.id}','status','sound',this)">Biologically Sound</button>
+            <button class="opt-btn ${sv.status==='nuance'?'sel-amber':''}" onclick="setKGClaim('${c.id}','status','nuance',this)">Needs Nuance</button>
+            <button class="opt-btn ${sv.status==='reject'?'sel-rose':''}" onclick="setKGClaim('${c.id}','status','reject',this)">Reject / Trap Caught</button>
+          </div>
+          <input type="text" style="padding:6px 8px;border:1px solid #cbd5e1;border-radius:6px;font-size:0.82rem;" placeholder="Comment..." value="${(sv.note||'').replace(/"/g,'&quot;')}" oninput="setKGClaim('${c.id}','note',this.value)" />
+        </div>
+      </div>`;
+  }).join("");
 
-function renderMetricsTab() {
-  const entries = Object.entries(state.reviews || {}).filter(([k, r]) => r.stage >= 2);
-  const n = entries.length;
-  const nCoh = entries.filter(([k,r]) => r.s1_coherent === "Yes").length;
-  const nMix = entries.filter(([k,r]) => r.s1_mixed === "Yes").length;
-  const nArt = entries.filter(([k,r]) => r.s1_artifact === "Yes" || r.s1_artifact === "Possibly").length;
-  const nChg = entries.filter(([k,r]) => r.s2_changed === "Yes").length;
-  const confs = entries.map(([k,r]) => Number(r.s1_conf)).filter(x => x > 0);
-  const plaus = entries.map(([k,r]) => Number(r.s3_plausibility)).filter(x => x > 0);
-  const meanConf = confs.length ? (confs.reduce((a,b)=>a+b,0)/confs.length).toFixed(2) : "—";
-  const meanPlaus = plaus.length ? (plaus.reduce((a,b)=>a+b,0)/plaus.length).toFixed(2) : "—";
-
-  document.getElementById("metricsKpis").innerHTML = [
-    { v: n, l: "Stage-1 Blinded Locked" },
-    { v: n ? `${nCoh}/${n} (${Math.round(100*nCoh/n)}%)` : "—", l: "Coherent Compartments (Yes)" },
-    { v: n ? `${nMix}/${n} (${Math.round(100*nMix/n)}%)` : "—", l: "Mixed-Structure Niches" },
-    { v: n ? `${nArt}/${n} (${Math.round(100*nArt/n)}%)` : "—", l: "Suspected Artifact (Yes/Poss)" },
-    { v: n ? `${nChg}/${n} (${Math.round(100*nChg/n)}%)` : "—", l: "Changed After Molecular Reveal" },
-    { v: meanConf, l: "Mean Blinded Confidence (1-5)" },
-    { v: meanPlaus, l: "Mean Stage-3 Plausibility (1-5)" },
-  ].map(k => `<div class="kpi"><div class="v">${k.v}</div><div class="l">${k.l}</div></div>`).join("");
-
-  document.getElementById("ledgerTable").innerHTML = `<thead><tr>
-    <th>Niche</th><th>Stage 1 Blinded Structure</th><th>Coherent / Mixed / Artifact</th><th>Conf</th><th>Mol Support / Changed</th><th>Plaus (1-5)</th>
-  </tr></thead><tbody>` + (entries.length ? entries.sort().map(([id, r]) => `
-    <tr>
-      <td><strong>${id}</strong></td>
-      <td>${r.s1_dom || r.s1_dom_text || '—'}</td>
-      <td>${r.s1_coherent||'—'} / ${r.s1_mixed||'—'} / ${r.s1_artifact||'—'}</td>
-      <td>${r.s1_conf||'—'}</td>
-      <td>${r.s2_mol_support||'—'} / Changed: <strong>${r.s2_changed||'—'}</strong></td>
-      <td>${r.s3_plausibility||'—'}</td>
-    </tr>`).join("") : '<tr><td colspan="6" style="color:var(--muted);">Lock Stage 1 on any niche in Tab 1 to populate the structured ledger.</td></tr>') + `</tbody>`;
-}
-
-function loadCompareFile(slot, inp) {
-  const f = inp.files[0];
-  if (!f) return;
-  const rd = new FileReader();
-  rd.onload = () => {
-    try {
-      const obj = JSON.parse(rd.result);
-      if (slot === "A") compareA = obj; else compareB = obj;
-      computeKappa();
-    } catch (e) { toast("Invalid JSON file."); }
-  };
-  rd.readAsText(f);
-}
-
-function computeKappa() {
-  if (!compareA || !compareB) return;
-  const rA = compareA.reviews || {}, rB = compareB.reviews || {};
-  const shared = Object.keys(rA).filter(k => rB[k] && rA[k].s1_dom && rB[k].s1_dom).sort();
-  if (!shared.length) {
-    document.getElementById("kappaOutput").innerHTML = "No overlapping Stage-1 niches with predefined dominant structures found across these two JSON files.";
-    return;
-  }
-  const n = shared.length;
-  let agree = 0;
-  const cntA = {}, cntB = {};
-  shared.forEach(k => {
-    const a = rA[k].s1_dom, b = rB[k].s1_dom;
-    if (a === b) agree++;
-    cntA[a] = (cntA[a] || 0) + 1;
-    cntB[b] = (cntB[b] || 0) + 1;
-  });
-  const po = agree / n;
-  const cats = new Set([...Object.keys(cntA), ...Object.keys(cntB)]);
-  let pe = 0;
-  cats.forEach(c => { pe += ((cntA[c]||0)/n) * ((cntB[c]||0)/n); });
-  const kappa = pe < 1 ? (po - pe) / (1 - pe) : 1.0;
-  const se = pe < 1 ? Math.sqrt((po * (1 - po)) / (n * Math.pow(1 - pe, 2))) : 0.0;
-  document.getElementById("kappaOutput").innerHTML = `
-    <div style="background:var(--emerald-soft);border:1px solid #6ee7b7;border-radius:8px;padding:12px;">
-      <strong>${compareA.reviewer||'Reviewer A'} vs. ${compareB.reviewer||'Reviewer B'} (n = ${n} overlapping niches)</strong><br/>
-      Raw Agreement: <strong>${agree} / ${n} (${(po*100).toFixed(1)}%)</strong> &nbsp;|&nbsp;
-      Expected Chance Agreement (p<sub>e</sub>): <strong>${(pe*100).toFixed(1)}%</strong> &nbsp;|&nbsp;
-      Cohen's &kappa;: <strong>${kappa.toFixed(3)} &plusmn; ${se.toFixed(3)} SE</strong>
-      <div style="font-size:0.77rem;color:#065f46;margin-top:4px;">Note: With small sample size (n=${n}), report both raw agreement (${agree}/${n}) and &kappa; &plusmn; SE in the manuscript.</div>
-    </div>`;
-}
-
-function copySlackSummary() {
-  const rev = document.getElementById("reviewerSelect").value;
-  let lines = [`*PRISM-Ovary V2 3-Stage Blinded Evaluation — ${rev}*`, ""];
-  Object.entries(state.reviews || {}).sort().forEach(([id, r]) => {
-    if (r.stage >= 2) {
-      lines.push(`- ${id} [S1 Locked]: ${r.s1_dom || r.s1_dom_text} (Conf ${r.s1_conf}/5; Coherent:${r.s1_coherent||'?'}, Mixed:${r.s1_mixed||'?'}, Artifact:${r.s1_artifact||'?'}) | S2 Support:${r.s2_mol_support||'—'}, Changed:${r.s2_changed||'—'} | S3 Plaus:${r.s3_plausibility||'—'}/5`);
-    }
-  });
-  navigator.clipboard.writeText(lines.join("\n")).then(() => toast("Copied structured 3-stage summary to clipboard!"));
+  document.getElementById("kgLrBody").innerHTML = DATA.kg_lr.map(r => {
+    const sv = state.kg_lr[r.id] || "";
+    return `<tr>
+      <td><strong>#${r.rank}</strong></td>
+      <td><code><strong>${r.ligand}</strong> &rarr; <strong>${r.receptor}</strong></code></td>
+      <td>${r.prob}</td>
+      <td>${r.dynamic}</td>
+      <td>
+        <div class="pill-row">
+          <button class="opt-btn ${sv==='paracrine'?'sel-green':''}" onclick="setKGLR('${r.id}','paracrine',this)">Plausible Paracrine</button>
+          <button class="opt-btn ${sv==='cis'?'sel-amber':''}" onclick="setKGLR('${r.id}','cis',this)">Cis / Complex</button>
+          <button class="opt-btn ${sv==='reject'?'sel-rose':''}" onclick="setKGLR('${r.id}','reject',this)">Unlikely / Artifact</button>
+        </div>
+      </td>
+    </tr>`;
+  }).join("");
 }
 
 function downloadJSON() {
   state.reviewer = document.getElementById("reviewerSelect").value;
-  state.portal_version = "v2_3stage_blinded";
   state.exported_at = new Date().toISOString();
   const blob = new Blob([JSON.stringify(state, null, 2)], { type: "application/json" });
   const a = document.createElement("a");
   a.href = URL.createObjectURL(blob);
-  a.download = `PRISM_V2_Blinded_Eval_${state.reviewer.replace(/\s+/g,'_')}.json`;
+  a.download = `PRISM_Blinded_Validation_${state.reviewer.replace(/\s+/g,'_')}.json`;
   a.click();
-  toast("Downloaded V2 structured evaluation JSON!");
+  toast("Exported structured JSON!");
 }
 
-// Initialize
+function downloadCSV() {
+  const rev = document.getElementById("reviewerSelect").value;
+  const hdr = ["reviewer","stage1_locked","unblinded_preview","pid","blind_code","s1_dom_struct","s1_dom_free","s1_sec_struct","s1_cells","s1_coherent","s1_artifact","s1_multi","s1_confidence","s1_alt_interp","s2_mol_support","s2_changed","s2_age_plaus","s2_revision_note"];
+  const esc = v => '"' + String(v ?? "").replace(/"/g, '""') + '"';
+  const rows = [hdr.join(",")];
+  DATA.niches.forEach(n => {
+    const s1 = state.stage1[n.pid] || {};
+    const s2 = state.stage2[n.pid] || {};
+    rows.push([
+      rev, state.stage1_locked, state.unblinded_preview, n.pid, n.blind_code,
+      s1.dom_struct||"", s1.dom_free||"", s1.sec_struct||"", (s1.cells||[]).join("; "),
+      s1.coherent||"", s1.artifact||"", s1.multi||"", s1.confidence||"", s1.alt_interp||"",
+      s2.mol_support||"", s2.changed||"", s2.age_plaus||"", s2.revision_note||""
+    ].map(esc).join(","));
+  });
+  const blob = new Blob([rows.join("\n")], { type: "text/csv" });
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(blob);
+  a.download = `PRISM_Expert_Niche_Scores_${rev.replace(/\s+/g,'_')}.csv`;
+  a.click();
+  toast("Exported CSV ready for Cohen's kappa analysis!");
+}
+
+function copySlackSummary() {
+  const rev = document.getElementById("reviewerSelect").value;
+  let lines = [
+    `*PRISM-Ovary Blinded 3-Stage Expert Assessment — ${rev}*`,
+    `Stage 1 Locked: ${state.stage1_locked ? 'YES (' + state.stage1_locked_at + ')' : 'NO'} | Unblinded Preview: ${state.unblinded_preview}`,
+    ""
+  ];
+  lines.push("*P00–P13 Blinded (Stage 1) → Post-Molecular (Stage 2):*");
+  DATA.niches.slice().sort((a,b)=>a.nid-b.nid).forEach(n => {
+    const s1 = state.stage1[n.pid] || {};
+    const s2 = state.stage2[n.pid] || {};
+    if (s1.dom_struct || s1.dom_free || s1.coherent || s2.mol_support) {
+      lines.push(`- ${n.pid}: S1="${s1.dom_free||s1.dom_struct||'—'}" [Coh:${s1.coherent||'—'}, Art:${s1.artifact||'—'}, Multi:${s1.multi||'—'}, Conf:${s1.confidence||'—'}/5] | S2=[Support:${s2.mol_support||'—'}, Changed:${s2.changed||'—'}, Plaus:${s2.age_plaus||'—'}/5] ${s2.revision_note||''}`);
+    }
+  });
+  const cKeys = Object.keys(state.challenges);
+  if (cKeys.length) {
+    lines.push("", "*4 Biological Challenge Questions:*");
+    cKeys.forEach(k => {
+      const v = state.challenges[k];
+      lines.push(`- ${k}: ${v.choice||'—'} (Plaus: ${v.plaus||'—'}/5) ${v.note||''}`);
+    });
+  }
+  navigator.clipboard.writeText(lines.join("\n")).then(() => toast("Copied structured summary to clipboard!"));
+}
+
+// Init
 document.getElementById("reviewerSelect").value = state.reviewer || "David Pepin";
 document.getElementById("reviewerSelect").addEventListener("change", e => { state.reviewer = e.target.value; saveState(); });
-["fig_multiscale","fig_alana20","fig_cellgraph","fig_network"].forEach(k => {
+["fig_sp_jaccard","fig_multiscale","fig_alana20","fig_cellgraph"].forEach(k => {
   const el = document.getElementById("img_" + k);
   if (el && IMGS[k]) el.src = IMGS[k];
-});
-Object.entries(state.priority_q || {}).forEach(([k, v]) => {
-  const cEl = document.getElementById(`pq_${k}_call`);
-  const nEl = document.getElementById(`pq_${k}_note`);
-  if (cEl && v.call) cEl.value = v.call;
-  if (nEl && v.note) nEl.value = v.note;
 });
 Object.entries(state.assays || {}).forEach(([k, v]) => {
   const grp = document.querySelector(`[data-assay="${k}"]`);
   if (grp) {
-    const idx = v === "feasible" ? 0 : v === "partial" ? 1 : 2;
-    grp.children[idx].classList.add(v==="feasible"?"active-confirm":v==="partial"?"active-rename":"active-flag");
+    const idx = v==="feasible_now"?0:v==="partial"?1:2;
+    grp.children[idx].classList.add(v==="feasible_now"?"sel-green":v==="partial"?"sel-amber":"sel-rose");
   }
 });
-renderBlindCards();
-renderCorrespondenceHeatmap();
-renderKG();
-updateProgress();
-renderMetricsTab();
+renderStage1();
+updateStatusUI();
 </script>
 </body>
 </html>
