@@ -1,0 +1,9 @@
+program_id,panel_e_axis,expected_trend,n_genes,n_in_gtex20k,n_in_xenium480,n_npj_kinetic,n_menopause_step,n_gwas_loci,mean_kinetic_c1,mean_lock28_r2,mean_age_gap_rho,top_step_genes
+PROG_Steroidogenesis,Steroidogenesis,down_postmenopause,71,62,37,13,5,11,-0.44,0.224,-0.03,"INHBB, SLCO3A1, AMH, ACVR1, ACVR1B"
+PROG_TGFB_SMAD,TGF-beta / SMAD,switch_reproductive_to_fibrotic,44,36,14,11,4,5,-0.409,0.238,-0.045,"INHBB, AMH, ACVR1, ACVR1B"
+PROG_WNT,WNT,altered_perimenopause,47,35,26,6,1,0,-0.153,0.22,0.004,CTNNB1
+PROG_Hippo,Hippo,up_stiffness_fibrosis,24,23,1,7,1,0,-0.149,0.184,-0.033,BIRC5
+PROG_PI3K_AKT,PI3K / AKT,altered_follicle_depletion,54,49,20,11,0,1,-0.107,0.134,-0.026,
+PROG_Senescence_SASP_Complement,Senescence / SASP,up_postmenopause,115,77,14,12,3,0,-0.104,0.142,0.005,"CCNO, TNFRSF1B, C1QA"
+PROG_EndMT_Vascular,EndMT (MenoMap),up_postmenopause,49,46,19,18,2,0,-0.143,0.195,-0.05,"SNAI1, ITGB1"
+PROG_Collagen_Integrin_Fibrosis,Fibrosis (MenoMap),up_postmenopause,79,72,10,15,2,0,-0.175,0.137,-0.015,"ITGB1, ITGA9"

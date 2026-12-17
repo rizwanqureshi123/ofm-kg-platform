@@ -1,0 +1,7 @@
+database,n_pairs,n_unique_genes,both_in_GTEx_20k,pct_both_GTEx,both_in_Xenium_480,touches_2056_kinetic_genes,touches_241_menopause_step_genes,touches_menomap_ovarian_programs,jaccard_vs_LIANA_Consensus,jaccard_vs_CellChat_v2,jaccard_vs_ConnectomeDB
+LIANA_Consensus,4744,1876,2516,53.0,202,1178,305,1237,1.0,0.324,0.441
+CellChat_v2_Human,3039,1383,1468,48.3,170,659,150,676,0.324,1.0,0.241
+ConnectomeDB_2020_NATMI,2300,1428,1213,52.7,121,607,131,547,0.441,0.241,1.0
+CellPhoneDB_LIANA,1404,924,710,50.6,85,352,103,427,0.271,0.231,0.287
+MetaLigand_PLRdb,2512,1470,1356,54.0,135,685,155,618,0.466,0.265,0.91
+Guide2Pharma_LIANA,665,536,229,34.4,34,159,33,152,0.128,0.15,0.223

@@ -1,0 +1,266 @@
+{
+  "version": "OFM-KG v1.1 (Evidence Graph + CollecTRI TFs + Menopause GWAS + Pathway Programs)",
+  "built_at": "2026-12-12T22:33:59-0500",
+  "elapsed_sec": 12.93,
+  "total_nodes": 5489,
+  "total_edges": 38525,
+  "nodes_by_type": {
+    "gene": 4544,
+    "metabolite": 233,
+    "hormone": 188,
+    "complex": 453,
+    "cell_type": 9,
+    "histology_niche": 14,
+    "gwas_locus": 40,
+    "pathway_program": 8
+  },
+  "edges_by_triplet": {
+    "cell_type--menomap_remodels_gene-->gene": 482,
+    "complex--complex_signals_to_complex-->complex": 436,
+    "complex--complex_signals_to_gene-->gene": 586,
+    "gene--expressed_in_celltype-->cell_type": 7364,
+    "gene--gene_signals_to_complex-->complex": 954,
+    "gene--ligand_receptor-->gene": 6151,
+    "gene--produces_hormone-->hormone": 348,
+    "gene--subunit_of-->complex": 929,
+    "gene--synthesizes_metabolite-->metabolite": 1920,
+    "gene--transports_metabolite-->metabolite": 360,
+    "histology_niche--niche_associated_gene-->gene": 26,
+    "hormone--binds_hormone_complex-->complex": 43,
+    "hormone--binds_hormone_receptor-->gene": 345,
+    "metabolite--binds_receptor-->gene": 4279,
+    "gene--tf_regulates_gene-->gene": 13779,
+    "gwas_locus--gwas_implicates_gene-->gene": 40,
+    "gene--member_of_program-->pathway_program": 483
+  },
+  "lr_database_comparison": [
+    {
+      "database": "LIANA_Consensus",
+      "n_pairs": 4744,
+      "n_unique_genes": 1876,
+      "both_in_GTEx_20k": 2516,
+      "pct_both_GTEx": 53.0,
+      "both_in_Xenium_480": 202,
+      "touches_2056_kinetic_genes": 1178,
+      "touches_241_menopause_step_genes": 305,
+      "touches_menomap_ovarian_programs": 1237,
+      "jaccard_vs_LIANA_Consensus": 1.0,
+      "jaccard_vs_CellChat_v2": 0.324,
+      "jaccard_vs_ConnectomeDB": 0.441
+    },
+    {
+      "database": "CellChat_v2_Human",
+      "n_pairs": 3039,
+      "n_unique_genes": 1383,
+      "both_in_GTEx_20k": 1468,
+      "pct_both_GTEx": 48.3,
+      "both_in_Xenium_480": 170,
+      "touches_2056_kinetic_genes": 659,
+      "touches_241_menopause_step_genes": 150,
+      "touches_menomap_ovarian_programs": 676,
+      "jaccard_vs_LIANA_Consensus": 0.324,
+      "jaccard_vs_CellChat_v2": 1.0,
+      "jaccard_vs_ConnectomeDB": 0.241
+    },
+    {
+      "database": "ConnectomeDB_2020_NATMI",
+      "n_pairs": 2300,
+      "n_unique_genes": 1428,
+      "both_in_GTEx_20k": 1213,
+      "pct_both_GTEx": 52.7,
+      "both_in_Xenium_480": 121,
+      "touches_2056_kinetic_genes": 607,
+      "touches_241_menopause_step_genes": 131,
+      "touches_menomap_ovarian_programs": 547,
+      "jaccard_vs_LIANA_Consensus": 0.441,
+      "jaccard_vs_CellChat_v2": 0.241,
+      "jaccard_vs_ConnectomeDB": 1.0
+    },
+    {
+      "database": "CellPhoneDB_LIANA",
+      "n_pairs": 1404,
+      "n_unique_genes": 924,
+      "both_in_GTEx_20k": 710,
+      "pct_both_GTEx": 50.6,
+      "both_in_Xenium_480": 85,
+      "touches_2056_kinetic_genes": 352,
+      "touches_241_menopause_step_genes": 103,
+      "touches_menomap_ovarian_programs": 427,
+      "jaccard_vs_LIANA_Consensus": 0.271,
+      "jaccard_vs_CellChat_v2": 0.231,
+      "jaccard_vs_ConnectomeDB": 0.287
+    },
+    {
+      "database": "MetaLigand_PLRdb",
+      "n_pairs": 2512,
+      "n_unique_genes": 1470,
+      "both_in_GTEx_20k": 1356,
+      "pct_both_GTEx": 54.0,
+      "both_in_Xenium_480": 135,
+      "touches_2056_kinetic_genes": 685,
+      "touches_241_menopause_step_genes": 155,
+      "touches_menomap_ovarian_programs": 618,
+      "jaccard_vs_LIANA_Consensus": 0.466,
+      "jaccard_vs_CellChat_v2": 0.265,
+      "jaccard_vs_ConnectomeDB": 0.91
+    },
+    {
+      "database": "Guide2Pharma_LIANA",
+      "n_pairs": 665,
+      "n_unique_genes": 536,
+      "both_in_GTEx_20k": 229,
+      "pct_both_GTEx": 34.4,
+      "both_in_Xenium_480": 34,
+      "touches_2056_kinetic_genes": 159,
+      "touches_241_menopause_step_genes": 33,
+      "touches_menomap_ovarian_programs": 152,
+      "jaccard_vs_LIANA_Consensus": 0.128,
+      "jaccard_vs_CellChat_v2": 0.15,
+      "jaccard_vs_ConnectomeDB": 0.223
+    }
+  ],
+  "coverage_audit": [
+    {
+      "ofm_panel": "GTEx_Adult_Ovary_Expressed (20,325)",
+      "panel_genes": 20324,
+      "in_OFM_KG_signaling_any": 2259,
+      "pct_in_KG_signaling": 11.1,
+      "in_Protein_LR": 1412,
+      "pct_Protein_LR": 6.9,
+      "in_MetaLigand_NPL": 1314,
+      "pct_MetaLigand_NPL": 6.5,
+      "in_Hormone_Cell_Atlas": 200,
+      "pct_Hormone_Atlas": 1.0,
+      "in_MenoMap_Programs": 170,
+      "pct_MenoMap_Programs": 0.8
+    },
+    {
+      "ofm_panel": "NPJ_Aging_Replicated_Kinetic (2,056)",
+      "panel_genes": 2056,
+      "in_OFM_KG_signaling_any": 288,
+      "pct_in_KG_signaling": 14.0,
+      "in_Protein_LR": 207,
+      "pct_Protein_LR": 10.1,
+      "in_MetaLigand_NPL": 165,
+      "pct_MetaLigand_NPL": 8.0,
+      "in_Hormone_Cell_Atlas": 26,
+      "pct_Hormone_Atlas": 1.3,
+      "in_MenoMap_Programs": 44,
+      "pct_MenoMap_Programs": 2.1
+    },
+    {
+      "ofm_panel": "NPJ_Menopause_Step_Switch (241)",
+      "panel_genes": 241,
+      "in_OFM_KG_signaling_any": 43,
+      "pct_in_KG_signaling": 17.8,
+      "in_Protein_LR": 32,
+      "pct_Protein_LR": 13.3,
+      "in_MetaLigand_NPL": 23,
+      "pct_MetaLigand_NPL": 9.5,
+      "in_Hormone_Cell_Atlas": 6,
+      "pct_Hormone_Atlas": 2.5,
+      "in_MenoMap_Programs": 10,
+      "pct_MenoMap_Programs": 4.1
+    },
+    {
+      "ofm_panel": "Jin_Adult_snRNA_Benchmark (1,063)",
+      "panel_genes": 1063,
+      "in_OFM_KG_signaling_any": 447,
+      "pct_in_KG_signaling": 42.1,
+      "in_Protein_LR": 372,
+      "pct_Protein_LR": 35.0,
+      "in_MetaLigand_NPL": 204,
+      "pct_MetaLigand_NPL": 19.2,
+      "in_Hormone_Cell_Atlas": 68,
+      "pct_Hormone_Atlas": 6.4,
+      "in_MenoMap_Programs": 80,
+      "pct_MenoMap_Programs": 7.5
+    },
+    {
+      "ofm_panel": "Sanger_Xenium_Spatial_Panel (480)",
+      "panel_genes": 480,
+      "in_OFM_KG_signaling_any": 249,
+      "pct_in_KG_signaling": 51.9,
+      "in_Protein_LR": 220,
+      "pct_Protein_LR": 45.8,
+      "in_MetaLigand_NPL": 108,
+      "pct_MetaLigand_NPL": 22.5,
+      "in_Hormone_Cell_Atlas": 53,
+      "pct_Hormone_Atlas": 11.0,
+      "in_MenoMap_Programs": 65,
+      "pct_MenoMap_Programs": 13.5
+    },
+    {
+      "ofm_panel": "Sanger_Xenium_GTEx_Shared (477)",
+      "panel_genes": 477,
+      "in_OFM_KG_signaling_any": 249,
+      "pct_in_KG_signaling": 52.2,
+      "in_Protein_LR": 220,
+      "pct_Protein_LR": 46.1,
+      "in_MetaLigand_NPL": 108,
+      "pct_MetaLigand_NPL": 22.6,
+      "in_Hormone_Cell_Atlas": 53,
+      "pct_Hormone_Atlas": 11.1,
+      "in_MenoMap_Programs": 65,
+      "pct_MenoMap_Programs": 13.6
+    }
+  ],
+  "pyg_export": {
+    "status": "ok",
+    "path": "/Users/rizwanai/Downloads/MGH-Research/Projects/OFM/ofm_kg/kg_artifacts/ofm_kg_heterodata.pt",
+    "size_mb": 1.61,
+    "node_types": {
+      "gene": [
+        4544,
+        22
+      ],
+      "metabolite": [
+        233,
+        5
+      ],
+      "hormone": [
+        188,
+        8
+      ],
+      "complex": [
+        453,
+        4
+      ],
+      "cell_type": [
+        9,
+        9
+      ],
+      "histology_niche": [
+        14,
+        5
+      ],
+      "gwas_locus": [
+        40,
+        4
+      ],
+      "pathway_program": [
+        8,
+        8
+      ]
+    },
+    "edge_types": {
+      "cell_type--menomap_remodels_gene-->gene": 482,
+      "complex--complex_signals_to_complex-->complex": 436,
+      "complex--complex_signals_to_gene-->gene": 586,
+      "gene--expressed_in_celltype-->cell_type": 7364,
+      "gene--gene_signals_to_complex-->complex": 954,
+      "gene--ligand_receptor-->gene": 6151,
+      "gene--produces_hormone-->hormone": 348,
+      "gene--subunit_of-->complex": 929,
+      "gene--synthesizes_metabolite-->metabolite": 1920,
+      "gene--transports_metabolite-->metabolite": 360,
+      "histology_niche--niche_associated_gene-->gene": 26,
+      "hormone--binds_hormone_complex-->complex": 43,
+      "hormone--binds_hormone_receptor-->gene": 345,
+      "metabolite--binds_receptor-->gene": 4279,
+      "gene--tf_regulates_gene-->gene": 13779,
+      "gwas_locus--gwas_implicates_gene-->gene": 40,
+      "gene--member_of_program-->pathway_program": 483
+    }
+  }
+}

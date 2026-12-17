@@ -1,0 +1,85 @@
+{
+  "status": "PASSED",
+  "elapsed_sec": 5.42,
+  "n_parameters": 1641528,
+  "kg_node_types": 8,
+  "kg_edge_types_directed": 17,
+  "active_gene_panel": 730,
+  "metaligand_flux_dim": 421,
+  "latent_dim": 64,
+  "kg_grad_flow_verified": true,
+  "initial_metrics": {
+    "epoch": 1,
+    "loss_total": 3.6719,
+    "loss_rec": 0.8377,
+    "loss_graph": 0.802,
+    "loss_con": 4.8616,
+    "loss_group": 1.3706,
+    "kg_link_auroc": 0.4817,
+    "val_foscttm": 0.2937,
+    "val_stage_acc": 0.35,
+    "val_heldout_prot_r": -0.0107
+  },
+  "final_metrics": {
+    "epoch": 45,
+    "loss_total": 1.3456,
+    "loss_rec": 0.3767,
+    "loss_graph": 0.4606,
+    "loss_con": 2.0964,
+    "loss_group": 0.0029,
+    "kg_link_auroc": 0.8473,
+    "val_foscttm": 0.0038,
+    "val_stage_acc": 1.0,
+    "val_heldout_prot_r": 0.7709
+  },
+  "history": [
+    {
+      "epoch": 1,
+      "loss_total": 3.6719,
+      "loss_rec": 0.8377,
+      "loss_graph": 0.802,
+      "loss_con": 4.8616,
+      "loss_group": 1.3706,
+      "kg_link_auroc": 0.4817,
+      "val_foscttm": 0.2937,
+      "val_stage_acc": 0.35,
+      "val_heldout_prot_r": -0.0107
+    },
+    {
+      "epoch": 15,
+      "loss_total": 1.888,
+      "loss_rec": 0.4899,
+      "loss_graph": 0.5484,
+      "loss_con": 3.2965,
+      "loss_group": 0.0752,
+      "kg_link_auroc": 0.7757,
+      "val_foscttm": 0.0513,
+      "val_stage_acc": 1.0,
+      "val_heldout_prot_r": 0.7139
+    },
+    {
+      "epoch": 30,
+      "loss_total": 1.5259,
+      "loss_rec": 0.4069,
+      "loss_graph": 0.476,
+      "loss_con": 2.6345,
+      "loss_group": 0.0126,
+      "kg_link_auroc": 0.83,
+      "val_foscttm": 0.01,
+      "val_stage_acc": 1.0,
+      "val_heldout_prot_r": 0.7559
+    },
+    {
+      "epoch": 45,
+      "loss_total": 1.3456,
+      "loss_rec": 0.3767,
+      "loss_graph": 0.4606,
+      "loss_con": 2.0964,
+      "loss_group": 0.0029,
+      "kg_link_auroc": 0.8473,
+      "val_foscttm": 0.0038,
+      "val_stage_acc": 1.0,
+      "val_heldout_prot_r": 0.7709
+    }
+  ]
+}

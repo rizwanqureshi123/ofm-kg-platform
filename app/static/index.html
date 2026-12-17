@@ -1,0 +1,1248 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>OFM-KG v1.1 — Interactive Ovary Foundation Model Reasoning Studio</title>
+<style>
+  :root {
+    --bg:#0b1020; --panel:#131b31; --panel2:#192340; --border:#263459; --text:#e6edf7; --muted:#93a4c7; --accent:#5eead4; --accent2:#818cf8;
+    --gene:#60a5fa; --hormone:#f472b6; --metabolite:#fbbf24; --cell_type:#34d399; --histology_niche:#c084fc; --gwas_locus:#f87171; --pathway_program:#2dd4bf; --complex:#fb923c;
+  }
+  * { box-sizing:border-box; margin:0; padding:0; }
+  body { font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Inter,sans-serif; background:var(--bg); color:var(--text); line-height:1.45; }
+  header { background:linear-gradient(135deg,#101935,#1d1138); border-bottom:1px solid var(--border); padding:14px 24px; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; }
+  header h1 { font-size:1.2rem; font-weight:700; }
+  .sub { font-size:0.78rem; color:var(--muted); }
+  .badge { background:rgba(94,234,212,0.14); color:var(--accent); border:1px solid rgba(94,234,212,0.38); padding:4px 10px; border-radius:999px; font-size:0.74rem; font-weight:600; }
+  .tabs { display:flex; gap:6px; padding:10px 24px 0; border-bottom:1px solid var(--border); background:#0e1529; flex-wrap:wrap; }
+  .tab { padding:9px 14px; border-radius:9px 9px 0 0; border:1px solid transparent; border-bottom:none; cursor:pointer; font-size:0.82rem; font-weight:600; color:var(--muted); background:transparent; transition:0.15s; }
+  .tab:hover { color:var(--text); }
+  .tab.active { color:var(--accent); background:var(--bg); border-color:var(--border); }
+  .pane { display:none; max-width:1540px; margin:0 auto; padding:15px 22px 44px; }
+  .pane.active { display:block; }
+  .grid2 { display:grid; grid-template-columns:1fr 1fr; gap:14px; margin-bottom:14px; }
+  .kg-layout { display:grid; grid-template-columns:1fr 395px; gap:14px; margin-bottom:14px; }
+  @media(max-width:1100px){ .grid2, .kg-layout { grid-template-columns:1fr; } }
+  .card { background:var(--panel); border:1px solid var(--border); border-radius:11px; overflow:hidden; margin-bottom:14px; }
+  .hd { padding:10px 14px; background:var(--panel2); border-bottom:1px solid var(--border); font-weight:600; font-size:0.89rem; display:flex; justify-content:space-between; align-items:center; gap:8px; flex-wrap:wrap; }
+  .bd { padding:12px 15px; }
+  input, select, textarea { background:#0d1428; border:1px solid var(--border); color:var(--text); border-radius:8px; padding:6px 10px; font-size:0.81rem; width:100%; }
+  input[type=range] { padding:0; accent-color:var(--accent); cursor:pointer; }
+  input[type=checkbox] { width:auto; accent-color:var(--accent); cursor:pointer; }
+  button.btn { background:var(--accent2); color:#fff; border:none; border-radius:8px; padding:6px 12px; font-size:0.78rem; font-weight:600; cursor:pointer; white-space:nowrap; transition:0.12s; }
+  button.btn:hover { filter:brightness(1.1); transform:translateY(-1px); }
+  button.btn-sm { padding:4px 9px; font-size:0.73rem; }
+  button.btn-ok { background:#059669; } button.btn-warn { background:#d97706; } button.btn-err { background:#dc2626; } button.btn-ghost { background:#1e2948; border:1px solid var(--border); color:var(--text); }
+  .row { display:flex; gap:7px; align-items:center; margin-bottom:8px; flex-wrap:wrap; }
+  .pill { background:#1c2747; border:1px solid var(--border); color:var(--text); padding:4px 9px; border-radius:7px; font-size:0.73rem; cursor:pointer; transition:0.12s; }
+  .pill:hover, .pill.active { border-color:var(--accent); color:var(--accent); background:rgba(94,234,212,0.1); }
+  #canvas-wrap { position:relative; height:540px; background:radial-gradient(circle at 50% 50%, #121c38 0%, #090e1d 100%); }
+  canvas { width:100%; height:100%; display:block; cursor:grab; }
+  canvas:active { cursor:grabbing; }
+  #hover-tip { position:fixed; pointer-events:none; display:none; z-index:999; background:rgba(11,16,32,0.96); border:1px solid var(--accent); border-radius:8px; padding:8px 11px; font-size:0.75rem; max-width:280px; box-shadow:0 8px 24px rgba(0,0,0,0.55); }
+  .legend { position:absolute; bottom:10px; left:10px; background:rgba(11,16,32,0.92); border:1px solid var(--border); border-radius:8px; padding:6px 10px; display:flex; gap:10px; flex-wrap:wrap; font-size:0.71rem; }
+  .leg { display:flex; align-items:center; gap:4px; cursor:pointer; user-select:none; }
+  .leg.off { opacity:0.35; text-decoration:line-through; }
+  .dot { width:9px; height:9px; border-radius:50%; display:inline-block; }
+  .vbadge { padding:2px 8px; border-radius:999px; font-size:0.71rem; font-weight:700; display:inline-block; }
+  .v-Supported { background:rgba(52,211,153,0.16); color:#34d399; }
+  .v-Plausible { background:rgba(251,191,36,0.16); color:#fbbf24; }
+  .v-Conflicting { background:rgba(251,146,60,0.16); color:#fb923c; }
+  .v-Unsupported { background:rgba(248,113,113,0.16); color:#f87171; }
+  .item { padding:9px 11px; border-bottom:1px solid var(--border); transition:0.12s; }
+  .item.clickable:hover { background:rgba(94,234,212,0.06); cursor:pointer; }
+  .item.selected { background:rgba(129,140,248,0.15); border-left:3px solid var(--accent); }
+  .step-card { background:#0f162b; border:1px solid var(--border); border-left:3px solid var(--accent); border-radius:8px; padding:10px 12px; margin-bottom:9px; font-size:0.81rem; }
+  .paper-card { background:#131d38; border:1px solid #2a3a66; border-radius:7px; padding:8px 10px; margin-top:6px; font-size:0.78rem; }
+  .paper-card a { color:#7dd3fc; text-decoration:none; font-weight:600; }
+  .paper-card a:hover { text-decoration:underline; }
+  code { font-family:ui-monospace,SFMono-Regular,Menlo,monospace; font-size:0.76rem; color:var(--accent); }
+  label { font-size:0.74rem; color:var(--muted); display:block; margin-bottom:2px; }
+  .form-grid { display:grid; grid-template-columns:1fr 1fr; gap:8px; }
+  .kpi-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(170px,1fr)); gap:10px; margin-bottom:13px; }
+  .kpi { background:var(--panel); border:1px solid var(--border); border-radius:10px; padding:11px 13px; }
+  .kpi .v { font-size:1.3rem; font-weight:700; color:var(--accent); }
+  .kpi .l { font-size:0.71rem; color:var(--muted); text-transform:uppercase; }
+  .scale-strip { display:grid; grid-template-columns:repeat(5,1fr); gap:6px; margin:9px 0; }
+  .scale-box { background:#0d1428; border:1px solid var(--border); border-radius:7px; padding:7px 5px; text-align:center; font-size:0.71rem; }
+  .scale-bar { height:5px; background:#1e2948; border-radius:3px; margin-top:4px; overflow:hidden; }
+  .scale-bar > div { height:100%; background:var(--accent); border-radius:3px; }
+  table { width:100%; border-collapse:collapse; font-size:0.77rem; }
+  th, td { padding:7px 9px; border-bottom:1px solid var(--border); text-align:left; }
+  th { background:#10172b; color:var(--muted); }
+  tr.hover-row:hover td { background:rgba(94,234,212,0.06); cursor:pointer; }
+  .num { text-align:right; font-variant-numeric:tabular-nums; }
+  .svg-click { cursor:pointer; transition:opacity 0.12s; }
+  .svg-click:hover { opacity:0.82; }
+</style>
+</head>
+<body>
+<div id="hover-tip"></div>
+<datalist id="kg-datalist"></datalist>
+
+<header>
+  <div>
+    <h1>OFM-KG v1.1 — Interactive Ovary Foundation Model Reasoning Studio</h1>
+    <div class="sub">Interactive Force-Directed KG · Combinatorial Perturbation Simulator · GNN Novel Candidates &amp; Biologist Curation · Live Panel D Audit · SQLite Expert Queue · Live PubMed Agent</div>
+  </div>
+  <span class="badge" id="status-badge">Connecting...</span>
+</header>
+
+<div class="tabs">
+  <button class="tab active" data-tab="t-kg">1. Interactive KG Studio</button>
+  <button class="tab" data-tab="t-perturb">2. Combinatorial Perturbation Studio</button>
+  <button class="tab" data-tab="t-novel">3. Novel Candidates (E.01–E.02)</button>
+  <button class="tab" data-tab="t-audit">4. Panel D Claim Auditor &amp; What-If</button>
+  <button class="tab" data-tab="t-expert">5. Expert Review Queue</button>
+  <button class="tab" data-tab="t-agent">6. OFM LLM Copilot</button>
+  <button class="tab" data-tab="t-fusion">7. GLUE Fusion &amp; Pathway Matrix</button>
+</div>
+
+<!-- TAB 1: INTERACTIVE KG STUDIO -->
+<div class="pane active" id="t-kg">
+  <div class="kg-layout">
+    <div class="card">
+      <div class="hd">
+        <span>Interactive Force-Directed Evidence Graph</span>
+        <div class="row" style="margin:0;">
+          <button class="btn btn-sm btn-ghost" id="btn-elabels" onclick="toggleEdgeLabels()">Edge Labels: OFF</button>
+          <button class="btn btn-sm btn-ghost" id="btn-freeze" onclick="toggleFreeze()">Freeze Physics</button>
+          <button class="btn btn-sm btn-ghost" onclick="resetCamera()">Reset View</button>
+          <button class="btn btn-sm btn-ghost" onclick="exportCanvasPNG()">Export PNG</button>
+        </div>
+      </div>
+      <div class="bd" style="padding:9px 13px;border-bottom:1px solid var(--border);">
+        <div class="row" style="margin-bottom:6px;">
+          <input id="q-search" list="kg-datalist" oninput="fetchAutocomplete(this.value)" onkeydown="if(event.key==='Enter')runSearch(false)" placeholder="Type any gene, hormone, metabolite, GWAS (FOXL2, AMH, CHEK2...)" value="FOXL2" style="flex:1;min-width:190px;"/>
+          <button class="btn" onclick="runSearch(false)">Focus 1-Hop</button>
+          <button class="btn btn-ok" onclick="runSearch(true)" title="Merge neighbors onto current graph">+ Merge</button>
+          <span class="pill" onclick="loadPreset('two_cell_endocrine')">Two-Cell Hormones</span>
+          <span class="pill" onclick="loadPreset('tf_gwas_menopause')">TFs + GWAS</span>
+          <span class="pill" onclick="loadPreset('metaligand_npl')">MetaLigand</span>
+          <span class="pill" onclick="loadPreset('menomap_fibrosis_endmt')">MenoMap</span>
+        </div>
+        <div class="row" style="margin-bottom:0;">
+          <input id="p-src" list="kg-datalist" oninput="fetchAutocomplete(this.value)" value="GWAS_ANM_FOXL2" placeholder="Source" style="width:165px"/>
+          <span style="color:var(--muted)">→</span>
+          <input id="p-dst" list="kg-datalist" oninput="fetchAutocomplete(this.value)" value="ESR1" placeholder="Target" style="width:140px"/>
+          <button class="btn" onclick="runPath()">Trace Path</button>
+          <span class="pill" onclick="quickPath('GWAS_ANM_FOXL2','ESR1')">FOXL2 GWAS→ESR1</span>
+          <span class="pill" onclick="quickPath('CYP17A1','ESR1')">CYP17A1→ESR1</span>
+          <span class="pill" onclick="quickPath('AKR1C3','PTGFR')">AKR1C3→PTGFR</span>
+          <span class="pill" onclick="quickPath('FSHB','FSHR')">FSHB→FSHR</span>
+        </div>
+      </div>
+      <div id="canvas-status" style="padding:6px 14px;font-size:0.77rem;color:#b7c5e3;background:#10172b;border-bottom:1px solid var(--border);">Loading graph...</div>
+      <div id="canvas-wrap">
+        <canvas id="live-canvas"></canvas>
+        <div class="legend" id="type-legend" title="Click any type to filter nodes on/off"></div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="hd"><span>Interactive Node &amp; Path Inspector</span><span style="font-size:0.71rem;color:var(--muted);">Hover · Click · Double-click</span></div>
+      <div class="bd" id="side-inspector" style="max-height:665px;overflow-y:auto;font-size:0.81rem;">
+        Click any node on the canvas to inspect its GTEx/NPJ/Xenium/GWAS/TF attributes, merge neighbors, or jump straight into Perturbation / Agent Reasoning.
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- TAB 2: COMBINATORIAL PERTURBATION & DOSE-RESPONSE STUDIO -->
+<div class="pane" id="t-perturb">
+  <div class="card">
+    <div class="hd">
+      <span>Combinatorial In Silico Perturbation Studio (OFM-KG v1.1 Signed Propagation)</span>
+      <div class="row" style="margin:0;">
+        <button class="btn btn-sm btn-ghost" id="btn-pin" onclick="togglePinBaseline()">Pin Baseline for Compare</button>
+        <button class="btn btn-sm btn-ok" onclick="sendPerturbToAudit()">Audit in Panel D</button>
+        <span class="badge" style="background:rgba(251,191,36,0.16);color:#fbbf24;border-color:rgba(251,191,36,0.45);">PREDICTED · T1</span>
+      </div>
+    </div>
+    <div class="bd">
+      <div class="grid2" style="margin-bottom:8px;">
+        <div style="background:#0f162b;border:1px solid var(--border);border-radius:8px;padding:10px;">
+          <div style="font-size:0.74rem;color:var(--accent);font-weight:700;margin-bottom:6px;">PERTURBATION A (PRIMARY)</div>
+          <div class="row" style="margin-bottom:0;">
+            <div style="flex:1;min-width:140px;"><label>Target A</label><input id="pert-target" list="kg-datalist" oninput="fetchAutocomplete(this.value)" value="HORM_fsh"/></div>
+            <div style="width:155px;"><label>Mode A</label><select id="pert-mode" onchange="runPerturbation()"><option value="exposure">Exposure (+)</option><option value="knockdown">Knock-Down (-)</option></select></div>
+            <div style="width:130px;"><label>Dose A: <strong id="pert-dose-lbl" style="color:var(--accent)">1.00×</strong></label><input id="pert-dose" type="range" min="0.25" max="2.0" step="0.25" value="1.0" oninput="onDoseSlide()"/></div>
+          </div>
+        </div>
+        <div style="background:#0f162b;border:1px solid var(--border);border-radius:8px;padding:10px;">
+          <div style="font-size:0.74rem;color:var(--accent2);font-weight:700;margin-bottom:6px;">PERTURBATION B (OPTIONAL COMBINATION — SET DOSE &gt; 0)</div>
+          <div class="row" style="margin-bottom:0;">
+            <div style="flex:1;min-width:140px;"><label>Target B</label><input id="pert-target2" list="kg-datalist" oninput="fetchAutocomplete(this.value)" value="NFKB1" placeholder="Optional 2nd target"/></div>
+            <div style="width:155px;"><label>Mode B</label><select id="pert-mode2" onchange="runPerturbation()"><option value="knockdown">Blockade / KD (-)</option><option value="exposure">Exposure (+)</option></select></div>
+            <div style="width:130px;"><label>Dose B: <strong id="pert-dose2-lbl" style="color:var(--accent2)">0.00×</strong></label><input id="pert-dose2" type="range" min="0.0" max="2.0" step="0.25" value="0.0" oninput="onDoseSlide()"/></div>
+          </div>
+        </div>
+      </div>
+      <div class="row" style="margin-bottom:0;">
+        <button class="btn" onclick="runPerturbation()">Run Live Simulation</button>
+        <span class="pill" onclick="quickCombo('HORM_fsh','exposure',1.0,'NFKB1','knockdown',1.0)">Combo: FSH + NFKB1 Blockade</span>
+        <span class="pill" onclick="quickCombo('HORM_estradiol_17beta','exposure',1.0,'TGFB1','knockdown',1.0)">Combo: E2 + TGFB1 Blockade</span>
+        <span class="pill" onclick="quickCombo('HORM_progesterone','exposure',1.0,'TNF','knockdown',1.0)">Combo: P4 + TNF Blockade</span>
+        <span class="pill" onclick="quickCombo('HORM_fsh','exposure',1.0,'', 'knockdown',0)">FSH Alone</span>
+        <span class="pill" onclick="quickCombo('HORM_estradiol_17beta','exposure',1.0,'','knockdown',0)">E2 Alone</span>
+        <span class="pill" onclick="quickCombo('CYP19A1','knockdown',1.0,'','knockdown',0)">CYP19A1 KD</span>
+        <span class="pill" onclick="quickCombo('FOXL2','knockdown',1.0,'','knockdown',0)">FOXL2 KD</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="kpi-grid" id="pert-kpis"></div>
+
+  <div class="grid2">
+    <div class="card">
+      <div class="hd"><span>1. Control → Δ → Predicted 2D State Trajectory (Slide C.04)</span><span style="font-size:0.72rem;color:var(--muted);">Drag Dose sliders above to watch live shift</span></div>
+      <div class="bd" id="pert-svg-2d" style="padding:10px;"></div>
+    </div>
+    <div class="card">
+      <div class="hd"><span>2. Predicted Δ vs. Menopause Aging Signature (Click Any Gene to Inspect in KG)</span><span id="pert-rev-badge" class="badge">Reversal</span></div>
+      <div class="bd" id="pert-svg-butterfly" style="padding:10px;"></div>
+    </div>
+  </div>
+
+  <div class="grid2">
+    <div class="card">
+      <div class="hd"><span>3. Panel E 8-Program Pathway Shift Profile</span><span style="font-size:0.72rem;color:var(--muted);">Hover bars for exact gene counts</span></div>
+      <div class="bd" id="pert-svg-progs" style="padding:10px;"></div>
+    </div>
+    <div class="card">
+      <div class="hd"><span>4. Predicted Secretome Shift (Click Any Chip → KG) &amp; Causal Hops</span></div>
+      <div class="bd" id="pert-secretome" style="max-height:330px;overflow-y:auto;font-size:0.8rem;"></div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="hd"><span>5. Ranked Perturbation Reversal Leaderboard (Click Any Row to Simulate)</span></div>
+    <div style="overflow-x:auto;"><table id="tbl-pert-lb"></table></div>
+  </div>
+</div>
+
+<!-- TAB 3: NOVEL CANDIDATES (PANEL E.01-E.02) & BIOLOGIST CURATION -->
+<div class="pane" id="t-novel">
+  <div class="kpi-grid" id="novel-kpis"></div>
+
+  <div class="card">
+    <div class="hd">
+      <span>Panel E.01–E.02 Novel Ovarian Protein L–R Candidates (Strictly Absent from All 6 Reference DBs · Cis-Complex Filtered)</span>
+      <div class="row" style="margin:0;">
+        <span class="badge" style="background:rgba(251,191,36,0.16);color:#fbbf24;border-color:rgba(251,191,36,0.45);">PREDICTED · T1/T2 (Needs T5 Assay)</span>
+        <button class="btn btn-sm btn-ok" onclick="downloadReviews()">Export Curation JSON</button>
+      </div>
+    </div>
+    <div class="bd" style="border-bottom:1px solid var(--border);">
+      <div class="row" style="margin-bottom:6px;">
+        <span class="pill active" onclick="setNovelFilter('all', this)">All (25)</span>
+        <span class="pill" onclick="setNovelFilter('t2', this)">T2 Spatial Co-Localized</span>
+        <span class="pill" onclick="setNovelFilter('loss', this)">Loss at Menopause</span>
+        <span class="pill" onclick="setNovelFilter('gwas', this)">Has ANM GWAS</span>
+        <span class="pill" onclick="setNovelFilter('reviewed', this)">Reviewed</span>
+        <div style="margin-left:auto;display:flex;align-items:center;gap:6px;">
+          <label style="margin:0;">Curator:</label>
+          <input id="novel-rev-name" value="Dr. Alana / Dr. David Pepin" oninput="syncReviewerName(this.value)" style="width:215px;"/>
+        </div>
+      </div>
+      <div id="cis-filter-banner" style="font-size:0.75rem;color:var(--muted);"></div>
+    </div>
+    <div style="overflow-x:auto;"><table id="tbl-novel-lr"></table></div>
+  </div>
+
+  <div class="card">
+    <div class="hd">
+      <span>Novel Ovarian Hormone → Receptor Hypotheses (Strictly Absent from Hormone Cell Atlas v2)</span>
+      <span style="font-size:0.74rem;color:var(--muted);">Curation decisions persist in SQLite <code>expert_reviews.db</code> &amp; feed back into next model iteration</span>
+    </div>
+    <div style="overflow-x:auto;"><table id="tbl-novel-hr"></table></div>
+  </div>
+</div>
+
+<!-- TAB 4: PANEL D CLAIM AUDITOR & WHAT-IF TRAP SIMULATOR -->
+<div class="pane" id="t-audit">
+  <div class="grid2">
+    <div class="card">
+      <div class="hd"><span>Audited Claims Ledger (Click Any Claim to Inspect Multi-Scale Audit)</span><span id="claims-count-lbl" style="font-size:0.73rem;color:var(--muted);"></span></div>
+      <div id="claims-list" style="max-height:310px;overflow-y:auto;"></div>
+      <div class="hd" style="border-top:1px solid var(--border);"><span>Live What-If Claim &amp; Trap Simulator</span></div>
+      <div class="bd">
+        <div style="margin-bottom:7px;"><label>Claim Statement</label><input id="c-stmt" value="Granulosa AMH and FOXL2 decline across ovarian aging while CYP19A1 steroidogenesis drops"/></div>
+        <div class="form-grid">
+          <div><label>Anchor Genes</label><input id="c-genes" value="AMH, FOXL2, CYP19A1, INHBB"/></div>
+          <div><label>Pathway Chain</label><input id="c-chain" value="FOXL2, CYP19A1, HORM_estradiol_17beta, ESR1"/></div>
+          <div><label>Expected Direction</label><select id="c-dir"><option value="down">down</option><option value="up">up</option><option value="switch">switch</option></select></div>
+          <div><label>Measured Modalities</label><input id="c-mods" value="bulk_rna, snrna_deconv, spatial_xenium, histology_he"/></div>
+        </div>
+        <div class="row" style="margin-top:9px;background:#0f162b;padding:8px 10px;border-radius:8px;border:1px solid var(--border);">
+          <label style="display:flex;align-items:center;gap:5px;margin:0;color:var(--text);"><input type="checkbox" id="c-imp"/> Imputed-Only Trap</label>
+          <label style="display:flex;align-items:center;gap:5px;margin:0;color:var(--text);"><input type="checkbox" id="c-split" checked/> Donor-Disjoint Verified</label>
+          <label style="display:flex;align-items:center;gap:5px;margin:0;color:var(--text);"><input type="checkbox" id="c-batch" checked/> Batch/Ischemia Adjusted</label>
+          <button class="btn" style="margin-left:auto;" onclick="submitClaim()">Run Live Audit Gate</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="hd"><span>Interactive 5-Gate &amp; 5-Scale Biological Audit Inspector</span><span id="audit-sel-badge" class="badge">Select Claim</span></div>
+      <div class="bd" id="audit-inspector" style="max-height:660px;overflow-y:auto;"></div>
+    </div>
+  </div>
+</div>
+
+<!-- TAB 5: EXPERT REVIEW QUEUE -->
+<div class="pane" id="t-expert">
+  <div class="card">
+    <div class="hd">
+      <span>Saved Biologist Review Notes Log (Claims + Novel Candidates · SQLite Persistent)</span>
+      <div class="row" style="margin:0;">
+        <span class="badge" id="saved-reviews-count">0 Saved Notes</span>
+        <button class="btn btn-sm btn-ok" onclick="downloadReviews()">Export Calibration JSON</button>
+      </div>
+    </div>
+    <div class="bd" id="saved-reviews-log" style="max-height:220px;overflow-y:auto;font-size:0.8rem;">
+      Loading saved biologist review notes...
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="hd">
+      <span>Panel D.04 Human-in-the-Loop Expert Review Queue (SQLite Persistent)</span>
+      <div class="row" style="margin:0;">
+        <span class="pill active" onclick="setExpFilter('all', this)">All</span>
+        <span class="pill" onclick="setExpFilter('queue', this)">Needs Review</span>
+        <span class="pill" onclick="setExpFilter('conflicting', this)">Conflicting Only</span>
+        <span class="pill" onclick="setExpFilter('reviewed', this)">Reviewed</span>
+      </div>
+    </div>
+    <div class="bd">
+      <div class="row">
+        <label style="margin:0">Reviewer:</label>
+        <input id="rev-name" value="Dr. Alana / Dr. David Pepin" oninput="syncReviewerName(this.value)" style="width:240px"/>
+        <span class="pill" onclick="syncReviewerName('Dr. Alana')">Dr. Alana</span>
+        <span class="pill" onclick="syncReviewerName('Dr. David Pepin')">Dr. David Pepin</span>
+        <span class="pill" onclick="syncReviewerName('Dr. Frida Polli')">Dr. Frida Polli</span>
+        <span id="review-save-toast" style="font-size:0.76rem;color:#34d399;font-weight:600;margin-left:auto;"></span>
+      </div>
+      <div id="expert-queue-list"></div>
+    </div>
+  </div>
+</div>
+
+<!-- TAB 6: OFM LLM COPILOT (TOOL-CALLING WRAPPER OVER ALL OFM MODELS) -->
+<div class="pane" id="t-agent">
+  <div class="card">
+    <div class="hd">
+      <span>OFM LLM Copilot — Tool-Calling Wrapper Over All OFM Models (Free Zero-Key / Local Ollama / Free-Tier Cloud)</span>
+      <div class="row" style="margin:0;">
+        <span class="badge" id="llm-status-badge">Detecting LLM...</span>
+        <select id="llm-provider" style="width:225px;padding:4px 8px;font-size:0.75rem;">
+          <option value="auto">Auto (Best Free Available)</option>
+          <option value="builtin">Built-in OFM Copilot (Zero Key)</option>
+          <option value="ollama">Local Ollama (Free &amp; Private)</option>
+          <option value="gemini">Google Gemini (Free Tier Key)</option>
+          <option value="openai_compat">Groq / OpenAI / MGB Azure</option>
+        </select>
+        <button class="btn btn-sm btn-ghost" onclick="clearCopilotChat()">Clear Chat</button>
+      </div>
+    </div>
+    <div class="bd">
+      <div id="llm-setup-hint" style="font-size:0.74rem;color:var(--muted);margin-bottom:8px;"></div>
+      <div class="row">
+        <span class="pill" onclick="quickAgent('What did Dr. Alana and Dr. David Pepin verify, and which failure-mode traps were caught?')">Alana &amp; David Verifications + Traps</span>
+        <span class="pill" onclick="quickAgent('Simulate FSH exposure plus NFKB1 blockade — does it reverse postmenopausal ovarian aging?')">Perturb: FSH + NFKB1 Blockade</span>
+        <span class="pill" onclick="quickAgent('Show top novel TGFB/SMAD L-R candidates after cis-complex filtering and check hormone receptors')">Novel TGF-β Candidates + Hormones</span>
+        <span class="pill" onclick="quickAgent('How do FOXL2, CYP19A1, and Estradiol link to AMH and INHBB decline, and why do COL1A1 and ITGB1 conflict?')">Two-Cell Estradiol &amp; Fibrosis Paradox</span>
+      </div>
+      <div id="copilot-thread" style="max-height:470px;overflow-y:auto;background:#0d1428;border:1px solid var(--border);border-radius:9px;padding:12px;margin:8px 0;">
+        <div style="color:var(--muted);font-size:0.8rem;">Ask any multi-step question about your OFM-KG, perturbations, novel GNN candidates, Panel D audits, or Dr. Alana &amp; Dr. David Pepin's verifications.</div>
+      </div>
+      <div class="row" style="margin-bottom:0;">
+        <input id="agent-q" onkeydown="if(event.key==='Enter')runAgent()" placeholder="Ask a question or follow-up (e.g., 'Now simulate TGFB1 knockdown alone' or 'Audit AMH/INHBB decline')..." style="flex:1"/>
+        <label style="display:flex;align-items:center;gap:5px;margin:0;color:var(--muted);font-size:0.74rem;"><input type="checkbox" id="llm-lit-chk" checked/> Live PubMed</label>
+        <button class="btn" onclick="runAgent()">Send to Copilot</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- TAB 6: FUSION & PANEL E PROGRAMS -->
+<div class="pane" id="t-fusion">
+  <div class="kpi-grid" id="fusion-kpis"></div>
+  <div class="grid2">
+    <div class="card"><div class="hd">Panel B.02–B.04 GLUE Graph Fusion Verification Trajectory</div><div style="overflow-x:auto;"><table id="tbl-fusion"></table></div></div>
+    <div class="card"><div class="hd">Panel E.03 Empirical Pathway Programs Matrix</div><div style="overflow-x:auto;"><table id="tbl-progs"></table></div></div>
+  </div>
+</div>
+
+<script>
+const COLORS = { gene:'#60a5fa', hormone:'#f472b6', metabolite:'#fbbf24', cell_type:'#34d399', histology_niche:'#c084fc', gwas_locus:'#f87171', pathway_program:'#2dd4bf', complex:'#fb923c' };
+const RADII = { gene:8, hormone:12, metabolite:11, cell_type:14, histology_niche:13, gwas_locus:11, pathway_program:13, complex:10 };
+const hiddenTypes = new Set();
+let showEdgeLabels = false, physicsFrozen = false;
+
+function switchTab(tabId) {
+  document.querySelectorAll('.tab').forEach(x=>x.classList.toggle('active', x.dataset.tab===tabId));
+  document.querySelectorAll('.pane').forEach(x=>x.classList.toggle('active', x.id===tabId));
+  if (tabId === 't-kg') resizeCanvas();
+}
+document.querySelectorAll('.tab').forEach(b=>b.addEventListener('click', ()=>switchTab(b.dataset.tab)));
+
+// Build interactive legend filter toggles
+document.getElementById('type-legend').innerHTML = Object.entries(COLORS).map(([t,col]) =>
+  `<span class="leg" data-ntype="${t}" onclick="toggleTypeFilter('${t}', this)"><span class="dot" style="background:${col}"></span>${t.replace('_',' ')}</span>`
+).join('');
+function toggleTypeFilter(t, el) {
+  if (hiddenTypes.has(t)) { hiddenTypes.delete(t); el.classList.remove('off'); }
+  else { hiddenTypes.add(t); el.classList.add('off'); }
+  drawGraph();
+}
+function toggleEdgeLabels() {
+  showEdgeLabels = !showEdgeLabels;
+  document.getElementById('btn-elabels').textContent = 'Edge Labels: ' + (showEdgeLabels ? 'ON' : 'OFF');
+  drawGraph();
+}
+function toggleFreeze() {
+  physicsFrozen = !physicsFrozen;
+  document.getElementById('btn-freeze').textContent = physicsFrozen ? 'Unfreeze Physics' : 'Freeze Physics';
+}
+function resetCamera() { cam = {x:W/2, y:H/2, zoom:1}; drawGraph(); }
+function exportCanvasPNG() {
+  const a = document.createElement('a');
+  a.download = 'OFM_KG_Subgraph.png';
+  a.href = canvas.toDataURL('image/png');
+  a.click();
+}
+
+// Live autocomplete
+let acTimer = null;
+function fetchAutocomplete(val) {
+  clearTimeout(acTimer);
+  if (!val || val.trim().length < 2) return;
+  acTimer = setTimeout(async () => {
+    const d = await (await fetch('/api/kg/autocomplete?q=' + encodeURIComponent(val.trim()))).json();
+    document.getElementById('kg-datalist').innerHTML = d.items.map(it =>
+      `<option value="${it.id}">${it.name} (${it.type})</option>`
+    ).join('');
+  }, 140);
+}
+
+// ---- Interactive Force-Directed Canvas ----
+const canvas = document.getElementById('live-canvas'), ctx = canvas.getContext('2d');
+const tipEl = document.getElementById('hover-tip');
+let W=900, H=540, gNodes=[], gEdges=[], gMap=new Map();
+let cam={x:450,y:270,zoom:1}, dragNode=null, hoverNode=null, panning=false, panStart={x:0,y:0}, selId=null, animId=null, ticks=0;
+
+function resizeCanvas(){
+  const r = canvas.parentElement.getBoundingClientRect();
+  if (r.width < 50) return;
+  W = r.width; H = r.height;
+  canvas.width = W*devicePixelRatio; canvas.height = H*devicePixelRatio;
+  ctx.setTransform(devicePixelRatio,0,0,devicePixelRatio,0,0);
+}
+window.addEventListener('resize', resizeCanvas); resizeCanvas();
+
+function renderGraph(nodesIn, edgesIn, statusMsg, focusId=null, merge=false) {
+  document.getElementById('canvas-status').textContent = statusMsg;
+  if (!merge) {
+    cam = {x:W/2, y:H/2, zoom:1}; gMap = new Map(); gNodes = []; gEdges = [];
+  }
+  if (focusId) selId = focusId;
+  const n = nodesIn.length;
+  nodesIn.forEach((nd,i) => {
+    if (gMap.has(nd.id)) return;
+    const a = (2*Math.PI*i)/Math.max(1,n);
+    const ring = (nd.id===focusId && !merge) ? 0 : (nd.type==='gene' ? 215 : 130);
+    const o = { ...nd, x:Math.cos(a)*ring + (merge? (Math.random()-0.5)*60 : 0), y:Math.sin(a)*ring + (merge? (Math.random()-0.5)*60 : 0), vx:0, vy:0, r:RADII[nd.type]||8 };
+    gMap.set(o.id, o); gNodes.push(o);
+  });
+  const seenE = new Set(gEdges.map(e=>`${e.source}|${e.target}|${e.rel}`));
+  edgesIn.forEach(e => {
+    const k = `${e.source}|${e.target}|${e.rel}`;
+    if (seenE.has(k)) return;
+    const s = gMap.get(e.source), t = gMap.get(e.target);
+    if (s && t) { seenE.add(k); gEdges.push({ ...e, s, t }); }
+  });
+  ticks = 0; if (animId) cancelAnimationFrame(animId); loopSim();
+}
+
+function stepSim(){
+  if (physicsFrozen && !dragNode) return;
+  const alpha = Math.max(0.02, 0.35*Math.pow(0.985, ticks));
+  for (let i=0;i<gNodes.length;i++){
+    const a = gNodes[i]; if (hiddenTypes.has(a.type)) continue;
+    for (let j=i+1;j<gNodes.length;j++){
+      const b = gNodes[j]; if (hiddenTypes.has(b.type)) continue;
+      let dx=a.x-b.x, dy=a.y-b.y, d2=dx*dx+dy*dy+25, f=(1850/d2)*alpha, d=Math.sqrt(d2);
+      dx/=d; dy/=d; a.vx+=dx*f; a.vy+=dy*f; b.vx-=dx*f; b.vy-=dy*f;
+    }
+  }
+  for (const e of gEdges){
+    if (hiddenTypes.has(e.s.type) || hiddenTypes.has(e.t.type)) continue;
+    let dx=e.t.x-e.s.x, dy=e.t.y-e.s.y, d=Math.sqrt(dx*dx+dy*dy)+0.01, f=(d-92)*0.032*alpha;
+    dx/=d; dy/=d; e.s.vx+=dx*f; e.s.vy+=dy*f; e.t.vx-=dx*f; e.t.vy-=dy*f;
+  }
+  for (const a of gNodes){
+    if (a===dragNode){ a.vx=0; a.vy=0; continue; }
+    a.vx+=-a.x*0.008*alpha; a.vy+=-a.y*0.008*alpha; a.vx*=0.84; a.vy*=0.84; a.x+=a.vx; a.y+=a.vy;
+  }
+  ticks++;
+}
+
+function drawGraph(){
+  ctx.clearRect(0,0,W,H); ctx.save(); ctx.translate(cam.x, cam.y); ctx.scale(cam.zoom, cam.zoom);
+  const focus = hoverNode ? hoverNode.id : selId;
+  for (const e of gEdges){
+    if (hiddenTypes.has(e.s.type) || hiddenTypes.has(e.t.type)) continue;
+    const hi = e.highlight || (focus && (e.source===focus || e.target===focus));
+    ctx.strokeStyle = e.highlight ? '#22d3ee' : (hi ? '#5eead4' : 'rgba(148,163,184,0.24)');
+    ctx.lineWidth = e.highlight ? 2.9 : (hi ? 1.9 : 0.95);
+    ctx.beginPath(); ctx.moveTo(e.s.x, e.s.y); ctx.lineTo(e.t.x, e.t.y); ctx.stroke();
+    if (showEdgeLabels || e.highlight) {
+      ctx.font = '8.5px ui-monospace, monospace';
+      ctx.fillStyle = e.highlight ? '#67e8f9' : '#94a3b8';
+      ctx.textAlign = 'center';
+      ctx.fillText(e.rel, (e.s.x+e.t.x)/2, (e.s.y+e.t.y)/2 - 3);
+    }
+  }
+  for (const nd of gNodes){
+    if (hiddenTypes.has(nd.type)) continue;
+    const isSel = nd.id===selId || nd===hoverNode, isStep = nd.kinetic_law==='Step';
+    ctx.beginPath(); ctx.arc(nd.x, nd.y, nd.r+(isSel?3:0), 0, Math.PI*2);
+    ctx.fillStyle = COLORS[nd.type]||'#94a3b8'; ctx.fill();
+    if (isSel || isStep) { ctx.lineWidth=isSel?2.8:2.0; ctx.strokeStyle=isSel?'#fff':'#f43f5e'; ctx.stroke(); }
+    if (gNodes.length<=125 || nd.type!=='gene' || isSel || isStep || cam.zoom>1.2){
+      ctx.font = (nd.type==='gene'?'10px':'bold 11px') + ' -apple-system, sans-serif';
+      ctx.fillStyle = isSel?'#fff':'#dbe6fb'; ctx.textAlign='center';
+      ctx.fillText((nd.name||nd.id).slice(0,26), nd.x, nd.y-nd.r-4);
+    }
+  }
+  ctx.restore();
+}
+function loopSim(){ if (ticks<200 || dragNode) stepSim(); drawGraph(); animId=requestAnimationFrame(loopSim); }
+function s2w(sx,sy){ return {x:(sx-cam.x)/cam.zoom, y:(sy-cam.y)/cam.zoom}; }
+function hitNode(sx,sy){
+  const p=s2w(sx,sy);
+  for(let i=gNodes.length-1;i>=0;i--) {
+    if (hiddenTypes.has(gNodes[i].type)) continue;
+    if (Math.hypot(p.x-gNodes[i].x, p.y-gNodes[i].y) <= gNodes[i].r+6) return gNodes[i];
+  }
+  return null;
+}
+
+function showNodeInspector(nd) {
+  selId = nd.id;
+  const inc = gEdges.filter(e=>e.source===nd.id||e.target===nd.id);
+  const canPert = ['gene','hormone','metabolite'].includes(nd.type);
+  document.getElementById('side-inspector').innerHTML = `
+    <div class="step-card">
+      <div style="font-size:1.0rem;font-weight:700;color:var(--accent);">${nd.name||nd.id}</div>
+      <div style="color:var(--muted);font-size:0.75rem;margin:2px 0 6px;"><code>${nd.id}</code> · Type: <strong>${nd.type}</strong></div>
+      ${nd.kinetic_law ? `<div>NPJ Kinetic: <strong>${nd.kinetic_law}</strong> (c1=${nd.kinetic_c1}, θ=${nd.kinetic_theta??'—'}y)</div>` : ''}
+      ${nd.xenium_r!==undefined && nd.xenium_r!==null ? `<div>Sanger Xenium H&amp;E r: <strong>${nd.xenium_r}</strong></div>` : ''}
+      ${nd.is_gwas ? `<div style="color:#fca5a5;font-weight:600;">★ Ruth2021 Menopause ANM GWAS Locus</div>` : ''}
+      ${nd.is_tf ? `<div style="color:#93c5fd;font-weight:600;">★ CollecTRI Transcription Factor</div>` : ''}
+      ${nd.roles ? `<div style="color:var(--muted);font-size:0.72rem;margin-top:4px;">Roles: ${nd.roles}</div>` : ''}
+      <div class="row" style="margin-top:9px;margin-bottom:0;">
+        <button class="btn btn-sm btn-ok" onclick="quickSearch('${nd.id}', true)">+ Merge 1-Hop</button>
+        <button class="btn btn-sm btn-ghost" onclick="quickSearch('${nd.id}', false)">Focus Solo</button>
+        ${canPert ? `<button class="btn btn-sm" onclick="jumpToPerturb('${nd.id}','exposure')">Perturb (+)</button>` : ''}
+        ${canPert ? `<button class="btn btn-sm btn-err" onclick="jumpToPerturb('${nd.id}','knockdown')">KD (-)</button>` : ''}
+        <button class="btn btn-sm btn-warn" onclick="jumpToAgent('How does ${nd.name||nd.id} regulate ovarian aging and menopause remodeling?')">Ask Agent</button>
+      </div>
+    </div>
+    <div style="font-size:0.75rem;color:var(--muted);margin-bottom:4px;">Visible Incident Edges (${inc.length}):</div>
+    ${inc.slice(0,35).map(e=>`<div class="item clickable" onclick="quickSearch('${e.source===nd.id?e.target:e.source}', true)"><code>${e.source}</code> —<strong style="color:var(--accent2)">${e.rel}</strong>→ <code>${e.target}</code></div>`).join('')}
+  `;
+}
+
+canvas.addEventListener('mousedown', e=>{
+  const r=canvas.getBoundingClientRect(), sx=e.clientX-r.left, sy=e.clientY-r.top, h=hitNode(sx,sy);
+  if (h){ dragNode=h; showNodeInspector(h); } else { panning=true; panStart={x:sx-cam.x, y:sy-cam.y}; }
+});
+canvas.addEventListener('dblclick', e=>{
+  const r=canvas.getBoundingClientRect(), h=hitNode(e.clientX-r.left, e.clientY-r.top);
+  if (h) quickSearch(h.id, true);
+});
+canvas.addEventListener('mouseleave', ()=>{ hoverNode=null; tipEl.style.display='none'; });
+window.addEventListener('mousemove', e=>{
+  const r=canvas.getBoundingClientRect(), sx=e.clientX-r.left, sy=e.clientY-r.top;
+  if (dragNode){ const p=s2w(sx,sy); dragNode.x=p.x; dragNode.y=p.y; tipEl.style.display='none'; }
+  else if (panning){ cam.x=sx-panStart.x; cam.y=sy-panStart.y; tipEl.style.display='none'; }
+  else if (e.target === canvas) {
+    const h = hitNode(sx, sy);
+    hoverNode = h;
+    if (h) {
+      tipEl.style.display = 'block';
+      tipEl.style.left = (e.clientX + 14) + 'px';
+      tipEl.style.top = (e.clientY + 12) + 'px';
+      tipEl.innerHTML = `<strong style="color:var(--accent)">${h.name||h.id}</strong> <span style="color:var(--muted)">(${h.type})</span>` +
+        (h.kinetic_law ? `<br/>Kinetic: <strong>${h.kinetic_law}</strong> (c1=${h.kinetic_c1}, θ=${h.kinetic_theta??'—'}y)` : '') +
+        (h.is_gwas ? '<br/><span style="color:#fca5a5">★ Menopause ANM GWAS</span>' : '') +
+        (h.is_tf ? '<br/><span style="color:#93c5fd">★ CollecTRI TF</span>' : '') +
+        '<br/><span style="color:var(--muted);font-size:0.69rem;">Click to inspect · Double-click to merge 1-hop</span>';
+    } else { tipEl.style.display = 'none'; }
+  }
+});
+window.addEventListener('mouseup', ()=>{ dragNode=null; panning=false; });
+canvas.addEventListener('wheel', e=>{ e.preventDefault(); cam.zoom=Math.max(0.25,Math.min(3.5,cam.zoom*(e.deltaY<0?1.1:0.9))); }, {passive:false});
+
+function jumpToKG(q) { switchTab('t-kg'); quickSearch(q, false); }
+function jumpToPerturb(target, mode) { switchTab('t-perturb'); quickCombo(target, mode, 1.0, '', 'knockdown', 0.0); }
+function jumpToAgent(q) { switchTab('t-agent'); quickAgent(q); }
+
+// ---- KG API Calls ----
+async function refreshHealth() {
+  const r = await (await fetch('/api/health')).json();
+  document.getElementById('status-badge').textContent = `${r.total_nodes.toLocaleString()} Nodes · ${r.total_edges.toLocaleString()} Edges · ${r.expert_reviews_logged} Reviews`;
+}
+async function loadPreset(name) {
+  const d = await (await fetch('/api/kg/preset?name=' + encodeURIComponent(name))).json();
+  renderGraph(d.nodes, d.edges, `Preset: ${name} (${d.nodes.length} nodes, ${d.edges.length} edges) — double-click any node to merge its 1-hop neighborhood`);
+}
+function quickSearch(q, merge=false){ document.getElementById('q-search').value=q; runSearch(merge); }
+async function runSearch(merge=false) {
+  const q = document.getElementById('q-search').value;
+  const d = await (await fetch('/api/kg/search?q=' + encodeURIComponent(q))).json();
+  if (!d.matches.length) { document.getElementById('side-inspector').innerHTML = '<p style="color:var(--muted)">No matching node found.</p>'; return; }
+  renderGraph(d.neighborhood.nodes, d.neighborhood.edges, `${merge?'Merged':'1-Hop'} Neighborhood of ${d.seed.name} (${gNodes.length + (merge?0:d.neighborhood.nodes.length)} nodes visible)`, d.seed.id, merge);
+  const nd = gMap.get(d.seed.id);
+  if (nd) showNodeInspector(nd);
+}
+function quickPath(a,b){ document.getElementById('p-src').value=a; document.getElementById('p-dst').value=b; switchTab('t-kg'); runPath(); }
+async function runPath() {
+  const a = document.getElementById('p-src').value, b = document.getElementById('p-dst').value;
+  const d = await (await fetch(`/api/kg/path?src=${encodeURIComponent(a)}&dst=${encodeURIComponent(b)}`)).json();
+  if (!d.found) { document.getElementById('side-inspector').innerHTML = `<div class="step-card" style="border-left-color:#f87171">${d.error}</div>`; return; }
+  renderGraph(d.subgraph.nodes, d.subgraph.edges, `Shortest ${d.mode} path (${d.n_hops} hops): ${d.path.join(' → ')}`, d.path[0], false);
+  document.getElementById('side-inspector').innerHTML = `
+    <div style="margin-bottom:7px;color:var(--accent);font-weight:700;">Shortest Path (${d.n_hops} hops, ${d.mode}):</div>
+    <div style="margin-bottom:9px;"><code>${d.path.join(' → ')}</code></div>` +
+    d.hops.map((h,i)=>`<div class="step-card"><strong>Hop ${i+1}:</strong> <code>${h.from}</code> (${h.from_type}) —<strong>${h.relations.join(', ')}</strong> [${h.direction}]→ <code>${h.to}</code> (${h.to_type})</div>`).join('');
+}
+
+// ---- Combinatorial Perturbation Studio ----
+let lastPertResult = null, pinnedBaseline = null, slideTimer = null;
+function onDoseSlide() {
+  document.getElementById('pert-dose-lbl').textContent = Number(document.getElementById('pert-dose').value).toFixed(2) + '×';
+  document.getElementById('pert-dose2-lbl').textContent = Number(document.getElementById('pert-dose2').value).toFixed(2) + '×';
+  clearTimeout(slideTimer);
+  slideTimer = setTimeout(runPerturbation, 110);
+}
+function quickCombo(t1, m1, d1, t2, m2, d2) {
+  document.getElementById('pert-target').value = t1;
+  document.getElementById('pert-mode').value = m1;
+  document.getElementById('pert-dose').value = d1;
+  document.getElementById('pert-target2').value = t2;
+  document.getElementById('pert-mode2').value = m2;
+  document.getElementById('pert-dose2').value = d2;
+  document.getElementById('pert-dose-lbl').textContent = Number(d1).toFixed(2) + '×';
+  document.getElementById('pert-dose2-lbl').textContent = Number(d2).toFixed(2) + '×';
+  runPerturbation();
+}
+function togglePinBaseline() {
+  if (pinnedBaseline) {
+    pinnedBaseline = null;
+    document.getElementById('btn-pin').textContent = 'Pin Baseline for Compare';
+  } else if (lastPertResult) {
+    pinnedBaseline = lastPertResult;
+    document.getElementById('btn-pin').textContent = `Pinned: ${pinnedBaseline.target_name.slice(0,12)} (Clear)`;
+  }
+  if (lastPertResult) renderPertVisuals(lastPertResult);
+}
+
+function render2DShiftSVG(st, label) {
+  const W = 560, H = 285, pad = 42;
+  const xs = st.control_points.map(p=>p.x).concat(st.predicted_points.map(p=>p.x));
+  const ys = st.control_points.map(p=>p.y).concat(st.predicted_points.map(p=>p.y));
+  const minX = Math.min(-0.8, ...xs) - 0.15, maxX = Math.max(0.8, ...xs) + 0.15;
+  const minY = Math.min(-0.6, ...ys) - 0.15, maxY = Math.max(0.9, ...ys) + 0.15;
+  const sx = x => pad + ((x - minX) / (maxX - minX)) * (W - 2*pad);
+  const sy = y => H - pad - ((y - minY) / (maxY - minY)) * (H - 2*pad);
+  const cx0 = st.control_points.reduce((a,p)=>a+p.x,0)/st.control_points.length;
+  const cy0 = st.control_points.reduce((a,p)=>a+p.y,0)/st.control_points.length;
+  const cx1 = st.predicted_points.reduce((a,p)=>a+p.x,0)/st.predicted_points.length;
+  const cy1 = st.predicted_points.reduce((a,p)=>a+p.y,0)/st.predicted_points.length;
+
+  let pinGhost = '';
+  if (pinnedBaseline) {
+    const px = cx0 + pinnedBaseline.state_shift_2d.dx * 0.95;
+    const py = cy0 + pinnedBaseline.state_shift_2d.dy * 0.95;
+    pinGhost = `<line x1="${sx(cx0).toFixed(1)}" y1="${sy(cy0).toFixed(1)}" x2="${sx(px).toFixed(1)}" y2="${sy(py).toFixed(1)}" stroke="#94a3b8" stroke-width="2" stroke-dasharray="5,4"/>
+      <circle cx="${sx(px).toFixed(1)}" cy="${sy(py).toFixed(1)}" r="7" fill="none" stroke="#94a3b8" stroke-width="2"><title>Pinned Baseline: ${pinnedBaseline.combo_label}</title></circle>`;
+  }
+
+  return `<svg viewBox="0 0 ${W} ${H}" width="100%" style="background:#0d1428;border-radius:8px;border:1px solid #263459;">
+    <defs><marker id="parr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 1 L10 5 L0 9 z" fill="#fbbf24"/></marker></defs>
+    <line x1="${sx(0).toFixed(1)}" y1="${pad/2}" x2="${sx(0).toFixed(1)}" y2="${H-pad}" stroke="#334155" stroke-dasharray="4,4"/>
+    <line x1="${pad}" y1="${sy(0).toFixed(1)}" x2="${W-pad/2}" y2="${sy(0).toFixed(1)}" stroke="#334155" stroke-dasharray="4,4"/>
+    <line x1="${pad}" y1="${H-pad}" x2="${W-pad/2}" y2="${H-pad}" stroke="#64748b"/>
+    <line x1="${pad}" y1="${pad/2}" x2="${pad}" y2="${H-pad}" stroke="#64748b"/>
+    <text x="${W/2}" y="${H-10}" text-anchor="middle" fill="#93a4c7" font-size="11">${st.x_label}</text>
+    <text x="14" y="${H/2}" text-anchor="middle" fill="#93a4c7" font-size="11" transform="rotate(-90 14 ${H/2})">${st.y_label}</text>
+    <text x="${W-16}" y="22" text-anchor="end" fill="#34d399" font-size="10">↘ Youthful / Pro-Steroidogenic</text>
+    <text x="${pad+6}" y="22" fill="#f87171" font-size="10">↖ Fibrotic / Menopausal</text>
+    ${st.control_points.map(p=>`<circle cx="${sx(p.x).toFixed(1)}" cy="${sy(p.y).toFixed(1)}" r="4.5" fill="#2dd4bf" fill-opacity="0.72"><title>Control (${p.x}, ${p.y})</title></circle>`).join('')}
+    ${st.predicted_points.map(p=>`<circle cx="${sx(p.x).toFixed(1)}" cy="${sy(p.y).toFixed(1)}" r="4.5" fill="#f472b6" fill-opacity="0.78"><title>Predicted (${p.x}, ${p.y})</title></circle>`).join('')}
+    ${pinGhost}
+    <circle cx="${sx(cx0).toFixed(1)}" cy="${sy(cy0).toFixed(1)}" r="7" fill="none" stroke="#2dd4bf" stroke-width="2.2"/>
+    <circle cx="${sx(cx1).toFixed(1)}" cy="${sy(cy1).toFixed(1)}" r="7" fill="none" stroke="#f472b6" stroke-width="2.2"/>
+    <line x1="${sx(cx0).toFixed(1)}" y1="${sy(cy0).toFixed(1)}" x2="${sx(cx1).toFixed(1)}" y2="${sy(cy1).toFixed(1)}" stroke="#fbbf24" stroke-width="3" marker-end="url(#parr)"/>
+    <text x="${((sx(cx0)+sx(cx1))/2).toFixed(1)}" y="${((sy(cy0)+sy(cy1))/2 - 9).toFixed(1)}" text-anchor="middle" fill="#fbbf24" font-size="10.5" font-weight="700">Δ ${label.slice(0,32)}</text>
+  </svg>`;
+}
+
+function renderButterflySVG(rows) {
+  if (!rows.length) return '<div style="padding:18px;color:var(--muted);font-size:0.82rem;">No overlapping empirical aging genes directly reached.</div>';
+  const W = 560, rowH = 20, topY = 30, H = topY + rows.length * rowH + 16;
+  const leftC = 170, rightC = 395, maxW = 115;
+  return `<svg viewBox="0 0 ${W} ${H}" width="100%" style="background:#0d1428;border-radius:8px;border:1px solid #263459;">
+    <text x="${leftC}" y="18" text-anchor="middle" fill="#5eead4" font-size="11" font-weight="700">Predicted Perturbation Δ</text>
+    <text x="${W/2}" y="18" text-anchor="middle" fill="#93a4c7" font-size="10">Gene (Click → KG)</text>
+    <text x="${rightC}" y="18" text-anchor="middle" fill="#f472b6" font-size="11" font-weight="700">Menopause Aging Signature</text>
+    <line x1="${leftC}" y1="24" x2="${leftC}" y2="${H-8}" stroke="#475569"/>
+    <line x1="${rightC}" y1="24" x2="${rightC}" y2="${H-8}" stroke="#475569"/>
+    ${rows.map((r,i)=>{
+      const y=topY+i*rowH, pw=Math.min(maxW,Math.abs(r.predicted_delta)*maxW), px=r.predicted_delta>=0?leftC:leftC-pw;
+      const aw=Math.min(maxW,Math.abs(r.aging_signature)*maxW), ax=r.aging_signature>=0?rightC:rightC-aw;
+      return `<g class="svg-click" onclick="jumpToKG('${r.gene}')"><title>${r.gene}: Predicted Δ=${r.predicted_delta}, Aging=${r.aging_signature} (${r.reverses_aging?'Reverses Aging':'Aligns w/ Aging'}). Click to inspect in KG!</title>
+        <text x="${W/2}" y="${y+13}" text-anchor="middle" fill="${r.reverses_aging?'#5eead4':'#e2e8f0'}" font-size="10" font-weight="700">${r.gene}${r.kinetic_law==='Step'?'★':''}</text>
+        <rect x="${px.toFixed(1)}" y="${y+3}" width="${Math.max(2,pw).toFixed(1)}" height="12" rx="2" fill="${r.reverses_aging?'#34d399':'#fbbf24'}"/>
+        <text x="${r.predicted_delta>=0?(px+pw+4).toFixed(1):(px-4).toFixed(1)}" y="${y+12}" text-anchor="${r.predicted_delta>=0?'start':'end'}" fill="#cbd5e1" font-size="8.5">${r.predicted_delta>=0?'+':''}${r.predicted_delta.toFixed(2)}</text>
+        <rect x="${ax.toFixed(1)}" y="${y+3}" width="${Math.max(2,aw).toFixed(1)}" height="12" rx="2" fill="${r.aging_signature>=0?'#f87171':'#60a5fa'}"/>
+        <text x="${r.aging_signature>=0?(ax+aw+4).toFixed(1):(ax-4).toFixed(1)}" y="${y+12}" text-anchor="${r.aging_signature>=0?'start':'end'}" fill="#cbd5e1" font-size="8.5">${r.aging_signature>=0?'+':''}${r.aging_signature.toFixed(2)}</text>
+      </g>`;
+    }).join('')}
+  </svg>`;
+}
+
+function renderProgBarsSVG(progs) {
+  const W = 560, rowH = 30, topY = 18, H = topY + progs.length * rowH + 14, cx = 315, maxW = 195;
+  return `<svg viewBox="0 0 ${W} ${H}" width="100%" style="background:#0d1428;border-radius:8px;border:1px solid #263459;">
+    <line x1="${cx}" y1="10" x2="${cx}" y2="${H-8}" stroke="#64748b"/>
+    ${progs.map((p,i)=>{
+      const y=topY+i*rowH, w=Math.min(maxW,Math.abs(p.delta)*maxW), x=p.delta>=0?cx:cx-w;
+      return `<g class="svg-click" onclick="jumpToKG('${p.program_id}')"><title>${p.axis}: Δ=${p.delta} across ${p.n_hit_genes} reached genes. Click to inspect program in KG!</title>
+        <text x="155" y="${y+15}" text-anchor="end" fill="#e2e8f0" font-size="10.5" font-weight="600">${p.axis}</text>
+        <rect x="${cx-maxW}" y="${y+4}" width="${maxW*2}" height="15" rx="3" fill="#16203b"/>
+        <rect x="${x.toFixed(1)}" y="${y+4}" width="${Math.max(2,w).toFixed(1)}" height="15" rx="3" fill="${p.delta>=0?'#34d399':'#f472b6'}"/>
+        <text x="${p.delta>=0?(cx+w+6).toFixed(1):(cx-w-6).toFixed(1)}" y="${y+15}" text-anchor="${p.delta>=0?'start':'end'}" fill="#fff" font-size="9.5" font-weight="700">${p.delta>=0?'+':''}${p.delta.toFixed(3)} (${p.n_hit_genes}g)</text>
+      </g>`;
+    }).join('')}
+  </svg>`;
+}
+
+function renderPertVisuals(d) {
+  const revCol = d.reversal_score >= 0.2 ? '#34d399' : (d.reversal_score <= -0.2 ? '#f87171' : '#fbbf24');
+  const diffStr = pinnedBaseline ? ` (vs Pin: ${(d.reversal_score-pinnedBaseline.reversal_score)>=0?'+':''}${(d.reversal_score-pinnedBaseline.reversal_score).toFixed(3)})` : '';
+  document.getElementById('pert-rev-badge').innerHTML = `Reversal Score: <strong style="color:${revCol}">${d.reversal_score>=0?'+':''}${d.reversal_score.toFixed(3)}</strong>${diffStr}`;
+  document.getElementById('pert-kpis').innerHTML = [
+    {v: d.combo_label, l: 'Active Perturbation'},
+    {v: (d.reversal_score>=0?'+':'') + d.reversal_score.toFixed(3), l: 'Menopause Reversal Score' + diffStr},
+    {v: (d.state_shift_2d.dx>=0?'+':'') + d.state_shift_2d.dx.toFixed(3), l: 'Δ Steroidogenic Axis'},
+    {v: (d.state_shift_2d.dy>=0?'+':'') + d.state_shift_2d.dy.toFixed(3), l: 'Δ Fibrosis / Inflammaging'},
+    {v: d.n_genes_affected, l: 'Downstream Genes Reached'},
+  ].map(k=>`<div class="kpi"><div class="v" style="font-size:1.05rem;">${k.v}</div><div class="l">${k.l}</div></div>`).join('');
+
+  document.getElementById('pert-svg-2d').innerHTML = render2DShiftSVG(d.state_shift_2d, d.combo_label);
+  document.getElementById('pert-svg-butterfly').innerHTML = renderButterflySVG(d.butterfly_signature);
+  document.getElementById('pert-svg-progs').innerHTML = renderProgBarsSVG(d.program_shifts);
+
+  const upChips = d.secretome_up.map(x=>`<span class="pill" style="border-color:#34d399;color:#6ee7b7;" onclick="jumpToKG('${x.id}')">↑ ${x.name} (+${x.delta})</span>`).join(' ');
+  const dnChips = d.secretome_down.map(x=>`<span class="pill" style="border-color:#f472b6;color:#f9a8d4;" onclick="jumpToKG('${x.id}')">↓ ${x.name} (${x.delta})</span>`).join(' ');
+  document.getElementById('pert-secretome').innerHTML = `
+    <div style="margin-bottom:7px;color:#cbd5e1;"><strong>Interpretation:</strong> ${d.interpretation}</div>
+    <div style="margin-bottom:6px;"><strong style="color:#34d399;">Secretome Predicted UP:</strong><div class="row" style="margin-top:4px;">${upChips || '<span style="color:var(--muted)">None</span>'}</div></div>
+    <div style="margin-bottom:8px;"><strong style="color:#f472b6;">Secretome Predicted DOWN:</strong><div class="row" style="margin-top:4px;">${dnChips || '<span style="color:var(--muted)">None</span>'}</div></div>
+    <div style="color:var(--muted);font-size:0.74rem;margin-bottom:4px;"><strong>Top Causal KG Hops (Click to Trace):</strong></div>
+    ${d.causal_hops.slice(0,10).map(h=>`<div class="item clickable" style="padding:5px 6px;font-size:0.74rem;" onclick="quickPath('${h.source}','${h.target}')">Hop ${h.step}: <code>${h.source}</code> —<strong style="color:var(--accent2)">${h.rel}</strong>→ <code>${h.target}</code> (Δ=${h.delta>=0?'+':''}${h.delta})</div>`).join('')}
+  `;
+}
+
+async function runPerturbation() {
+  const payload = {
+    target: document.getElementById('pert-target').value,
+    mode: document.getElementById('pert-mode').value,
+    dose: Number(document.getElementById('pert-dose').value),
+    target2: document.getElementById('pert-target2').value,
+    mode2: document.getElementById('pert-mode2').value,
+    dose2: Number(document.getElementById('pert-dose2').value),
+  };
+  const d = await (await fetch('/api/perturb/run', { method:'POST', headers:{'Content-Type':'application/json'}, body:JSON.stringify(payload) })).json();
+  lastPertResult = d;
+  renderPertVisuals(d);
+}
+
+async function loadPerturbLeaderboard() {
+  const d = await (await fetch('/api/perturb/presets')).json();
+  document.getElementById('tbl-pert-lb').innerHTML = `<thead><tr>
+    <th>Rank</th><th>Perturbation Hypothesis (Click to Simulate)</th><th>Category</th><th>Mode</th>
+    <th class="num">Reversal Score</th><th class="num">Δ Steroid</th><th class="num">Δ Inflamm</th><th class="num">Genes</th><th>Tier</th>
+  </tr></thead><tbody>` + d.presets.map((p, idx) => `
+    <tr class="hover-row" onclick="quickCombo('${p.target}','${p.mode}',1.0,'','knockdown',0)">
+      <td><strong>#${idx+1}</strong></td><td><strong style="color:var(--accent)">${p.label}</strong></td><td>${p.category}</td><td><code>${p.mode}</code></td>
+      <td class="num" style="font-weight:700;color:${p.reversal_score>=0.2?'#34d399':(p.reversal_score<=-0.2?'#f87171':'#fbbf24')}">${p.reversal_score>=0?'+':''}${p.reversal_score.toFixed(3)}</td>
+      <td class="num">${p.dx_steroid>=0?'+':''}${p.dx_steroid.toFixed(3)}</td>
+      <td class="num">${p.dy_inflamm>=0?'+':''}${p.dy_inflamm.toFixed(3)}</td>
+      <td class="num">${p.n_genes_affected}</td><td><code>${p.evidence_tier}</code></td>
+    </tr>`).join('') + `</tbody>`;
+}
+
+async function sendPerturbToAudit() {
+  if (!lastPertResult) return;
+  const p = lastPertResult;
+  const payload = {
+    claim_id: 'PERT_' + p.target_id.slice(0,10) + '_' + Math.floor(Date.now()%10000),
+    statement: `[IN SILICO] ${p.combo_label} -> Reversal Score ${p.reversal_score>=0?'+':''}${p.reversal_score} (${p.interpretation})`,
+    anchor_genes: p.butterfly_signature.slice(0,5).map(x=>x.gene),
+    pathway_chain: p.causal_hops.length ? [p.causal_hops[0].source, p.causal_hops[0].target] : [p.target_id],
+    expected_direction: p.state_shift_2d.dx >= 0 ? 'down' : 'up',
+    modalities_measured: ['in_silico_kg_perturbation'],
+    is_imputed: true,
+    source_note: 'Routed from Combinatorial Perturbation Studio (strictly labeled as predicted; requires T5 assay)',
+  };
+  const audited = await (await fetch('/api/audit/submit', { method:'POST', headers:{'Content-Type':'application/json'}, body:JSON.stringify(payload) })).json();
+  await loadClaims(audited.claim.claim_id); await refreshHealth();
+  switchTab('t-audit');
+}
+
+// ---- Panel D Claims & Expert Queue ----
+let allClaimsCache = [], selectedClaimId = null, expFilter = 'all';
+
+function renderClaimInspector(r) {
+  selectedClaimId = r.claim.claim_id;
+  document.querySelectorAll('#claims-list .item').forEach(el => el.classList.toggle('selected', el.dataset.cid === selectedClaimId));
+  document.getElementById('audit-sel-badge').innerHTML = `${r.verdict} (${r.confidence.toFixed(2)}) · ${r.evidence_tier}`;
+  const cl = r.claim, ctx = r.evidence_graph_context;
+  const scales = Object.entries(r.scale_scores).map(([sc,v]) =>
+    `<div class="scale-box"><div style="text-transform:capitalize;color:var(--muted)">${sc}</div><strong style="font-size:0.95rem;color:var(--accent)">${v.toFixed(2)}</strong><div class="scale-bar"><div style="width:${Math.round(v*100)}%"></div></div></div>`
+  ).join('');
+  const traps = r.traps_triggered.length
+    ? `<div class="step-card" style="border-left-color:#f87171;background:rgba(248,113,113,0.12);color:#fecaca;"><strong>Traps Fired:</strong><br/>${r.traps_triggered.join('<br/>')}</div>` : '';
+  const gates = r.audit_gates.map(g =>
+    `<div class="item" style="display:flex;justify-content:space-between;gap:8px;padding:7px 9px;"><div><strong>${g.gate}</strong><div style="color:var(--muted);font-size:0.73rem;">${g.detail}</div></div><div style="text-align:right;min-width:60px;"><strong style="color:${g.status==='PASS'?'#34d399':(g.status==='WARN'?'#fbbf24':'#f87171')}">${g.status}</strong><div style="font-size:0.71rem;color:var(--muted)">${g.score.toFixed(2)}</div></div></div>`
+  ).join('');
+  const hops = ctx.verified_hops.map(h =>
+    `<span class="pill" onclick="quickPath('${h.from}','${h.to}')">${h.from} → ${h.to} (${h.hop_type})</span>`
+  ).join(' ');
+
+  document.getElementById('audit-inspector').innerHTML = `
+    <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:8px;margin-bottom:8px;">
+      <div>
+        <div style="font-size:0.74rem;color:var(--muted);">${cl.claim_id} · ${cl.life_stage} · ${cl.scale_from}→${cl.scale_to}</div>
+        <h3 style="font-size:0.98rem;margin-top:2px;">${cl.statement}</h3>
+      </div>
+      <button class="btn btn-sm btn-ghost" onclick="loadClaimIntoWhatIf('${cl.claim_id}')">Load into What-If</button>
+    </div>
+    <div style="font-size:0.76rem;color:#b7c5e3;margin-bottom:8px;">Empirical: <strong>${r.empirical_score}</strong> · KG Prior: <strong>${r.prior_score}</strong> · Cross-Scale Penalty: <strong>-${r.cross_scale_penalty}</strong> · Cap Rule: <code>conf ≤ emp + 0.10</code></div>
+    ${traps}
+    <div class="scale-strip">${scales}</div>
+    <div style="border:1px solid var(--border);border-radius:8px;overflow:hidden;margin-bottom:10px;">${gates}</div>
+    <div style="font-size:0.76rem;color:var(--accent);font-weight:700;margin-bottom:4px;">Verified KG Hops (Click to Visualize on Canvas):</div>
+    <div class="row">${hops || '<span style="color:var(--muted)">None</span>'}</div>
+    <div style="font-size:0.76rem;color:var(--muted);margin-top:6px;">
+      <strong>CollecTRI TFs:</strong> ${ctx.upstream_ovarian_tfs_collectri.join(', ') || '—'}<br/>
+      <strong>ANM GWAS Loci:</strong> ${ctx.menopause_gwas_loci.join('; ') || '—'}<br/>
+      <strong>Panel E Programs:</strong> ${ctx.pathway_programs.join(', ') || '—'}
+    </div>
+  `;
+}
+
+function loadClaimIntoWhatIf(cid) {
+  const r = allClaimsCache.find(x => x.claim.claim_id === cid);
+  if (!r) return;
+  const c = r.claim;
+  document.getElementById('c-stmt').value = '[WHAT-IF] ' + c.statement;
+  document.getElementById('c-genes').value = c.anchor_genes.join(', ');
+  document.getElementById('c-chain').value = c.pathway_chain.join(', ');
+  document.getElementById('c-dir').value = c.expected_direction;
+  document.getElementById('c-mods').value = c.modalities_measured.join(', ');
+  document.getElementById('c-imp').checked = !!c.is_imputed;
+  document.getElementById('c-split').checked = !!c.donor_split_verified;
+  document.getElementById('c-batch').checked = !!c.batch_adjusted;
+}
+
+function setExpFilter(mode, el) {
+  expFilter = mode;
+  el.parentElement.querySelectorAll('.pill').forEach(p=>p.classList.remove('active'));
+  el.classList.add('active');
+  renderExpertQueue();
+}
+
+function renderExpertQueue() {
+  let q = allClaimsCache;
+  if (expFilter === 'queue') q = q.filter(r => r.route_to_expert_queue);
+  else if (expFilter === 'conflicting') q = q.filter(r => r.verdict === 'Conflicting');
+  else if (expFilter === 'reviewed') q = q.filter(r => r.expert_reviews.length > 0);
+  document.getElementById('expert-queue-list').innerHTML = q.map(r => `
+    <div class="step-card">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:4px;">
+        <strong>${r.claim.claim_id} — ${r.claim.statement}</strong>
+        <span class="vbadge v-${r.verdict}">${r.verdict} (${r.confidence.toFixed(2)})</span>
+      </div>
+      ${r.traps_triggered.length ? `<div style="color:#fca5a5;font-size:0.74rem;margin-bottom:5px;">Traps: ${r.traps_triggered.join(' | ')}</div>` : ''}
+      <div class="row">
+        <input id="note-${r.claim.claim_id}" placeholder="Biologist calibration note..." style="flex:1"/>
+        <button class="btn btn-sm btn-ok" onclick="sendReview('${r.claim.claim_id}','Approve',0.05)">Approve (+Δλ)</button>
+        <button class="btn btn-sm btn-warn" onclick="sendReview('${r.claim.claim_id}','Conflicting',0.0)">Conflicting</button>
+        <button class="btn btn-sm btn-err" onclick="sendReview('${r.claim.claim_id}','Reject',-0.1)">Reject (-Δλ)</button>
+      </div>
+      ${r.expert_reviews.map(rv=>`<div style="font-size:0.73rem;color:#a7f3d0;margin-top:3px;">✓ [${rv.created_at}] <strong>${rv.reviewer}</strong>: <strong>${rv.decision}</strong> (Δλ=${rv.delta_lambda}) — ${rv.note}</div>`).join('')}
+    </div>`).join('') || '<div style="color:var(--muted);font-size:0.82rem;">No claims match this filter.</div>';
+}
+
+async function downloadReviews() {
+  const d = await (await fetch('/api/export/reviews')).json();
+  const blob = new Blob([JSON.stringify(d, null, 2)], { type:'application/json' });
+  const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = 'ofm_expert_calibration_log.json'; a.click();
+}
+
+async function loadClaims(focusCid=null) {
+  const d = await (await fetch('/api/audit/claims')).json();
+  allClaimsCache = d.claims;
+  document.getElementById('claims-count-lbl').textContent = `${d.claims.length} claims`;
+  document.getElementById('claims-list').innerHTML = d.claims.map(r => `
+    <div class="item clickable" data-cid="${r.claim.claim_id}" onclick="renderClaimInspector(allClaimsCache.find(x=>x.claim.claim_id==='${r.claim.claim_id}'))">
+      <div style="display:flex;justify-content:space-between;align-items:center;">
+        <strong>${r.claim.claim_id}</strong>
+        <span><span class="vbadge v-${r.verdict}">${r.verdict} (${r.confidence.toFixed(2)})</span> <code>${r.evidence_tier}</code></span>
+      </div>
+      <div style="font-size:0.79rem;margin-top:2px;">${r.claim.statement}</div>
+    </div>`).join('');
+  const target = (focusCid && allClaimsCache.find(x=>x.claim.claim_id===focusCid)) || allClaimsCache[0];
+  if (target) renderClaimInspector(target);
+  renderExpertQueue();
+}
+
+async function submitClaim() {
+  const payload = {
+    statement: document.getElementById('c-stmt').value,
+    anchor_genes: document.getElementById('c-genes').value.split(','),
+    pathway_chain: document.getElementById('c-chain').value.split(','),
+    expected_direction: document.getElementById('c-dir').value,
+    modalities_measured: document.getElementById('c-mods').value.split(','),
+    is_imputed: document.getElementById('c-imp').checked,
+    donor_split_verified: document.getElementById('c-split').checked,
+    batch_adjusted: document.getElementById('c-batch').checked,
+  };
+  const r = await (await fetch('/api/audit/submit', { method:'POST', headers:{'Content-Type':'application/json'}, body:JSON.stringify(payload) })).json();
+  await loadClaims(r.claim.claim_id);
+  refreshHealth();
+}
+
+function syncReviewerName(name) {
+  const a = document.getElementById('rev-name');
+  const b = document.getElementById('novel-rev-name');
+  if (a && a.value !== name) a.value = name;
+  if (b && b.value !== name) b.value = name;
+}
+
+async function loadSavedReviewsLog() {
+  try {
+    const d = await (await fetch('/api/export/reviews')).json();
+    const rows = d.reviews || [];
+    document.getElementById('saved-reviews-count').textContent = `${rows.length} Saved Note${rows.length===1?'':'s'}`;
+    document.getElementById('saved-reviews-log').innerHTML = rows.length
+      ? rows.map(rv => {
+          const col = rv.decision === 'Approve' ? '#6ee7b7' : (rv.decision === 'Reject' ? '#fca5a5' : '#fdba74');
+          return `<div class="item" style="padding:6px 8px;"><code>${rv.claim_id}</code> · <strong style="color:${col}">${rv.decision}</strong> (Δλ=${rv.delta_lambda}) by <strong>${rv.reviewer}</strong> <span style="color:var(--muted);font-size:0.71rem;">[${rv.created_at}]</span><div style="color:#cbd5e1;margin-top:2px;">${rv.note}</div></div>`;
+        }).join('')
+      : '<div style="color:var(--muted);">No biologist review notes saved in <code>expert_reviews.db</code> yet. Type a note below (or in Tab 3 Novel Candidates) and click <strong>Approve / Conflicting / Cis-Complex / Reject</strong> to persist it.</div>';
+  } catch (e) {
+    document.getElementById('saved-reviews-log').innerHTML = '<div style="color:#fca5a5;">Could not load saved reviews — verify <code>app/server.py</code> is running.</div>';
+  }
+}
+
+async function sendReview(cid, decision, dlam) {
+  const note = document.getElementById('note-' + cid).value.trim() || 'Reviewed via OFM Studio';
+  const reviewer = document.getElementById('rev-name').value.trim() || 'Biologist';
+  const res = await fetch('/api/expert-review', { method:'POST', headers:{'Content-Type':'application/json'}, body:JSON.stringify({ claim_id:cid, reviewer, decision, delta_lambda:dlam, note }) });
+  if (!res.ok) { alert('Failed to save review — please check that app/server.py is running.'); return; }
+  const toast = document.getElementById('review-save-toast');
+  if (toast) { toast.textContent = `✓ Saved ${decision} for ${cid} (${reviewer})`; setTimeout(()=>{ toast.textContent=''; }, 4500); }
+  await loadClaims(selectedClaimId);
+  await loadSavedReviewsLog();
+  await refreshHealth();
+}
+
+// ---- OFM Multi-Turn Tool-Calling LLM Copilot ----
+let copilotHistory = [];
+
+function escHtml(s) {
+  return String(s ?? '').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+}
+function renderMiniMd(md) {
+  return escHtml(md)
+    .replace(/^### (.*)$/gm, '<div style="font-weight:700;color:var(--accent);margin:8px 0 4px;font-size:0.86rem;">$1</div>')
+    .replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>')
+    .replace(/`([^`]+)`/g, '<code>$1</code>')
+    .replace(/^- (.*)$/gm, '<div style="margin:2px 0 2px 10px;">• $1</div>')
+    .replace(/\n/g, '<br/>');
+}
+
+async function loadLlmStatus() {
+  try {
+    const s = await (await fetch('/api/llm/status')).json();
+    const p = s.providers || {};
+    const def = s.default_provider || 'builtin';
+    document.getElementById('llm-status-badge').textContent = `${def.toUpperCase()} · ${s.default_model}`;
+    const oHint = p.ollama && !p.ollama.available
+      ? `Running free zero-key built-in multi-tool copilot. Want a free local private LLM on your Mac? Run: <code>${p.ollama.setup_hint}</code> (auto-detected on refresh!)`
+      : `Connected to <strong>${p[def]?.label || def}</strong> (<code>${s.default_model}</code>) — all 6 OFM deterministic tools active.`;
+    document.getElementById('llm-setup-hint').innerHTML = oHint;
+  } catch (e) {
+    document.getElementById('llm-status-badge').textContent = 'Restart server.py for /api/llm';
+  }
+}
+
+function execCopilotAction(act) {
+  if (!act) return;
+  if (act.action === 'switchTab') switchTab(act.arg);
+  else if (act.action === 'jumpToKG') jumpToKG(act.arg);
+  else if (act.action === 'quickPath') quickPath(act.args[0], act.args[1]);
+  else if (act.action === 'quickCombo') {
+    switchTab('t-perturb');
+    quickCombo(act.args[0], act.args[1], act.args[2], act.args[3], act.args[4], act.args[5]);
+  }
+}
+
+function clearCopilotChat() {
+  copilotHistory = [];
+  document.getElementById('copilot-thread').innerHTML = '<div style="color:var(--muted);font-size:0.8rem;">Chat cleared. Ask any question about OFM-KG, perturbations, novel candidates, or Dr. Alana &amp; Dr. David Pepin\'s verifications.</div>';
+}
+
+function quickAgent(q) {
+  document.getElementById('agent-q').value = q;
+  runAgent();
+}
+
+function renderCopilotThread() {
+  const el = document.getElementById('copilot-thread');
+  el.innerHTML = copilotHistory.map((m, idx) => {
+    if (m.role === 'user') {
+      return `<div style="display:flex;justify-content:flex-end;margin-bottom:10px;">
+        <div style="background:#1e2b52;border:1px solid #394b82;border-radius:10px;padding:8px 12px;max-width:82%;font-size:0.82rem;">
+          <div style="font-size:0.69rem;color:var(--muted);margin-bottom:2px;">YOU</div>
+          ${escHtml(m.content)}
+        </div></div>`;
+    }
+    const meta = m.meta || {};
+    const toolsHtml = (meta.tool_calls && meta.tool_calls.length)
+      ? `<details style="margin-top:8px;font-size:0.74rem;color:var(--muted);"><summary style="cursor:pointer;color:var(--accent2);font-weight:600;">Tools Executed (${meta.tool_calls.length}: ${meta.tool_calls.map(t=>t.tool).join(', ')})</summary>` +
+        meta.tool_calls.map(t => `<pre style="background:#090e1d;border:1px solid var(--border);border-radius:6px;padding:6px;margin-top:4px;overflow-x:auto;font-size:0.7rem;color:#cbd5e1;">${escHtml(t.tool)}(${escHtml(JSON.stringify(t.args))})\n→ ${escHtml(JSON.stringify(t.result, null, 2)).slice(0, 900)}</pre>`).join('') + `</details>`
+      : '';
+    const actsHtml = (meta.ui_actions && meta.ui_actions.length)
+      ? `<div class="row" style="margin-top:8px;margin-bottom:0;">` +
+        meta.ui_actions.map((a, ai) => `<button class="btn btn-sm btn-ghost" onclick="execCopilotAction(copilotHistory[${idx}].meta.ui_actions[${ai}])">${escHtml(a.label)}</button>`).join('') + `</div>`
+      : '';
+    const papersHtml = (meta.papers && meta.papers.length)
+      ? meta.papers.map(p => `<div class="paper-card"><a href="${p.url}" target="_blank" rel="noopener">${escHtml(p.title)}</a><div style="color:var(--muted);font-size:0.71rem;margin-top:2px;">${escHtml(p.authors)} · <em>${escHtml(p.journal)}</em> (${escHtml(p.year)}) · <code>${escHtml(p.id)}</code></div></div>`).join('')
+      : '';
+    const fbHtml = meta.fallback_note ? `<div style="font-size:0.72rem;color:#fbbf24;margin-bottom:5px;">⚠ ${escHtml(meta.fallback_note)}</div>` : '';
+    return `<div class="step-card" style="margin-bottom:10px;">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:4px;">
+        <span style="font-size:0.71rem;color:var(--accent2);font-weight:700;">OFM COPILOT · ${escHtml((meta.provider_used||'builtin').toUpperCase())} (${escHtml(meta.model_used||'')})</span>
+        <span style="font-size:0.68rem;color:var(--muted);">Panel D Guardrails Active</span>
+      </div>
+      ${fbHtml}
+      <div style="font-size:0.81rem;color:#dbe6fb;line-height:1.5;">${renderMiniMd(m.content)}</div>
+      ${actsHtml}
+      ${papersHtml}
+      ${toolsHtml}
+    </div>`;
+  }).join('');
+  el.scrollTop = el.scrollHeight;
+}
+
+async function runAgent() {
+  const inp = document.getElementById('agent-q');
+  const q = inp.value.trim();
+  if (!q) return;
+  inp.value = '';
+  copilotHistory.push({ role: 'user', content: q });
+  copilotHistory.push({ role: 'assistant', content: 'Calling OFM-KG v1.1, Perturbation Engine, Panel D Audit Gate, Novel Candidates & Live PubMed...', meta: { provider_used: 'working', model_used: '...' } });
+  renderCopilotThread();
+
+  const payload = {
+    messages: copilotHistory.slice(0, -1).map(m => ({ role: m.role, content: m.content })),
+    provider: document.getElementById('llm-provider').value,
+    include_live_literature: document.getElementById('llm-lit-chk').checked,
+  };
+  try {
+    const res = await fetch('/api/llm/chat', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(payload) });
+    const d = await res.json();
+    copilotHistory[copilotHistory.length - 1] = {
+      role: 'assistant',
+      content: d.answer || d.error || 'No response returned.',
+      meta: d,
+    };
+  } catch (e) {
+    copilotHistory[copilotHistory.length - 1] = {
+      role: 'assistant',
+      content: 'Could not reach `/api/llm/chat` — restart `app/server.py` and refresh.',
+      meta: { provider_used: 'error' },
+    };
+  }
+  renderCopilotThread();
+}
+
+// ---- Fusion & Programs ----
+async function loadFusionAndPrograms() {
+  const d = await (await fetch('/api/kg/summary')).json();
+  const F = d.fusion;
+  document.getElementById('fusion-kpis').innerHTML = [
+    {v:F.status, l:'PyG Fusion Harness'}, {v:F.final_metrics.kg_link_auroc.toFixed(3), l:'KG Link AUROC'},
+    {v:F.final_metrics.val_foscttm.toFixed(3), l:'Val Paired FOSCTTM'}, {v:F.final_metrics.val_stage_acc.toFixed(3), l:'Life-Stage Acc'},
+    {v:F.final_metrics.val_heldout_prot_r.toFixed(3), l:'Held-Out Prot r'}, {v:`${(F.n_parameters/1e6).toFixed(2)}M`, l:'Model Params'},
+  ].map(k=>`<div class="kpi"><div class="v">${k.v}</div><div class="l">${k.l}</div></div>`).join('');
+  document.getElementById('tbl-fusion').innerHTML = `<thead><tr><th class="num">Ep</th><th class="num">Loss</th><th class="num">KG AUROC</th><th class="num">FOSCTTM</th><th class="num">Stage</th><th class="num">Prot r</th></tr></thead><tbody>` +
+    F.history.map(h=>`<tr><td class="num">${h.epoch}</td><td class="num">${h.loss_total.toFixed(3)}</td><td class="num" style="color:var(--accent);font-weight:600;">${h.kg_link_auroc.toFixed(3)}</td><td class="num">${h.val_foscttm.toFixed(3)}</td><td class="num">${h.val_stage_acc.toFixed(3)}</td><td class="num">${h.val_heldout_prot_r.toFixed(3)}</td></tr>`).join('') + `</tbody>`;
+  document.getElementById('tbl-progs').innerHTML = `<thead><tr><th>Program (Click → KG)</th><th class="num">Genes</th><th class="num">Step-241</th><th class="num">GWAS</th><th class="num">Mean c1</th><th>Top Step Genes</th></tr></thead><tbody>` +
+    d.programs.map(p=>`<tr class="hover-row" onclick="jumpToKG('${p.program_id}')"><td><strong style="color:var(--accent)">${p.panel_e_axis}</strong></td><td class="num">${p.n_genes}</td><td class="num">${p.n_menopause_step}</td><td class="num">${p.n_gwas_loci}</td><td class="num">${Number(p.mean_kinetic_c1).toFixed(3)}</td><td><code>${p.top_step_genes||'—'}</code></td></tr>`).join('') + `</tbody>`;
+}
+
+// ---- Panel E.01-E.02 Novel Candidates & Biologist Curation ----
+let novelCache = null, novelFilter = 'all';
+
+function setNovelFilter(mode, el) {
+  novelFilter = mode;
+  el.parentElement.querySelectorAll('.pill').forEach(p => p.classList.remove('active'));
+  el.classList.add('active');
+  renderNovelTables();
+}
+
+async function curateCandidate(cid, decision, dlam) {
+  const inp = document.getElementById('cnote-' + cid);
+  const note = (inp ? inp.value.trim() : '') || `${decision} via Novel Candidates Studio`;
+  const reviewer = document.getElementById('novel-rev-name').value.trim() || 'Biologist';
+  const res = await fetch('/api/expert-review', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ claim_id: cid, reviewer, decision, delta_lambda: dlam, note }),
+  });
+  if (!res.ok) { alert('Failed to save curation — please restart app/server.py and retry.'); return; }
+  await loadNovelCandidates();
+  await loadSavedReviewsLog();
+  await refreshHealth();
+}
+
+function renderNovelReviews(revs) {
+  if (!revs || !revs.length) return '';
+  return revs.map(rv => {
+    const col = rv.decision === 'Approve' ? '#6ee7b7' : (rv.decision === 'Cis-Complex' ? '#fdba74' : '#fca5a5');
+    return `<div style="font-size:0.71rem;color:${col};margin-top:3px;">✓ <strong>${rv.decision}</strong> by ${rv.reviewer} (Δλ=${rv.delta_lambda}): ${rv.note}</div>`;
+  }).join('');
+}
+
+function renderNovelTables() {
+  if (!novelCache) return;
+  const pc = novelCache.positive_control_holdout || {};
+  const cf = novelCache.cis_complex_filter || {};
+  const lrs = novelCache.lr_candidates || [];
+  const hrs = novelCache.hr_candidates || [];
+  const nT2 = lrs.filter(r => r.panel_e_tier === 'T2_Spatial_Colocalized').length;
+  const nRev = lrs.filter(r => r.expert_reviews.length > 0).length + hrs.filter(r => r.expert_reviews.length > 0).length;
+
+  document.getElementById('novel-kpis').innerHTML = [
+    { v: pc.auroc ? pc.auroc.toFixed(3) : '—', l: `Positive-Control AUROC (n=${pc.n_heldout_known_lr||0})` },
+    { v: pc.average_precision ? pc.average_precision.toFixed(3) : '—', l: 'Held-Out Avg Precision' },
+    { v: cf.cis_complex_filtered_count ?? 0, l: 'Cis-Complex Pairs Auto-Filtered' },
+    { v: `${nT2} / ${lrs.length}`, l: 'T2 Spatial Co-Localized (Xenium)' },
+    { v: hrs.length, l: 'Novel Hormone→Receptor Hits' },
+    { v: nRev, l: 'Curated by Biologists (SQLite)' },
+  ].map(k => `<div class="kpi"><div class="v">${k.v}</div><div class="l">${k.l}</div></div>`).join('');
+
+  const cisEx = (cf.top_filtered_cis_examples || []).slice(0, 6)
+    .map(x => `<code>${x.ligand}↔${x.receptor}</code> (${x.reason.replace('shared_kg_complex:', '')})`).join(' · ');
+  document.getElementById('cis-filter-banner').innerHTML = cf.enabled
+    ? `<strong>Cis-Complex Exclusion Active:</strong> Checked ${cf.kg_complex_co_subunit_pairs} OFM-KG complex co-subunit pairs + integrin/ECM heteromers; cleanly removed <strong>${cf.cis_complex_filtered_count}</strong> cis artifacts before ranking (e.g., ${cisEx || 'none'}).`
+    : '';
+
+  let filtered = lrs;
+  if (novelFilter === 't2') filtered = lrs.filter(r => r.panel_e_tier === 'T2_Spatial_Colocalized');
+  else if (novelFilter === 'loss') filtered = lrs.filter(r => r.age_dynamic === 'Loss_at_Menopause');
+  else if (novelFilter === 'gwas') filtered = lrs.filter(r => Number(r.n_anm_gwas) > 0);
+  else if (novelFilter === 'reviewed') filtered = lrs.filter(r => r.expert_reviews.length > 0);
+
+  document.getElementById('tbl-novel-lr').innerHTML = `<thead><tr>
+    <th>#</th><th>Candidate Pair (Click → Trace in KG)</th><th class="num">GNN p</th><th>Aging Dynamic &amp; Kinetics</th>
+    <th>Shared Programs / TFs / GWAS</th><th>Panel D Audit &amp; Tier</th><th style="min-width:295px;">Biologist Curation (Persists to SQLite)</th>
+  </tr></thead><tbody>` + filtered.map(r => `
+    <tr>
+      <td><strong>#${r.rank}</strong><div style="font-size:0.68rem;color:var(--muted)"><code>${r.candidate_id}</code></div></td>
+      <td>
+        <div style="font-weight:700;color:var(--accent);cursor:pointer;" onclick="quickPath('${r.ligand}','${r.receptor}')" title="Trace shortest path on Tab 1 KG Canvas">${r.ligand} → ${r.receptor}</div>
+        <div class="row" style="margin:4px 0 0;gap:4px;">
+          <button class="btn btn-sm btn-ghost" onclick="quickPath('${r.ligand}','${r.receptor}')">KG Path</button>
+          <button class="btn btn-sm btn-ghost" onclick="jumpToPerturb('${r.ligand}','knockdown')">Perturb</button>
+          <button class="btn btn-sm btn-ghost" onclick="jumpToAgent('Is there biological evidence for ${r.ligand} signaling through ${r.receptor} in human ovary or menopause?')">PubMed</button>
+        </div>
+      </td>
+      <td class="num" style="font-weight:700;color:#5eead4;">${Number(r.gnn_link_prob).toFixed(3)}</td>
+      <td>
+        <div style="font-weight:600;font-size:0.75rem;">${String(r.age_dynamic).replaceAll('_',' ')}</div>
+        <div style="font-size:0.71rem;color:var(--muted);">L: <code>${r.ligand_kinetic}</code> · R: <code>${r.receptor_kinetic}</code></div>
+      </td>
+      <td style="font-size:0.73rem;">
+        <div><strong>${r.shared_programs || '—'}</strong></div>
+        ${r.collectri_tfs ? `<div style="color:var(--muted);">TFs: ${r.collectri_tfs}</div>` : ''}
+        ${r.gwas_support ? `<div style="color:#fca5a5;">★ ${r.gwas_support}</div>` : ''}
+      </td>
+      <td>
+        <span class="vbadge v-${r.audit_verdict}">${r.audit_verdict} (${Number(r.audit_confidence).toFixed(2)})</span>
+        <div style="margin-top:3px;"><code>${r.panel_e_tier}</code></div>
+      </td>
+      <td>
+        <div class="row" style="margin-bottom:4px;gap:4px;">
+          <input id="cnote-${r.candidate_id}" placeholder="Biologist note (e.g., Xenium niche, assay)..." style="flex:1;padding:4px 7px;font-size:0.74rem;"/>
+        </div>
+        <div class="row" style="margin-bottom:0;gap:4px;">
+          <button class="btn btn-sm btn-ok" onclick="curateCandidate('${r.candidate_id}','Approve',0.05)">Approve</button>
+          <button class="btn btn-sm btn-warn" onclick="curateCandidate('${r.candidate_id}','Cis-Complex',-0.1)">Cis-Complex</button>
+          <button class="btn btn-sm btn-err" onclick="curateCandidate('${r.candidate_id}','Reject',-0.1)">Reject</button>
+        </div>
+        ${renderNovelReviews(r.expert_reviews)}
+      </td>
+    </tr>`).join('') + `</tbody>`;
+
+  document.getElementById('tbl-novel-hr').innerHTML = `<thead><tr>
+    <th>#</th><th>Hormone → Candidate Receptor (Click → KG)</th><th class="num">GNN Score</th><th>Xenium-480</th><th>Receptor Kinetic</th><th>Tier</th><th style="min-width:295px;">Biologist Curation</th>
+  </tr></thead><tbody>` + hrs.map(r => `
+    <tr>
+      <td><strong>#${r.rank}</strong><div style="font-size:0.68rem;color:var(--muted)"><code>${r.candidate_id}</code></div></td>
+      <td>
+        <div style="font-weight:700;color:#f472b6;cursor:pointer;" onclick="quickPath('${r.hormone_id}','${r.candidate_receptor}')">${r.hormone_name} → <span style="color:var(--accent)">${r.candidate_receptor}</span></div>
+        <div class="row" style="margin:4px 0 0;gap:4px;">
+          <button class="btn btn-sm btn-ghost" onclick="quickPath('${r.hormone_id}','${r.candidate_receptor}')">KG Path</button>
+          <button class="btn btn-sm btn-ghost" onclick="jumpToPerturb('${r.hormone_id}','exposure')">Perturb</button>
+          <button class="btn btn-sm btn-ghost" onclick="jumpToAgent('Could ${r.hormone_name} modulate ${r.candidate_receptor} signaling in human ovary or menopause?')">PubMed</button>
+        </div>
+      </td>
+      <td class="num" style="font-weight:700;color:#f472b6;">${Number(r.gnn_score).toFixed(3)}</td>
+      <td>${r.in_xenium480 ? '<span class="vbadge v-Supported">Yes</span>' : '<span style="color:var(--muted)">No</span>'}</td>
+      <td><code>${r.receptor_kinetic || '—'}</code></td>
+      <td><code>${r.panel_e_tier}</code></td>
+      <td>
+        <div class="row" style="margin-bottom:4px;gap:4px;">
+          <input id="cnote-${r.candidate_id}" placeholder="Biologist curation note..." style="flex:1;padding:4px 7px;font-size:0.74rem;"/>
+        </div>
+        <div class="row" style="margin-bottom:0;gap:4px;">
+          <button class="btn btn-sm btn-ok" onclick="curateCandidate('${r.candidate_id}','Approve',0.05)">Approve</button>
+          <button class="btn btn-sm btn-warn" onclick="curateCandidate('${r.candidate_id}','Cis-Complex',-0.1)">Cis-Complex</button>
+          <button class="btn btn-sm btn-err" onclick="curateCandidate('${r.candidate_id}','Reject',-0.1)">Reject</button>
+        </div>
+        ${renderNovelReviews(r.expert_reviews)}
+      </td>
+    </tr>`).join('') + `</tbody>`;
+}
+
+async function loadNovelCandidates() {
+  novelCache = await (await fetch('/api/candidates')).json();
+  renderNovelTables();
+}
+
+refreshHealth(); loadPreset('two_cell_endocrine'); loadPerturbLeaderboard(); runPerturbation(); loadNovelCandidates(); loadClaims(); loadSavedReviewsLog(); loadLlmStatus(); loadFusionAndPrograms();
+</script>
+</body>
+</html>

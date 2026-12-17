@@ -1,0 +1,114 @@
+# BioCypher Ontology Schema Configuration for OFM-KG v1.0
+# Compatible with BioCypher (https://biocypher.org) & MetalinksDB / OmniPath conventions
+title: Ovary Foundation Model Knowledge Graph (OFM-KG v1.0)
+
+gene:
+  represented_as: node
+  preferred_id: hgnc.symbol
+  input_label: Gene
+  properties:
+    uniprot_id: str
+    roles: str
+    menomap_programs: str
+    in_gtex_20k: bool
+    in_jin_1063: bool
+    in_xenium_480: bool
+    kinetic_law: str
+    kinetic_theta_age: float
+    kinetic_r2_lock28: float
+
+metabolite:
+  represented_as: node
+  preferred_id: hmdb
+  input_label: Metabolite
+  properties:
+    name: str
+    hmdb_id: str
+    gem_id: str
+    chemical_class: str
+    superclass: str
+    cell_compartment: str
+
+hormone:
+  represented_as: node
+  preferred_id: hormone2cell
+  input_label: Hormone
+  properties:
+    name: str
+    tier: str
+    hormone_type_broad: str
+    hormone_type_fine: str
+    is_ovarian_axis: bool
+    is_exogenous_to_ovary: bool
+
+protein complex:
+  represented_as: node
+  preferred_id: complex_id
+  input_label: ProteinComplex
+  properties:
+    subunits: str
+    n_subunits: int
+
+cell type:
+  represented_as: node
+  preferred_id: cl
+  input_label: CellType
+  properties:
+    compartment: str
+    menomap_remodeling: str
+
+histology niche:
+  represented_as: node
+  preferred_id: prism_niche
+  input_label: HistologyNiche
+  properties:
+    gl_regime: str
+    rho_global_202: float
+    rho_local_202: float
+
+ligand receptor interaction:
+  represented_as: edge
+  input_label: LIGAND_RECEPTOR
+  source: gene
+  target: gene
+  properties:
+    n_sources: int
+    pathway_name: str
+    signaling_mode: str
+    has_menopause_step_gene: bool
+
+metabolite synthesis:
+  represented_as: edge
+  input_label: SYNTHESIZES_METABOLITE
+  source: gene
+  target: metabolite
+
+metabolite transport:
+  represented_as: edge
+  input_label: TRANSPORTS_METABOLITE
+  source: gene
+  target: metabolite
+
+metabolite receptor binding:
+  represented_as: edge
+  input_label: BINDS_RECEPTOR
+  source: metabolite
+  target: gene
+
+hormone production:
+  represented_as: edge
+  input_label: PRODUCES_HORMONE
+  source: gene
+  target: hormone
+
+hormone receptor binding:
+  represented_as: edge
+  input_label: BINDS_HORMONE_RECEPTOR
+  source: hormone
+  target: gene
+
+menopause remodeling:
+  represented_as: edge
+  input_label: MENOMAP_REMODELS_GENE
+  source: cell type
+  target: gene

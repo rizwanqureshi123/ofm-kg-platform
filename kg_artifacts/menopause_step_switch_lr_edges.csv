@@ -1,0 +1,327 @@
+src_id,dst_id,rel_type,src_liana_consensus,src_cellchat_v2,src_connectomedb,src_cellphonedb,src_metaligand_plr,src_guide2pharma,n_sources,pathway_name,signaling_mode,menomap_programs,has_menopause_step_gene,in_gtex_both,in_jin_both,in_xenium480_both
+IL4,IL4R,ligand_receptor,True,True,True,True,True,True,6,IL2,Secreted Signaling,,True,False,False,False
+AMH,ACVR1,ligand_receptor,True,True,True,True,True,True,6,AMH,Secreted Signaling,Steroidogenesis_Follicular_Axis,True,True,False,False
+LTA,TNFRSF1B,ligand_receptor,True,True,True,True,True,True,6,LT,Secreted Signaling,TNF_NFkB_Inflammaging,True,False,False,False
+BMP7,ACVR1,ligand_receptor,True,True,True,True,True,True,6,BMP,Secreted Signaling,,True,False,False,False
+BMP6,ACVR1,ligand_receptor,True,True,True,True,True,True,6,BMP,Secreted Signaling,,True,True,False,False
+INHBB,ACVR2A,ligand_receptor,True,True,True,True,True,True,6,ACTIVIN,Secreted Signaling,Steroidogenesis_Follicular_Axis,True,True,True,True
+INHBB,ACVR1C,ligand_receptor,True,True,True,True,True,True,6,ACTIVIN,Secreted Signaling,Steroidogenesis_Follicular_Axis,True,True,True,False
+INHBB,ACVR1B,ligand_receptor,True,True,True,True,True,True,6,ACTIVIN,Secreted Signaling,Steroidogenesis_Follicular_Axis,True,True,False,False
+INHBA,ACVR1B,ligand_receptor,True,True,True,True,True,True,6,ACTIVIN,Secreted Signaling,Steroidogenesis_Follicular_Axis,True,True,False,False
+IL13,IL4R,ligand_receptor,True,True,True,True,True,True,6,IL4,Secreted Signaling,,True,False,False,False
+AMH,AMHR2,ligand_receptor,True,True,True,True,True,True,6,AMH,Secreted Signaling,Steroidogenesis_Follicular_Axis,True,True,False,False
+INHBB,ACVR2B,ligand_receptor,True,True,True,True,True,True,6,ACTIVIN,Secreted Signaling,Steroidogenesis_Follicular_Axis,True,True,True,True
+OSTN,NPR3,ligand_receptor,True,True,True,True,True,True,6,OSTN,Secreted Signaling,,True,False,False,False
+VIP,VIPR1,ligand_receptor,True,True,True,True,True,True,6,VIP,Secreted Signaling,,True,False,False,False
+VIP,VIPR2,ligand_receptor,True,True,True,True,True,True,6,VIP,Secreted Signaling,,True,True,False,False
+TGFB2,ACVR1,ligand_receptor,True,True,True,True,True,False,5,TGFb,Secreted Signaling,EndMT_Vascular_Remodeling,True,True,False,False
+NODAL,ACVR1B,ligand_receptor,True,True,True,True,True,False,5,NODAL,Secreted Signaling,Steroidogenesis_Follicular_Axis,True,True,False,False
+COL1A1,ITGB1,ligand_receptor,True,True,True,True,True,False,5,COLLAGEN,ECM-Receptor,Collagen_Integrin_Fibrosis;EndMT_Vascular_Remodeling,True,True,False,True
+SEMA3E,PLXND1,ligand_receptor,True,True,True,True,True,False,5,SEMA3,Secreted Signaling,,True,False,False,False
+COL1A2,ITGB1,ligand_receptor,True,True,True,True,True,False,5,COLLAGEN,ECM-Receptor,Collagen_Integrin_Fibrosis,True,True,False,True
+SEMA7A,ITGB1,ligand_receptor,True,True,True,True,True,False,5,SEMA7,Cell-Cell Contact,Collagen_Integrin_Fibrosis,True,True,False,False
+COL2A1,ITGB1,ligand_receptor,True,True,True,True,True,False,5,COLLAGEN,ECM-Receptor,Collagen_Integrin_Fibrosis,True,True,False,False
+COL4A1,ITGB1,ligand_receptor,True,True,True,True,True,False,5,COLLAGEN,ECM-Receptor,Collagen_Integrin_Fibrosis,True,True,True,False
+FN1,ITGB1,ligand_receptor,True,True,True,True,True,False,5,FN1,ECM-Receptor,Collagen_Integrin_Fibrosis;EndMT_Vascular_Remodeling,True,True,True,False
+SPP1,ITGA9,ligand_receptor,True,True,True,True,True,False,5,SPP1,Secreted Signaling,Cellular_Senescence_SASP,True,True,False,False
+SPP1,ITGB1,ligand_receptor,True,True,True,True,True,False,5,SPP1,Secreted Signaling,Cellular_Senescence_SASP;Collagen_Integrin_Fibrosis,True,True,True,False
+BMP5,ACVR1,ligand_receptor,True,True,False,True,True,True,5,BMP,Secreted Signaling,,True,False,False,False
+CLEC2D,KLRB1,ligand_receptor,True,True,True,True,True,False,5,CLEC,Cell-Cell Contact,,True,True,False,False
+TNF,TNFRSF1B,ligand_receptor,True,True,True,False,True,True,5,TNF,Secreted Signaling,TNF_NFkB_Inflammaging,True,True,False,False
+THBS1,ITGB1,ligand_receptor,True,True,True,True,True,False,5,THBS,ECM-Receptor,Collagen_Integrin_Fibrosis,True,True,True,False
+VIP,SCTR,ligand_receptor,True,True,True,False,True,True,5,VIP,Secreted Signaling,,True,True,False,False
+TNC,ITGB1,ligand_receptor,True,True,True,True,True,False,5,TENASCIN,ECM-Receptor,Collagen_Integrin_Fibrosis,True,True,False,False
+GDF11,ACVR1B,ligand_receptor,True,True,True,True,True,False,5,GDF,Secreted Signaling,Steroidogenesis_Follicular_Axis,True,True,False,False
+NPPC,NPR3,ligand_receptor,True,False,True,True,True,False,4,,Secreted/Protein_LR,,True,True,False,False
+NPPB,NPR3,ligand_receptor,True,False,True,True,True,False,4,,Secreted/Protein_LR,,True,True,False,False
+NPPA,NPR3,ligand_receptor,True,False,True,True,True,False,4,,Secreted/Protein_LR,,True,True,False,False
+DHH,PTCH1,ligand_receptor,True,True,True,False,True,False,4,HH,Secreted Signaling,,True,False,False,False
+GRN,TNFRSF1B,ligand_receptor,True,False,True,True,True,False,4,,Secreted/Protein_LR,TNF_NFkB_Inflammaging,True,True,False,False
+COL18A1,ITGB1,ligand_receptor,True,False,True,True,True,False,4,,Secreted/Protein_LR,Collagen_Integrin_Fibrosis,True,True,False,False
+IHH,PTCH1,ligand_receptor,True,True,True,False,True,False,4,HH,Secreted Signaling,,True,False,True,True
+INHBA,ACVR1,ligand_receptor,True,False,True,True,True,False,4,,Secreted/Protein_LR,Steroidogenesis_Follicular_Axis,True,True,False,False
+FBN1,ITGB1,ligand_receptor,True,False,True,True,True,False,4,,Secreted/Protein_LR,Collagen_Integrin_Fibrosis,True,True,False,False
+MDK,ITGB1,ligand_receptor,True,True,True,False,True,False,4,MK,Secreted Signaling,Collagen_Integrin_Fibrosis,True,True,False,False
+LAMA1,ITGB1,ligand_receptor,True,True,True,False,True,False,4,LAMININ,ECM-Receptor,Collagen_Integrin_Fibrosis,True,True,True,False
+GDF10,ACVR1B,ligand_receptor,True,True,False,True,False,True,4,GDF,Secreted Signaling,Steroidogenesis_Follicular_Axis,True,False,False,False
+LAMC2,ITGB1,ligand_receptor,True,True,True,False,True,False,4,LAMININ,ECM-Receptor,Collagen_Integrin_Fibrosis,True,True,False,False
+LAMB1,ITGB1,ligand_receptor,True,True,True,False,True,False,4,LAMININ,ECM-Receptor,Collagen_Integrin_Fibrosis,True,True,True,True
+INHBB,ACVR1,ligand_receptor,True,False,True,True,True,False,4,,Secreted/Protein_LR,Steroidogenesis_Follicular_Axis,True,True,False,False
+GDF1,ACVR1B,ligand_receptor,True,True,False,True,False,True,4,NODAL,Secreted Signaling,Steroidogenesis_Follicular_Axis,True,False,False,False
+GDF3,ACVR1B,ligand_receptor,True,True,False,True,False,True,4,NODAL,Secreted Signaling,Steroidogenesis_Follicular_Axis,True,False,False,False
+LAMA2,ITGB1,ligand_receptor,True,True,True,False,True,False,4,LAMININ,ECM-Receptor,Collagen_Integrin_Fibrosis,True,True,False,False
+GDF2,ACVR1,ligand_receptor,True,False,True,False,True,True,4,,Secreted/Protein_LR,,True,False,False,False
+NPNT,ITGB1,ligand_receptor,True,True,True,False,True,False,4,NPNT,ECM-Receptor,Collagen_Integrin_Fibrosis,True,True,True,False
+DHH,PTCH2,ligand_receptor,True,True,True,False,True,False,4,HH,Secreted Signaling,,True,False,False,False
+SEMA3C,PLXND1,ligand_receptor,True,True,True,False,True,False,4,SEMA3,Secreted Signaling,,True,True,False,False
+TNC,ITGA9,ligand_receptor,True,True,False,True,True,False,4,TENASCIN,ECM-Receptor,Collagen_Integrin_Fibrosis,True,True,False,False
+ANGPTL2,ITGB1,ligand_receptor,True,True,True,False,True,False,4,ANGPTL,Secreted Signaling,Collagen_Integrin_Fibrosis,True,True,False,False
+CHAD,ITGB1,ligand_receptor,True,True,True,False,True,False,4,CHAD,ECM-Receptor,Collagen_Integrin_Fibrosis,True,True,False,False
+AMH,BMPR1B,ligand_receptor,True,True,False,True,False,True,4,AMH,Secreted Signaling,Steroidogenesis_Follicular_Axis,True,True,True,True
+BMP8A,ACVR1,ligand_receptor,True,True,False,True,False,True,4,BMP,Secreted Signaling,,True,True,False,False
+BMP8B,ACVR1,ligand_receptor,True,True,False,False,True,True,4,BMP,Secreted Signaling,,True,True,False,False
+AMH,BMPR1A,ligand_receptor,True,True,False,True,False,True,4,AMH,Secreted Signaling,Steroidogenesis_Follicular_Axis,True,True,False,False
+VIP,ADCYAP1R1,ligand_receptor,True,False,True,False,True,True,4,,Secreted/Protein_LR,,True,True,False,False
+VTN,ITGB1,ligand_receptor,True,True,False,True,True,False,4,VTN,ECM-Receptor,Collagen_Integrin_Fibrosis,True,True,False,False
+SHH,PTCH1,ligand_receptor,True,True,True,False,True,False,4,HH,Secreted Signaling,,True,False,False,False
+SEMA4A,PLXND1,ligand_receptor,True,False,True,True,True,False,4,,Secreted/Protein_LR,,True,True,False,False
+THBS2,ITGB1,ligand_receptor,True,True,True,False,True,False,4,THBS,ECM-Receptor,Collagen_Integrin_Fibrosis,True,True,False,False
+CD86,CD28,ligand_receptor,True,True,True,False,True,False,4,CD86,Cell-Cell Contact,,True,False,False,False
+PTPRC,MRC1,ligand_receptor,False,True,True,True,True,False,4,CD45,Cell-Cell Contact,,True,True,True,False
+CD28,CD86,ligand_receptor,True,False,True,True,True,False,4,,Secreted/Protein_LR,,True,False,False,False
+RELN,ITGB1,ligand_receptor,True,True,True,False,True,False,4,RELN,ECM-Receptor,Collagen_Integrin_Fibrosis,True,True,True,True
+PTN,SDC3,ligand_receptor,True,True,True,False,True,False,4,PTN,Secreted Signaling,,True,True,True,False
+CD86,CTLA4,ligand_receptor,True,True,True,False,True,False,4,CD86,Cell-Cell Contact,,True,False,False,False
+ADAM12,ITGB1,ligand_receptor,True,False,True,False,True,False,3,,Secreted/Protein_LR,Collagen_Integrin_Fibrosis,True,True,True,False
+ICAM4,ITGB1,ligand_receptor,True,False,True,False,True,False,3,,Secreted/Protein_LR,Collagen_Integrin_Fibrosis,True,False,False,False
+VCAN,ITGB1,ligand_receptor,True,False,True,False,True,False,3,,Secreted/Protein_LR,Collagen_Integrin_Fibrosis,True,True,True,True
+VCAM1,ITGB1,ligand_receptor,True,False,True,False,True,False,3,,Secreted/Protein_LR,Collagen_Integrin_Fibrosis;TNF_NFkB_Inflammaging,True,True,True,False
+FGF2,SDC3,ligand_receptor,True,False,True,False,True,False,3,,Secreted/Protein_LR,,True,True,False,False
+FBLN1,ITGB1,ligand_receptor,True,False,True,False,True,False,3,,Secreted/Protein_LR,Collagen_Integrin_Fibrosis,True,True,True,True
+VCAM1,ITGA9,ligand_receptor,True,False,True,False,True,False,3,,Secreted/Protein_LR,TNF_NFkB_Inflammaging,True,True,False,False
+F13A1,ITGB1,ligand_receptor,True,False,True,False,True,False,3,,Secreted/Protein_LR,Collagen_Integrin_Fibrosis,True,True,True,False
+F13A1,ITGA9,ligand_receptor,True,False,True,False,True,False,3,,Secreted/Protein_LR,,True,True,False,False
+TIMP2,ITGB1,ligand_receptor,True,False,True,False,True,False,3,,Secreted/Protein_LR,Collagen_Integrin_Fibrosis,True,True,False,False
+HSPG2,ITGB1,ligand_receptor,True,False,True,False,True,False,3,,Secreted/Protein_LR,Collagen_Integrin_Fibrosis,True,True,False,False
+GDF9,ACVR1B,ligand_receptor,True,True,False,False,False,True,3,GDF,Secreted Signaling,Steroidogenesis_Follicular_Axis,True,True,False,False
+ZP3,EGFR,ligand_receptor,True,False,True,False,True,False,3,,Secreted/Protein_LR,Steroidogenesis_Follicular_Axis,True,True,True,True
+FGB,ITGB1,ligand_receptor,True,False,True,False,True,False,3,,Secreted/Protein_LR,Collagen_Integrin_Fibrosis,True,False,False,False
+GDF5,ACVR1,ligand_receptor,True,False,True,False,True,False,3,,Secreted/Protein_LR,,True,False,False,False
+VEGFA,GPC1,ligand_receptor,True,False,True,False,True,False,3,,Secreted/Protein_LR,Cellular_Senescence_SASP,True,True,False,False
+VEGFD,ITGA9,ligand_receptor,True,False,True,False,True,False,3,,Secreted/Protein_LR,,True,True,False,False
+TGM2,ITGB1,ligand_receptor,True,False,True,False,True,False,3,,Secreted/Protein_LR,Collagen_Integrin_Fibrosis,True,True,True,False
+ZP3,CHRNA7,ligand_receptor,True,False,True,False,True,False,3,,Secreted/Protein_LR,Steroidogenesis_Follicular_Axis,True,False,False,False
+FGA,ITGB1,ligand_receptor,True,False,True,False,True,False,3,,Secreted/Protein_LR,Collagen_Integrin_Fibrosis,True,True,False,False
+FN1,ITGA9,ligand_receptor,True,False,True,False,True,False,3,,Secreted/Protein_LR,Collagen_Integrin_Fibrosis;EndMT_Vascular_Remodeling,True,True,False,False
+FGG,ITGB1,ligand_receptor,True,False,True,False,True,False,3,,Secreted/Protein_LR,Collagen_Integrin_Fibrosis,True,True,False,False
+GDF1,ACVR1,ligand_receptor,True,False,True,False,True,False,3,,Secreted/Protein_LR,,True,False,False,False
+PLG,ITGB1,ligand_receptor,True,False,True,False,True,False,3,,Secreted/Protein_LR,Collagen_Integrin_Fibrosis,True,False,False,False
+TGFB3,ACVR1,ligand_receptor,True,True,False,True,False,False,3,TGFb,Secreted Signaling,,True,True,False,False
+INHBB,CFC1,ligand_receptor,True,False,True,False,True,False,3,,Secreted/Protein_LR,Steroidogenesis_Follicular_Axis,True,False,False,False
+PLG,ITGA9,ligand_receptor,True,False,True,False,True,False,3,,Secreted/Protein_LR,,True,False,False,False
+PLA2G2A,ITGB1,ligand_receptor,True,False,True,False,True,False,3,,Secreted/Protein_LR,Collagen_Integrin_Fibrosis,True,True,False,False
+OMG,TNFRSF1B,ligand_receptor,True,False,True,False,True,False,3,,Secreted/Protein_LR,TNF_NFkB_Inflammaging,True,False,False,False
+NTF4,BEX3,ligand_receptor,True,False,True,False,True,False,3,,Secreted/Protein_LR,,True,False,False,False
+RTN4,S1PR2,ligand_receptor,True,False,True,False,True,False,3,,Secreted/Protein_LR,,True,True,False,False
+MSTN,ACVR1B,ligand_receptor,True,True,False,True,False,False,3,MSTN,Secreted Signaling,Steroidogenesis_Follicular_Axis,True,True,False,False
+MRC1,PTPRC,ligand_receptor,True,False,True,False,True,False,3,,Secreted/Protein_LR,,True,True,True,False
+MMRN2,CLEC14A,ligand_receptor,True,False,True,False,True,False,3,,Secreted/Protein_LR,,True,True,False,False
+MDK,SDC3,ligand_receptor,True,False,True,False,True,False,3,,Secreted/Protein_LR,,True,True,False,False
+MATN1,ITGB1,ligand_receptor,True,False,True,False,True,False,3,,Secreted/Protein_LR,Collagen_Integrin_Fibrosis,True,True,False,False
+MATN1,ITGA1,ligand_receptor,True,False,True,False,True,False,3,,Secreted/Protein_LR,Collagen_Integrin_Fibrosis,True,True,False,False
+LY86,CD180,ligand_receptor,True,False,True,False,True,False,3,,Secreted/Protein_LR,,True,False,False,False
+SLIT1,GPC1,ligand_receptor,True,False,True,False,True,False,3,,Secreted/Protein_LR,,True,False,False,False
+LGALS3BP,ITGB1,ligand_receptor,True,False,True,False,True,False,3,,Secreted/Protein_LR,Collagen_Integrin_Fibrosis,True,True,False,False
+LGALS1,ITGB1,ligand_receptor,True,False,True,False,True,False,3,,Secreted/Protein_LR,Collagen_Integrin_Fibrosis,True,True,False,False
+SLIT2,GPC1,ligand_receptor,True,False,True,False,True,False,3,,Secreted/Protein_LR,,True,True,False,False
+LAMC3,ITGB1,ligand_receptor,True,True,False,False,True,False,3,LAMININ,ECM-Receptor,Collagen_Integrin_Fibrosis,True,True,False,False
+LAMC3,ITGA9,ligand_receptor,True,True,False,False,True,False,3,LAMININ,ECM-Receptor,,True,True,False,False
+LAMC1,ITGB1,ligand_receptor,True,True,False,True,False,False,3,LAMININ,ECM-Receptor,Collagen_Integrin_Fibrosis,True,True,False,False
+SPON2,ITGB1,ligand_receptor,True,False,True,False,True,False,3,,Secreted/Protein_LR,Collagen_Integrin_Fibrosis,True,True,True,True
+LAMA3,ITGB1,ligand_receptor,True,True,False,True,False,False,3,LAMININ,ECM-Receptor,Collagen_Integrin_Fibrosis,True,True,False,False
+TDGF1,ACVR1B,ligand_receptor,True,False,True,False,True,False,3,,Secreted/Protein_LR,Steroidogenesis_Follicular_Axis,True,True,False,False
+TGFB1,ACVR1,ligand_receptor,True,True,False,True,False,False,3,TGFb,Secreted Signaling,Cellular_Senescence_SASP;EndMT_Vascular_Remodeling,True,True,False,False
+LAMA1,ITGA9,ligand_receptor,True,True,False,False,True,False,3,LAMININ,ECM-Receptor,,True,True,False,False
+INHBE,ACVR1B,ligand_receptor,True,True,False,False,True,False,3,ACTIVIN,Secreted Signaling,Steroidogenesis_Follicular_Axis,True,False,False,False
+INHBC,ACVR1B,ligand_receptor,True,True,False,False,True,False,3,ACTIVIN,Secreted Signaling,Steroidogenesis_Follicular_Axis,True,False,False,False
+INHBB,CFC1B,ligand_receptor,True,False,True,False,True,False,3,,Secreted/Protein_LR,Steroidogenesis_Follicular_Axis,True,False,False,False
+JAM2,ITGB1,ligand_receptor,True,True,False,False,True,False,3,JAM,Cell-Cell Contact,Collagen_Integrin_Fibrosis,True,True,False,False
+ADAM12,ITGA9,ligand_receptor,True,False,True,False,True,False,3,,Secreted/Protein_LR,,True,True,False,False
+DHH,HHIP,ligand_receptor,True,False,True,False,True,False,3,,Secreted/Protein_LR,,True,False,False,False
+CD40LG,ITGB1,ligand_receptor,True,True,False,True,False,False,3,CD40,Secreted Signaling,Collagen_Integrin_Fibrosis,True,False,False,False
+COL6A1,ITGB1,ligand_receptor,True,True,False,True,False,False,3,COLLAGEN,ECM-Receptor,Collagen_Integrin_Fibrosis,True,True,False,True
+COL5A3,SDC3,ligand_receptor,True,False,True,False,True,False,3,,Secreted/Protein_LR,,True,True,False,False
+COL5A1,SDC3,ligand_receptor,True,False,True,False,True,False,3,,Secreted/Protein_LR,Collagen_Integrin_Fibrosis,True,True,False,False
+COL4A6,ITGB1,ligand_receptor,True,True,False,True,False,False,3,COLLAGEN,ECM-Receptor,Collagen_Integrin_Fibrosis,True,True,False,False
+COL4A5,ITGB1,ligand_receptor,True,True,False,True,False,False,3,COLLAGEN,ECM-Receptor,Collagen_Integrin_Fibrosis,True,True,False,False
+COL4A4,ITGB1,ligand_receptor,True,True,False,True,False,False,3,COLLAGEN,ECM-Receptor,Collagen_Integrin_Fibrosis,True,True,True,True
+COL4A3,ITGB1,ligand_receptor,True,True,False,True,False,False,3,COLLAGEN,ECM-Receptor,Collagen_Integrin_Fibrosis,True,True,False,False
+COL4A2,ITGB1,ligand_receptor,True,True,False,True,False,False,3,COLLAGEN,ECM-Receptor,Collagen_Integrin_Fibrosis,True,True,False,False
+COL2A1,ITGA9,ligand_receptor,True,True,False,False,True,False,3,COLLAGEN,ECM-Receptor,,True,True,False,False
+COL1A1,ITGA9,ligand_receptor,True,True,False,False,True,False,3,COLLAGEN,ECM-Receptor,Collagen_Integrin_Fibrosis;EndMT_Vascular_Remodeling,True,True,False,False
+DHH,CDON,ligand_receptor,True,False,True,False,True,False,3,,Secreted/Protein_LR,,True,False,False,False
+COL18A1,GPC1,ligand_receptor,True,False,True,False,True,False,3,,Secreted/Protein_LR,,True,True,False,False
+CLEC11A,ITGB1,ligand_receptor,True,False,True,False,True,False,3,,Secreted/Protein_LR,Collagen_Integrin_Fibrosis,True,True,False,False
+CDH1,ITGB1,ligand_receptor,True,True,False,True,False,False,3,CDH1,Cell-Cell Contact,Collagen_Integrin_Fibrosis,True,True,True,True
+CD14,ITGB1,ligand_receptor,True,False,True,False,True,False,3,,Secreted/Protein_LR,Collagen_Integrin_Fibrosis,True,True,True,True
+COL6A3,ITGB1,ligand_receptor,True,True,False,True,False,False,3,COLLAGEN,ECM-Receptor,Collagen_Integrin_Fibrosis,True,True,False,False
+CCN4,ITGB1,ligand_receptor,True,False,True,False,True,False,3,,Secreted/Protein_LR,Collagen_Integrin_Fibrosis,True,True,True,False
+C1QA,CD93,ligand_receptor,True,False,True,False,True,False,3,,Secreted/Protein_LR,TNF_NFkB_Inflammaging,True,True,True,False
+C1QA,CD33,ligand_receptor,True,False,True,False,True,False,3,,Secreted/Protein_LR,TNF_NFkB_Inflammaging,True,True,False,False
+BMP2,ACVR1,ligand_receptor,True,False,False,False,True,True,3,,Secreted/Protein_LR,,True,True,False,False
+APP,GPC1,ligand_receptor,True,False,True,False,True,False,3,,Secreted/Protein_LR,,True,True,False,False
+ANGPT1,ITGB1,ligand_receptor,True,False,True,False,True,False,3,,Secreted/Protein_LR,Collagen_Integrin_Fibrosis,True,True,False,False
+AMH,EGFR,ligand_receptor,True,False,True,False,True,False,3,,Secreted/Protein_LR,Steroidogenesis_Follicular_Axis,True,True,True,True
+AGRP,SDC3,ligand_receptor,True,False,True,False,True,False,3,,Secreted/Protein_LR,,True,False,False,False
+ADAM9,ITGB1,ligand_receptor,True,False,True,False,True,False,3,,Secreted/Protein_LR,Collagen_Integrin_Fibrosis,True,True,False,False
+ADAM2,ITGB1,ligand_receptor,True,False,True,False,True,False,3,,Secreted/Protein_LR,Collagen_Integrin_Fibrosis,True,False,False,False
+ADAM2,ITGA9,ligand_receptor,True,False,True,False,True,False,3,,Secreted/Protein_LR,,True,False,False,False
+ADAM17,ITGB1,ligand_receptor,True,False,True,False,True,False,3,,Secreted/Protein_LR,Collagen_Integrin_Fibrosis,True,True,False,False
+ADAM15,ITGB1,ligand_receptor,True,False,True,False,True,False,3,,Secreted/Protein_LR,Collagen_Integrin_Fibrosis,True,True,False,False
+ADAM15,ITGA9,ligand_receptor,True,False,True,False,True,False,3,,Secreted/Protein_LR,,True,True,False,False
+COL6A2,ITGB1,ligand_receptor,True,True,False,True,False,False,3,COLLAGEN,ECM-Receptor,Collagen_Integrin_Fibrosis,True,True,False,False
+ZP3,MERTK,ligand_receptor,True,False,True,False,True,False,3,,Secreted/Protein_LR,Steroidogenesis_Follicular_Axis,True,True,False,False
+COL9A2,ITGB1,ligand_receptor,True,True,False,True,False,False,3,COLLAGEN,ECM-Receptor,Collagen_Integrin_Fibrosis,True,True,False,False
+COL9A3,ITGB1,ligand_receptor,True,True,False,True,False,False,3,COLLAGEN,ECM-Receptor,Collagen_Integrin_Fibrosis,True,True,False,False
+COMP,ITGB1,ligand_receptor,True,True,False,False,True,False,3,THBS,ECM-Receptor,Collagen_Integrin_Fibrosis,True,True,False,False
+COL6A5,ITGB1,ligand_receptor,True,True,False,True,False,False,3,COLLAGEN,ECM-Receptor,Collagen_Integrin_Fibrosis,True,False,False,False
+CSPG4,ITGB1,ligand_receptor,True,True,False,True,False,False,3,CSPG4,Cell-Cell Contact,Collagen_Integrin_Fibrosis,True,True,True,True
+COL9A1,ITGB1,ligand_receptor,True,True,False,True,False,False,3,COLLAGEN,ECM-Receptor,Collagen_Integrin_Fibrosis,True,False,False,False
+COL6A6,ITGB1,ligand_receptor,True,True,False,True,False,False,3,COLLAGEN,ECM-Receptor,Collagen_Integrin_Fibrosis,True,True,False,False
+DHH,BOC,ligand_receptor,True,False,True,False,True,False,3,,Secreted/Protein_LR,,True,False,False,False
+CXCL12,ITGB1,ligand_receptor,True,False,True,False,True,False,3,,Secreted/Protein_LR,Collagen_Integrin_Fibrosis;TNF_NFkB_Inflammaging,True,True,True,True
+COL10A1,ITGB1,ligand_receptor,True,False,False,True,False,False,2,,Secreted/Protein_LR,Collagen_Integrin_Fibrosis,True,True,True,True
+COL13A1,ITGB1,ligand_receptor,True,False,False,True,False,False,2,,Secreted/Protein_LR,Collagen_Integrin_Fibrosis,True,True,False,False
+COL6A3,ITGA9,ligand_receptor,True,True,False,False,False,False,2,COLLAGEN,ECM-Receptor,Collagen_Integrin_Fibrosis,True,True,False,False
+COL11A1,ITGB1,ligand_receptor,True,False,False,True,False,False,2,,Secreted/Protein_LR,Collagen_Integrin_Fibrosis,True,True,False,False
+VIP,AVPR1A,ligand_receptor,True,False,False,True,False,False,2,,Secreted/Protein_LR,,True,True,False,False
+COL11A2,ITGB1,ligand_receptor,True,False,False,True,False,False,2,,Secreted/Protein_LR,Collagen_Integrin_Fibrosis,True,True,False,False
+COL12A1,ITGB1,ligand_receptor,True,False,False,True,False,False,2,,Secreted/Protein_LR,Collagen_Integrin_Fibrosis,True,True,False,False
+COL14A1,ITGB1,ligand_receptor,True,False,False,True,False,False,2,,Secreted/Protein_LR,Collagen_Integrin_Fibrosis,True,True,False,False
+VIP,DPP4,ligand_receptor,True,False,False,True,False,False,2,,Secreted/Protein_LR,,True,True,False,False
+COL15A1,ITGB1,ligand_receptor,True,False,False,True,False,False,2,,Secreted/Protein_LR,Collagen_Integrin_Fibrosis,True,True,False,False
+COL16A1,ITGB1,ligand_receptor,True,False,False,True,False,False,2,,Secreted/Protein_LR,Collagen_Integrin_Fibrosis,True,True,False,False
+COL17A1,ITGB1,ligand_receptor,True,False,False,True,False,False,2,,Secreted/Protein_LR,Collagen_Integrin_Fibrosis,True,False,False,False
+COL9A2,ITGA9,ligand_receptor,True,True,False,False,False,False,2,COLLAGEN,ECM-Receptor,,True,True,False,False
+NAMPT,ITGB1,ligand_receptor,True,True,False,False,False,False,2,VISFATIN,Secreted Signaling,Collagen_Integrin_Fibrosis,True,True,True,False
+COL19A1,ITGB1,ligand_receptor,True,False,False,True,False,False,2,,Secreted/Protein_LR,Collagen_Integrin_Fibrosis,True,False,False,False
+COL9A1,ITGA9,ligand_receptor,True,True,False,False,False,False,2,COLLAGEN,ECM-Receptor,,True,False,False,False
+COL1A2,ITGA9,ligand_receptor,True,True,False,False,False,False,2,COLLAGEN,ECM-Receptor,Collagen_Integrin_Fibrosis,True,True,False,False
+COL20A1,ITGB1,ligand_receptor,True,False,False,True,False,False,2,,Secreted/Protein_LR,Collagen_Integrin_Fibrosis,True,False,False,False
+COL21A1,ITGB1,ligand_receptor,True,False,False,True,False,False,2,,Secreted/Protein_LR,Collagen_Integrin_Fibrosis,True,True,False,False
+COL22A1,ITGB1,ligand_receptor,True,False,False,True,False,False,2,,Secreted/Protein_LR,Collagen_Integrin_Fibrosis,True,False,False,False
+ADIPOQ,CLEC2D,ligand_receptor,True,False,False,True,False,False,2,,Secreted/Protein_LR,,True,False,False,False
+FREM1,ITGB1,ligand_receptor,True,True,False,False,False,False,2,NPNT,ECM-Receptor,Collagen_Integrin_Fibrosis,True,True,False,False
+COL9A3,ITGA9,ligand_receptor,True,True,False,False,False,False,2,COLLAGEN,ECM-Receptor,,True,True,False,False
+RETN,CAP1,ligand_receptor,True,True,False,False,False,False,2,RESISTIN,Secreted Signaling,,True,False,False,False
+ANGPTL4,SDC3,ligand_receptor,True,True,False,False,False,False,2,ANGPTL,Secreted Signaling,,True,True,True,False
+THBS4,ITGB1,ligand_receptor,True,True,False,False,False,False,2,THBS,ECM-Receptor,Collagen_Integrin_Fibrosis,True,True,True,False
+THBS3,ITGB1,ligand_receptor,True,True,False,False,False,False,2,THBS,ECM-Receptor,Collagen_Integrin_Fibrosis,True,True,False,False
+ANGPTL1,ITGB1,ligand_receptor,True,True,False,False,False,False,2,ANGPTL,Secreted Signaling,Collagen_Integrin_Fibrosis,True,True,True,False
+ANGPT2,ITGB1,ligand_receptor,True,True,False,False,False,False,2,ANGPT,Secreted Signaling,Collagen_Integrin_Fibrosis,True,True,False,False
+BMP10,ACVR1,ligand_receptor,False,False,False,False,True,True,2,,Secreted/Protein_LR,,True,False,False,False
+TNN,ITGA9,ligand_receptor,True,True,False,False,False,False,2,TENASCIN,ECM-Receptor,,True,False,False,False
+TNN,ITGB1,ligand_receptor,True,True,False,False,False,False,2,TENASCIN,ECM-Receptor,Collagen_Integrin_Fibrosis,True,False,False,False
+TGFB3,ACVR1B,ligand_receptor,True,True,False,False,False,False,2,TGFb,Secreted Signaling,Steroidogenesis_Follicular_Axis,True,True,False,False
+TNR,ITGA9,ligand_receptor,True,True,False,False,False,False,2,TENASCIN,ECM-Receptor,,True,False,False,False
+TGFB2,ACVR1B,ligand_receptor,True,True,False,False,False,False,2,TGFb,Secreted Signaling,EndMT_Vascular_Remodeling;Steroidogenesis_Follicular_Axis,True,True,False,False
+TNR,ITGB1,ligand_receptor,True,True,False,False,False,False,2,TENASCIN,ECM-Receptor,Collagen_Integrin_Fibrosis,True,False,False,False
+TNXB,ITGA9,ligand_receptor,True,True,False,False,False,False,2,TENASCIN,ECM-Receptor,,True,True,False,False
+TGFB1,ACVR1B,ligand_receptor,True,True,False,False,False,False,2,TGFb,Secreted Signaling,Cellular_Senescence_SASP;EndMT_Vascular_Remodeling;Steroidogenesis_Follicular_Axis,True,True,False,False
+TNXB,ITGB1,ligand_receptor,True,True,False,False,False,False,2,TENASCIN,ECM-Receptor,Collagen_Integrin_Fibrosis,True,True,False,False
+BMP3,ACVR1B,ligand_receptor,True,False,False,True,False,False,2,,Secreted/Protein_LR,Steroidogenesis_Follicular_Axis,True,True,False,False
+BMP4,ACVR1,ligand_receptor,False,False,False,False,True,True,2,,Secreted/Protein_LR,,True,True,False,False
+C1QA,CSPG4,ligand_receptor,False,False,True,False,True,False,2,,Secreted/Protein_LR,TNF_NFkB_Inflammaging,True,True,True,False
+FRAS1,ITGB1,ligand_receptor,True,True,False,False,False,False,2,NPNT,ECM-Receptor,Collagen_Integrin_Fibrosis,True,False,False,False
+COL26A1,ITGB1,ligand_receptor,True,False,False,True,False,False,2,,Secreted/Protein_LR,Collagen_Integrin_Fibrosis,True,True,False,False
+FREM2,ITGB1,ligand_receptor,True,True,False,False,False,False,2,NPNT,ECM-Receptor,Collagen_Integrin_Fibrosis,True,True,False,False
+COL24A1,ITGB1,ligand_receptor,True,False,False,True,False,False,2,,Secreted/Protein_LR,Collagen_Integrin_Fibrosis,True,True,True,False
+ANGPTL4,ITGB1,ligand_receptor,True,True,False,False,False,False,2,ANGPTL,Secreted Signaling,Collagen_Integrin_Fibrosis,True,True,True,False
+COL4A4,ITGA9,ligand_receptor,True,True,False,False,False,False,2,COLLAGEN,ECM-Receptor,,True,True,False,False
+LAMA3,ITGA9,ligand_receptor,True,True,False,False,False,False,2,LAMININ,ECM-Receptor,,True,True,False,False
+COL5A2,ITGB1,ligand_receptor,True,False,False,True,False,False,2,,Secreted/Protein_LR,Collagen_Integrin_Fibrosis,True,True,False,False
+LAMA5,ITGB1,ligand_receptor,True,True,False,False,False,False,2,LAMININ,ECM-Receptor,Collagen_Integrin_Fibrosis,True,True,True,False
+COL6A6,ITGA9,ligand_receptor,True,True,False,False,False,False,2,COLLAGEN,ECM-Receptor,,True,True,False,False
+LAMA5,ITGA9,ligand_receptor,True,True,False,False,False,False,2,LAMININ,ECM-Receptor,,True,True,False,False
+LAMA4,ITGB1,ligand_receptor,True,True,False,False,False,False,2,LAMININ,ECM-Receptor,Collagen_Integrin_Fibrosis,True,True,False,False
+LAMA4,ITGA9,ligand_receptor,True,True,False,False,False,False,2,LAMININ,ECM-Receptor,Collagen_Integrin_Fibrosis,True,True,False,False
+COL5A1,ITGB1,ligand_receptor,True,False,False,True,False,False,2,,Secreted/Protein_LR,Collagen_Integrin_Fibrosis,True,True,False,False
+INHBC,ACVR1,ligand_receptor,True,False,False,False,True,False,2,,Secreted/Protein_LR,,True,False,False,False
+COL27A1,ITGB1,ligand_receptor,True,False,False,True,False,False,2,,Secreted/Protein_LR,Collagen_Integrin_Fibrosis,True,True,False,False
+LAMB1,ITGA9,ligand_receptor,True,True,False,False,False,False,2,LAMININ,ECM-Receptor,Collagen_Integrin_Fibrosis,True,True,False,False
+LAMA2,ITGA9,ligand_receptor,True,True,False,False,False,False,2,LAMININ,ECM-Receptor,Collagen_Integrin_Fibrosis,True,True,False,False
+COL7A1,ITGB1,ligand_receptor,True,False,False,True,False,False,2,,Secreted/Protein_LR,Collagen_Integrin_Fibrosis,True,True,False,False
+DSPP,ITGB1,ligand_receptor,True,True,False,False,False,False,2,DSPP,ECM-Receptor,Collagen_Integrin_Fibrosis,True,False,False,False
+COL4A5,ITGA9,ligand_receptor,True,True,False,False,False,False,2,COLLAGEN,ECM-Receptor,,True,True,False,False
+COL4A6,ITGA9,ligand_receptor,True,True,False,False,False,False,2,COLLAGEN,ECM-Receptor,,True,True,False,False
+ITGA9,VCAM1,ligand_receptor,False,True,False,False,True,False,2,VCAM,Cell-Cell Contact,TNF_NFkB_Inflammaging,True,True,False,False
+FAM3C,CLEC2D,ligand_receptor,True,False,False,True,False,False,2,,Secreted/Protein_LR,,True,True,False,False
+KLRB1,CLEC2D,ligand_receptor,False,False,True,False,True,False,2,,Secreted/Protein_LR,,True,True,False,False
+ITGB1,VCAM1,ligand_receptor,False,True,False,False,True,False,2,VCAM,Cell-Cell Contact,Collagen_Integrin_Fibrosis;TNF_NFkB_Inflammaging,True,True,True,False
+COL5A3,ITGB1,ligand_receptor,True,False,False,True,False,False,2,,Secreted/Protein_LR,Collagen_Integrin_Fibrosis,True,True,False,False
+COL4A3,ITGA9,ligand_receptor,True,True,False,False,False,False,2,COLLAGEN,ECM-Receptor,,True,True,False,False
+DHH,SMO,ligand_receptor,True,True,False,False,False,False,2,HH,Secreted Signaling,,True,False,False,False
+INHA,ACVR1,ligand_receptor,True,False,False,False,True,False,2,,Secreted/Protein_LR,Steroidogenesis_Follicular_Axis,True,True,False,False
+COL28A1,ITGB1,ligand_receptor,True,False,False,True,False,False,2,,Secreted/Protein_LR,Collagen_Integrin_Fibrosis,True,True,False,False
+INHA,ACVR1B,ligand_receptor,False,False,False,False,True,True,2,,Secreted/Protein_LR,Steroidogenesis_Follicular_Axis,True,True,False,False
+COL8A2,ITGB1,ligand_receptor,True,False,False,True,False,False,2,,Secreted/Protein_LR,Collagen_Integrin_Fibrosis,True,True,False,False
+COL6A5,ITGA9,ligand_receptor,True,True,False,False,False,False,2,COLLAGEN,ECM-Receptor,,True,False,False,False
+COL6A2,ITGA9,ligand_receptor,True,True,False,False,False,False,2,COLLAGEN,ECM-Receptor,Collagen_Integrin_Fibrosis,True,True,False,False
+COL3A1,ITGB1,ligand_receptor,True,False,False,True,False,False,2,,Secreted/Protein_LR,Collagen_Integrin_Fibrosis,True,True,False,False
+LAMB2,ITGA9,ligand_receptor,True,True,False,False,False,False,2,LAMININ,ECM-Receptor,,True,True,False,False
+COL4A1,ITGA9,ligand_receptor,True,True,False,False,False,False,2,COLLAGEN,ECM-Receptor,Collagen_Integrin_Fibrosis,True,True,False,False
+COL6A1,ITGA9,ligand_receptor,True,True,False,False,False,False,2,COLLAGEN,ECM-Receptor,Collagen_Integrin_Fibrosis,True,True,False,False
+COL4A2,ITGA9,ligand_receptor,True,True,False,False,False,False,2,COLLAGEN,ECM-Receptor,Collagen_Integrin_Fibrosis,True,True,False,False
+LAMC2,ITGA9,ligand_receptor,True,True,False,False,False,False,2,LAMININ,ECM-Receptor,,True,True,False,False
+COL8A1,ITGB1,ligand_receptor,True,False,False,True,False,False,2,,Secreted/Protein_LR,Collagen_Integrin_Fibrosis,True,True,True,True
+LAMC1,ITGA9,ligand_receptor,True,True,False,False,False,False,2,LAMININ,ECM-Receptor,Collagen_Integrin_Fibrosis,True,True,False,False
+LAMB3,ITGB1,ligand_receptor,True,True,False,False,False,False,2,LAMININ,ECM-Receptor,Collagen_Integrin_Fibrosis,True,True,False,False
+LAMB3,ITGA9,ligand_receptor,True,True,False,False,False,False,2,LAMININ,ECM-Receptor,,True,True,False,False
+LAMB2,ITGB1,ligand_receptor,True,True,False,False,False,False,2,LAMININ,ECM-Receptor,Collagen_Integrin_Fibrosis,True,True,False,False
+VWF,ITGB1,ligand_receptor,True,False,False,False,False,False,1,,Secreted/Protein_LR,Collagen_Integrin_Fibrosis;EndMT_Vascular_Remodeling,True,True,True,True
+CSF2,ITGB1,ligand_receptor,True,False,False,False,False,False,1,,Secreted/Protein_LR,Collagen_Integrin_Fibrosis,True,False,False,False
+AMH,GREM2,ligand_receptor,True,False,False,False,False,False,1,,Secreted/Protein_LR,Steroidogenesis_Follicular_Axis,True,True,True,False
+VWF,ITGA9,ligand_receptor,True,False,False,False,False,False,1,,Secreted/Protein_LR,EndMT_Vascular_Remodeling,True,True,False,False
+VIP,PTH1R,ligand_receptor,True,False,False,False,False,False,1,,Secreted/Protein_LR,,True,True,False,False
+CXCL8,SDC3,ligand_receptor,True,False,False,False,False,False,1,,Secreted/Protein_LR,TNF_NFkB_Inflammaging,True,True,True,False
+VIP,ADRB2,ligand_receptor,True,False,False,False,False,False,1,,Secreted/Protein_LR,,True,True,False,False
+VIP,RAMP1,ligand_receptor,True,False,False,False,False,False,1,,Secreted/Protein_LR,,True,True,False,False
+TLN1,ITGB5,ligand_receptor,True,False,False,False,False,False,1,,Secreted/Protein_LR,Collagen_Integrin_Fibrosis,True,True,False,False
+VIP,RAMP2,ligand_receptor,True,False,False,False,False,False,1,,Secreted/Protein_LR,,True,True,False,False
+VIP,RAMP3,ligand_receptor,True,False,False,False,False,False,1,,Secreted/Protein_LR,,True,True,False,False
+VIP,GPR84,ligand_receptor,True,False,False,False,False,False,1,,Secreted/Protein_LR,,True,False,False,False
+VIP,GPR20,ligand_receptor,True,False,False,False,False,False,1,,Secreted/Protein_LR,,True,True,False,False
+VIP,ADRB3,ligand_receptor,True,False,False,False,False,False,1,,Secreted/Protein_LR,,True,True,False,False
+VIP,ADRB1,ligand_receptor,True,False,False,False,False,False,1,,Secreted/Protein_LR,,True,False,False,False
+CTLA4,CD86,ligand_receptor,False,False,False,True,False,False,1,,Secreted/Protein_LR,,True,False,False,False
+VEGFD,ITGB1,ligand_receptor,True,False,False,False,False,False,1,,Secreted/Protein_LR,Collagen_Integrin_Fibrosis,True,True,True,False
+AGRN,ITGB1,ligand_receptor,True,False,False,False,False,False,1,,Secreted/Protein_LR,Collagen_Integrin_Fibrosis,True,True,False,False
+VEGFC,ITGB1,ligand_receptor,True,False,False,False,False,False,1,,Secreted/Protein_LR,Collagen_Integrin_Fibrosis,True,True,False,False
+VEGFC,ITGA9,ligand_receptor,True,False,False,False,False,False,1,,Secreted/Protein_LR,,True,True,False,False
+VIP,TSHR,ligand_receptor,True,False,False,False,False,False,1,,Secreted/Protein_LR,,True,False,False,False
+VEGFA,ITGB1,ligand_receptor,True,False,False,False,False,False,1,,Secreted/Protein_LR,Cellular_Senescence_SASP;Collagen_Integrin_Fibrosis,True,True,False,False
+VEGFA,ITGA9,ligand_receptor,True,False,False,False,False,False,1,,Secreted/Protein_LR,Cellular_Senescence_SASP,True,True,False,False
+VIP,NPR3,ligand_receptor,True,False,False,False,False,False,1,,Secreted/Protein_LR,,True,True,False,False
+IL21,IL4R,ligand_receptor,True,False,False,False,False,False,1,,Secreted/Protein_LR,,True,False,False,False
+TLN1,ITGB3,ligand_receptor,True,False,False,False,False,False,1,,Secreted/Protein_LR,Collagen_Integrin_Fibrosis,True,True,False,False
+LEFTY1,ACVR1B,ligand_receptor,True,False,False,False,False,False,1,,Secreted/Protein_LR,Steroidogenesis_Follicular_Axis,True,True,False,False
+PCDHGB7,PCDHGB7,ligand_receptor,False,True,False,False,False,False,1,PCDH,Cell-Cell Contact,,True,True,False,False
+NRG1,GPC1,ligand_receptor,True,False,False,False,False,False,1,,Secreted/Protein_LR,,True,False,False,False
+NID1,ITGB1,ligand_receptor,True,False,False,False,False,False,1,,Secreted/Protein_LR,Collagen_Integrin_Fibrosis,True,True,False,False
+NGF,BEX3,ligand_receptor,True,False,False,False,False,False,1,,Secreted/Protein_LR,,True,True,False,False
+MIA,ITGB1,ligand_receptor,True,False,False,False,False,False,1,,Secreted/Protein_LR,Collagen_Integrin_Fibrosis,True,True,False,False
+LUM,ITGB1,ligand_receptor,True,False,False,False,False,False,1,,Secreted/Protein_LR,Collagen_Integrin_Fibrosis,True,True,False,True
+LGALS9,BCR,ligand_receptor,False,True,False,False,False,False,1,GALECTIN,Secreted Signaling,,True,True,False,False
+LEFTY2,ACVR1B,ligand_receptor,True,False,False,False,False,False,1,,Secreted/Protein_LR,Steroidogenesis_Follicular_Axis,True,True,False,False
+GDF7,ACVR1B,ligand_receptor,False,False,False,False,False,True,1,,Secreted/Protein_LR,Steroidogenesis_Follicular_Axis,True,True,False,False
+CSF2,ITGA9,ligand_receptor,True,False,False,False,False,False,1,,Secreted/Protein_LR,,True,False,False,False
+LAMA1,GPC1,ligand_receptor,True,False,False,False,False,False,1,,Secreted/Protein_LR,,True,True,False,False
+L1CAM,ITGB1,ligand_receptor,True,False,False,False,False,False,1,,Secreted/Protein_LR,Collagen_Integrin_Fibrosis,True,True,False,True
+JAM3,ITGB1,ligand_receptor,True,False,False,False,False,False,1,,Secreted/Protein_LR,Collagen_Integrin_Fibrosis,True,True,False,False
+ITGB1,ADGRE5,ligand_receptor,False,True,False,False,False,False,1,ADGRE,Cell-Cell Contact,Collagen_Integrin_Fibrosis,True,True,False,False
+ITGB1,ADGRE2,ligand_receptor,False,True,False,False,False,False,1,ADGRE,Cell-Cell Contact,Collagen_Integrin_Fibrosis,True,False,False,False
+INHBE,ACVR1,ligand_receptor,False,False,False,False,True,False,1,,Secreted/Protein_LR,,True,False,False,False
+HGF,ITGB1,ligand_receptor,True,False,False,False,False,False,1,,Secreted/Protein_LR,Collagen_Integrin_Fibrosis,True,True,False,False
+IGSF1,ACVR1B,ligand_receptor,True,False,False,False,False,False,1,,Secreted/Protein_LR,Steroidogenesis_Follicular_Axis,True,True,False,False
+PCDHGC3,PCDHGC3,ligand_receptor,False,True,False,False,False,False,1,PCDH,Cell-Cell Contact,,True,True,False,False
+PIP,NPTN,ligand_receptor,True,False,False,False,False,False,1,,Secreted/Protein_LR,,True,True,False,False
+PLAU,ITGB1,ligand_receptor,True,False,False,False,False,False,1,,Secreted/Protein_LR,Collagen_Integrin_Fibrosis,True,True,True,False
+PSPN,SDC3,ligand_receptor,True,False,False,False,False,False,1,,Secreted/Protein_LR,,True,True,False,False
+BDNF,BEX3,ligand_receptor,True,False,False,False,False,False,1,,Secreted/Protein_LR,,True,True,False,False
+TGM2,ITGA9,ligand_receptor,True,False,False,False,False,False,1,,Secreted/Protein_LR,,True,True,False,False
+TGFB3,ITGB1,ligand_receptor,True,False,False,False,False,False,1,,Secreted/Protein_LR,Collagen_Integrin_Fibrosis,True,True,False,False
+BMP15,ACVR1,ligand_receptor,False,False,False,False,True,False,1,,Secreted/Protein_LR,Steroidogenesis_Follicular_Axis,True,True,False,False
+CSF1,SLC7A1,ligand_receptor,False,False,False,True,False,False,1,,Secreted/Protein_LR,TNF_NFkB_Inflammaging,True,True,False,False
+TGFB1,ITGB1,ligand_receptor,True,False,False,False,False,False,1,,Secreted/Protein_LR,Cellular_Senescence_SASP;Collagen_Integrin_Fibrosis;EndMT_Vascular_Remodeling,True,True,False,False
+BMP2,GPC1,ligand_receptor,True,False,False,False,False,False,1,,Secreted/Protein_LR,,True,True,False,False
+TDGF1,GPC1,ligand_receptor,True,False,False,False,False,False,1,,Secreted/Protein_LR,,True,True,False,False
+BMP3,ACVR1,ligand_receptor,False,False,False,False,True,False,1,,Secreted/Protein_LR,,True,True,False,False
+BMP7,ACVR1B,ligand_receptor,True,False,False,False,False,False,1,,Secreted/Protein_LR,Steroidogenesis_Follicular_Axis,True,False,False,False
+C1QA,CR1,ligand_receptor,True,False,False,False,False,False,1,,Secreted/Protein_LR,TNF_NFkB_Inflammaging,True,False,False,False
+SHH,GPC1,ligand_receptor,True,False,False,False,False,False,1,,Secreted/Protein_LR,,True,False,False,False
+SERPINC1,GPC1,ligand_receptor,True,False,False,False,False,False,1,,Secreted/Protein_LR,,True,False,False,False
+CCL4,SLC7A1,ligand_receptor,False,False,False,True,False,False,1,,Secreted/Protein_LR,,True,True,False,False
+SEMA3D,PLXND1,ligand_receptor,True,False,False,False,False,False,1,,Secreted/Protein_LR,,True,True,False,False
+CDH12,ITGB1,ligand_receptor,False,True,False,False,False,False,1,CDH,Cell-Cell Contact,Collagen_Integrin_Fibrosis,True,False,False,False
+CFC1,ACVR1B,ligand_receptor,True,False,False,False,False,False,1,,Secreted/Protein_LR,Steroidogenesis_Follicular_Axis,True,False,False,False
+NCAN,SDC3,ligand_receptor,True,False,False,False,False,False,1,,Secreted/Protein_LR,,True,False,False,False

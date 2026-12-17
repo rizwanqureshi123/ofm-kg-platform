@@ -1,0 +1,7 @@
+ofm_panel,panel_genes,in_OFM_KG_signaling_any,pct_in_KG_signaling,in_Protein_LR,pct_Protein_LR,in_MetaLigand_NPL,pct_MetaLigand_NPL,in_Hormone_Cell_Atlas,pct_Hormone_Atlas,in_MenoMap_Programs,pct_MenoMap_Programs
+"GTEx_Adult_Ovary_Expressed (20,325)",20324,2259,11.1,1412,6.9,1314,6.5,200,1.0,170,0.8
+"NPJ_Aging_Replicated_Kinetic (2,056)",2056,288,14.0,207,10.1,165,8.0,26,1.3,44,2.1
+NPJ_Menopause_Step_Switch (241),241,43,17.8,32,13.3,23,9.5,6,2.5,10,4.1
+"Jin_Adult_snRNA_Benchmark (1,063)",1063,447,42.1,372,35.0,204,19.2,68,6.4,80,7.5
+Sanger_Xenium_Spatial_Panel (480),480,249,51.9,220,45.8,108,22.5,53,11.0,65,13.5
+Sanger_Xenium_GTEx_Shared (477),477,249,52.2,220,46.1,108,22.6,53,11.1,65,13.6

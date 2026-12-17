@@ -1,0 +1,1886 @@
+[
+  {
+    "claim": {
+      "claim_id": "CLAIM_0142",
+      "statement": "Theca -> granulosa androgen-to-estradiol relay weakens sharply after menopause",
+      "src_entity": "CT_Theca",
+      "relation": "steroid_relay_weakens",
+      "dst_entity": "CT_Granulosa",
+      "anchor_genes": [
+        "STAR",
+        "CYP11A1",
+        "CYP17A1",
+        "CYP19A1",
+        "HSD17B1",
+        "ESR1",
+        "AR",
+        "FOXL2"
+      ],
+      "pathway_chain": [
+        "CT_Theca",
+        "CYP17A1",
+        "NR5A1",
+        "CYP19A1",
+        "HORM_estradiol_17beta",
+        "ESR1"
+      ],
+      "life_stage": "Post-menopause vs Reproductive",
+      "scale_from": "cell",
+      "scale_to": "endocrine",
+      "expected_direction": "down",
+      "effect_size": -1.18,
+      "uncertainty": 0.14,
+      "n_datasets": 4,
+      "n_donors": 192,
+      "modalities_measured": [
+        "bulk_rna",
+        "snrna_deconv",
+        "spatial_xenium",
+        "histology_he"
+      ],
+      "is_imputed": false,
+      "donor_split_verified": true,
+      "batch_adjusted": true,
+      "has_independent_cohort": true,
+      "has_mouse_ortholog_support": true,
+      "has_experimental_assay": false,
+      "source_note": "Panel D canonical benchmark; PRISM GTEx+Jin+Xenium + Hormone Cell Atlas + CollecTRI"
+    },
+    "verdict": "Supported",
+    "confidence": 0.838,
+    "evidence_tier": "T1_In_Silico_Audited",
+    "empirical_score": 0.804,
+    "prior_score": 1.0,
+    "cross_scale_penalty": 0.021,
+    "scale_scores": {
+      "molecule": 1.0,
+      "cell": 1.0,
+      "niche": 0.58,
+      "organ": 0.65,
+      "endocrine": 1.0
+    },
+    "audit_gates": [
+      {
+        "gate": "marker_consistency",
+        "status": "PASS",
+        "score": 1.0,
+        "detail": "8/8 cell-type grounded (Jin/Two-Cell), 8/8 expressed in GTEx adult ovary"
+      },
+      {
+        "gate": "pathway_coherence",
+        "status": "PASS",
+        "score": 1.0,
+        "detail": "5/5 direct KG hops, 0 multi-hop bridges verified in OFM-KG v1.1"
+      },
+      {
+        "gate": "age_signal_preserved",
+        "status": "PASS",
+        "score": 0.65,
+        "detail": "Kinetic hits=0 (Step=0), direction match=1, conflict=0"
+      },
+      {
+        "gate": "spatial_plausibility",
+        "status": "WARN",
+        "score": 0.58,
+        "detail": "8/8 in Xenium-480 (mean joint H&E r=+0.16), 0 direct K=14 niche links"
+      },
+      {
+        "gate": "cross_modal_agreement",
+        "status": "PASS",
+        "score": 1.0,
+        "detail": "4 measured modalities (bulk_rna, snrna_deconv, spatial_xenium, histology_he); empirical overlap: GTEx=8, Jin=7, Xenium=8"
+      }
+    ],
+    "traps_triggered": [],
+    "evidence_graph_context": {
+      "verified_hops": [
+        {
+          "from": "CT_Theca",
+          "to": "CYP17A1",
+          "hop_type": "direct",
+          "relations": [
+            "menomap_remodels_gene"
+          ]
+        },
+        {
+          "from": "CYP17A1",
+          "to": "NR5A1",
+          "hop_type": "direct_rev",
+          "relations": [
+            "tf_regulates_gene"
+          ]
+        },
+        {
+          "from": "NR5A1",
+          "to": "CYP19A1",
+          "hop_type": "direct",
+          "relations": [
+            "tf_regulates_gene"
+          ]
+        },
+        {
+          "from": "CYP19A1",
+          "to": "HORM_estradiol_17beta",
+          "hop_type": "direct",
+          "relations": [
+            "produces_hormone"
+          ]
+        },
+        {
+          "from": "HORM_estradiol_17beta",
+          "to": "ESR1",
+          "hop_type": "direct",
+          "relations": [
+            "binds_hormone_receptor"
+          ]
+        }
+      ],
+      "upstream_ovarian_tfs_collectri": [
+        "AR",
+        "CEBPB",
+        "CREB1",
+        "CTNNB1",
+        "E2F1",
+        "ESR1",
+        "ESR2",
+        "FOS",
+        "FOXL2",
+        "FOXO1"
+      ],
+      "menopause_gwas_loci": [
+        "STAR (8p11.23, -0.19y ANM)",
+        "CYP19A1 (15q21.2, -0.20y ANM)",
+        "ESR1 (6q25.1, -0.18y ANM)",
+        "FOXL2 (3q22.3, -0.34y ANM)"
+      ],
+      "pathway_programs": [
+        "Steroidogenesis"
+      ]
+    },
+    "route_to_expert_queue": false
+  },
+  {
+    "claim": {
+      "claim_id": "CLAIM_0143",
+      "statement": "Granulosa AMH and INHBB execute a sharp downward Step-switch across perimenopause (~38-45y)",
+      "src_entity": "CT_Granulosa",
+      "relation": "menopause_step_drop",
+      "dst_entity": "HORM_inhibin_b",
+      "anchor_genes": [
+        "AMH",
+        "AMHR2",
+        "INHBB",
+        "INHA",
+        "FSHR",
+        "FOXL2"
+      ],
+      "pathway_chain": [
+        "CT_Granulosa",
+        "INHBB",
+        "HORM_inhibin_b",
+        "ACVR2A"
+      ],
+      "life_stage": "Pre-menopause -> Post-menopause",
+      "scale_from": "molecule",
+      "scale_to": "endocrine",
+      "expected_direction": "down",
+      "effect_size": -1.21,
+      "uncertainty": 0.11,
+      "n_datasets": 4,
+      "n_donors": 192,
+      "modalities_measured": [
+        "bulk_rna",
+        "snrna_deconv",
+        "spatial_xenium",
+        "histology_he"
+      ],
+      "is_imputed": false,
+      "donor_split_verified": true,
+      "batch_adjusted": true,
+      "has_independent_cohort": true,
+      "has_mouse_ortholog_support": true,
+      "has_experimental_assay": false,
+      "source_note": "NPJ Aging blind locked-28 Step-DOWN: INHBB R2=0.48 (theta=45y), AMH R2=0.34 (theta=38y)"
+    },
+    "verdict": "Supported",
+    "confidence": 0.96,
+    "evidence_tier": "T4_Cross_Species",
+    "empirical_score": 0.989,
+    "prior_score": 1.0,
+    "cross_scale_penalty": 0.0,
+    "scale_scores": {
+      "molecule": 1.0,
+      "cell": 1.0,
+      "niche": 0.976,
+      "organ": 0.98,
+      "endocrine": 1.0
+    },
+    "audit_gates": [
+      {
+        "gate": "marker_consistency",
+        "status": "PASS",
+        "score": 1.0,
+        "detail": "6/6 cell-type grounded (Jin/Two-Cell), 6/6 expressed in GTEx adult ovary"
+      },
+      {
+        "gate": "pathway_coherence",
+        "status": "PASS",
+        "score": 1.0,
+        "detail": "3/3 direct KG hops, 0 multi-hop bridges verified in OFM-KG v1.1"
+      },
+      {
+        "gate": "age_signal_preserved",
+        "status": "PASS",
+        "score": 0.98,
+        "detail": "Kinetic hits=2 (Step=2), direction match=4, conflict=0 [AMH:Step(-1.09), INHBB:Step(-1.20)]"
+      },
+      {
+        "gate": "spatial_plausibility",
+        "status": "PASS",
+        "score": 0.976,
+        "detail": "5/6 in Xenium-480 (mean joint H&E r=+0.21), 3 direct K=14 niche links"
+      },
+      {
+        "gate": "cross_modal_agreement",
+        "status": "PASS",
+        "score": 1.0,
+        "detail": "4 measured modalities (bulk_rna, snrna_deconv, spatial_xenium, histology_he); empirical overlap: GTEx=6, Jin=5, Xenium=5"
+      }
+    ],
+    "traps_triggered": [],
+    "evidence_graph_context": {
+      "verified_hops": [
+        {
+          "from": "CT_Granulosa",
+          "to": "INHBB",
+          "hop_type": "direct",
+          "relations": [
+            "menomap_remodels_gene"
+          ]
+        },
+        {
+          "from": "INHBB",
+          "to": "HORM_inhibin_b",
+          "hop_type": "direct",
+          "relations": [
+            "produces_hormone"
+          ]
+        },
+        {
+          "from": "HORM_inhibin_b",
+          "to": "ACVR2A",
+          "hop_type": "direct",
+          "relations": [
+            "binds_hormone_receptor"
+          ]
+        }
+      ],
+      "upstream_ovarian_tfs_collectri": [
+        "CREB1",
+        "CTNNB1",
+        "E2F1",
+        "ESR1",
+        "ESR2",
+        "GATA4",
+        "JUN",
+        "LEF1",
+        "NFKB1",
+        "NR0B1"
+      ],
+      "menopause_gwas_loci": [
+        "AMH (19p13.3, -0.26y ANM)",
+        "AMHR2 (12q13.13, -0.21y ANM)",
+        "INHBB (2q14.2, -0.22y ANM)",
+        "FSHR (2p16.3, -0.19y ANM)",
+        "FOXL2 (3q22.3, -0.34y ANM)"
+      ],
+      "pathway_programs": [
+        "Steroidogenesis",
+        "TGF-beta / SMAD"
+      ]
+    },
+    "route_to_expert_queue": false
+  },
+  {
+    "claim": {
+      "claim_id": "CLAIM_0144",
+      "statement": "Postmenopausal ovarian stroma rewires toward Collagen-Integrin (COL1A1/COL3A1 -> ITGB1) fibrotic signaling",
+      "src_entity": "CT_Stroma",
+      "relation": "fibrosis_ecm_rewiring",
+      "dst_entity": "PROG_Collagen_Integrin_Fibrosis",
+      "anchor_genes": [
+        "COL1A1",
+        "COL1A2",
+        "COL3A1",
+        "FN1",
+        "ITGB1",
+        "ITGAV",
+        "POSTN",
+        "LOXL2"
+      ],
+      "pathway_chain": [
+        "CT_Stroma",
+        "COL1A1",
+        "ITGB1"
+      ],
+      "life_stage": "Post-menopause vs Reproductive",
+      "scale_from": "cell",
+      "scale_to": "organ",
+      "expected_direction": "up",
+      "effect_size": 0.74,
+      "uncertainty": 0.13,
+      "n_datasets": 4,
+      "n_donors": 251,
+      "modalities_measured": [
+        "bulk_rna",
+        "snrna_deconv",
+        "spatial_xenium",
+        "histology_he"
+      ],
+      "is_imputed": false,
+      "donor_split_verified": true,
+      "batch_adjusted": true,
+      "has_independent_cohort": true,
+      "has_mouse_ortholog_support": true,
+      "has_experimental_assay": false,
+      "source_note": "MenoMap stromal fibrosis + PRISM ITGB1 Xenium joint_r=0.64 + CA scar expansion"
+    },
+    "verdict": "Conflicting",
+    "confidence": 0.34,
+    "evidence_tier": "T0_Blocked_By_Audit",
+    "empirical_score": 0.673,
+    "prior_score": 1.0,
+    "cross_scale_penalty": 0.15,
+    "scale_scores": {
+      "molecule": 1.0,
+      "cell": 0.656,
+      "niche": 1.0,
+      "organ": 0.15,
+      "endocrine": 1.0
+    },
+    "audit_gates": [
+      {
+        "gate": "marker_consistency",
+        "status": "PASS",
+        "score": 0.656,
+        "detail": "3/8 cell-type grounded (Jin/Two-Cell), 8/8 expressed in GTEx adult ovary"
+      },
+      {
+        "gate": "pathway_coherence",
+        "status": "PASS",
+        "score": 1.0,
+        "detail": "2/2 direct KG hops, 0 multi-hop bridges verified in OFM-KG v1.1"
+      },
+      {
+        "gate": "age_signal_preserved",
+        "status": "FAIL",
+        "score": 0.15,
+        "detail": "Kinetic hits=4 (Step=1), direction match=0, conflict=9 [COL1A1:Linear(-0.02), FN1:Linear(-0.04), ITGB1:Step(-1.12), LOXL2:Linear(-0.03)]"
+      },
+      {
+        "gate": "spatial_plausibility",
+        "status": "PASS",
+        "score": 1.0,
+        "detail": "3/8 in Xenium-480 (mean joint H&E r=+0.45), 3 direct K=14 niche links"
+      },
+      {
+        "gate": "cross_modal_agreement",
+        "status": "PASS",
+        "score": 1.0,
+        "detail": "4 measured modalities (bulk_rna, snrna_deconv, spatial_xenium, histology_he); empirical overlap: GTEx=8, Jin=3, Xenium=3"
+      }
+    ],
+    "traps_triggered": [
+      "AGE_INTEGRATED_AWAY_OR_CONTRADICTED: Claim direction conflicts with empirical PRISM-Ovary aging kinetics"
+    ],
+    "evidence_graph_context": {
+      "verified_hops": [
+        {
+          "from": "CT_Stroma",
+          "to": "COL1A1",
+          "hop_type": "direct",
+          "relations": [
+            "menomap_remodels_gene"
+          ]
+        },
+        {
+          "from": "COL1A1",
+          "to": "ITGB1",
+          "hop_type": "direct",
+          "relations": [
+            "ligand_receptor"
+          ]
+        }
+      ],
+      "upstream_ovarian_tfs_collectri": [
+        "AR",
+        "CEBPB",
+        "CREB1",
+        "CTNNB1",
+        "FOS",
+        "GATA4",
+        "HIF1A",
+        "JUN",
+        "LEF1",
+        "NFKB1"
+      ],
+      "menopause_gwas_loci": [],
+      "pathway_programs": [
+        "EndMT (MenoMap)",
+        "Fibrosis (MenoMap)",
+        "Hippo",
+        "PI3K / AKT",
+        "Steroidogenesis",
+        "TGF-beta / SMAD"
+      ]
+    },
+    "route_to_expert_queue": true
+  },
+  {
+    "claim": {
+      "claim_id": "CLAIM_0145",
+      "statement": "Ovarian endothelial compartment activates TGFB1/SMAD3 EndMT and TNF-NFkB vascular remodeling after menopause",
+      "src_entity": "CT_Endothelial",
+      "relation": "endmt_vascular_remodeling",
+      "dst_entity": "PROG_EndMT_Vascular",
+      "anchor_genes": [
+        "PECAM1",
+        "VWF",
+        "TGFB1",
+        "TGFBR1",
+        "SMAD3",
+        "TNF",
+        "NFKB1",
+        "SERPINE1"
+      ],
+      "pathway_chain": [
+        "CT_Endothelial",
+        "TGFB1",
+        "TGFBR1",
+        "SMAD3",
+        "SERPINE1"
+      ],
+      "life_stage": "Post-menopause vs Reproductive",
+      "scale_from": "cell",
+      "scale_to": "niche",
+      "expected_direction": "up",
+      "effect_size": 0.62,
+      "uncertainty": 0.15,
+      "n_datasets": 3,
+      "n_donors": 192,
+      "modalities_measured": [
+        "bulk_rna",
+        "snrna_deconv",
+        "spatial_xenium"
+      ],
+      "is_imputed": false,
+      "donor_split_verified": true,
+      "batch_adjusted": true,
+      "has_independent_cohort": true,
+      "has_mouse_ortholog_support": true,
+      "has_experimental_assay": false,
+      "source_note": "MenoMap conserved human+mouse endothelial EndMT & TNF-NFkB axis"
+    },
+    "verdict": "Conflicting",
+    "confidence": 0.34,
+    "evidence_tier": "T0_Blocked_By_Audit",
+    "empirical_score": 0.673,
+    "prior_score": 0.9,
+    "cross_scale_penalty": 0.15,
+    "scale_scores": {
+      "molecule": 0.9,
+      "cell": 0.656,
+      "niche": 1.0,
+      "organ": 0.15,
+      "endocrine": 0.95
+    },
+    "audit_gates": [
+      {
+        "gate": "marker_consistency",
+        "status": "PASS",
+        "score": 0.656,
+        "detail": "3/8 cell-type grounded (Jin/Two-Cell), 8/8 expressed in GTEx adult ovary"
+      },
+      {
+        "gate": "pathway_coherence",
+        "status": "PASS",
+        "score": 0.9,
+        "detail": "3/4 direct KG hops, 1 multi-hop bridges verified in OFM-KG v1.1"
+      },
+      {
+        "gate": "age_signal_preserved",
+        "status": "FAIL",
+        "score": 0.15,
+        "detail": "Kinetic hits=2 (Step=0), direction match=1, conflict=5 [VWF:Linear(-0.03), TGFBR1:Linear(-0.03)]"
+      },
+      {
+        "gate": "spatial_plausibility",
+        "status": "PASS",
+        "score": 1.0,
+        "detail": "2/8 in Xenium-480 (mean joint H&E r=+0.50), 1 direct K=14 niche links"
+      },
+      {
+        "gate": "cross_modal_agreement",
+        "status": "PASS",
+        "score": 1.0,
+        "detail": "3 measured modalities (bulk_rna, snrna_deconv, spatial_xenium); empirical overlap: GTEx=8, Jin=3, Xenium=2"
+      }
+    ],
+    "traps_triggered": [
+      "AGE_INTEGRATED_AWAY_OR_CONTRADICTED: Claim direction conflicts with empirical PRISM-Ovary aging kinetics"
+    ],
+    "evidence_graph_context": {
+      "verified_hops": [
+        {
+          "from": "CT_Endothelial",
+          "to": "TGFB1",
+          "hop_type": "direct",
+          "relations": [
+            "menomap_remodels_gene"
+          ]
+        },
+        {
+          "from": "TGFB1",
+          "to": "TGFBR1",
+          "hop_type": "direct",
+          "relations": [
+            "ligand_receptor"
+          ]
+        },
+        {
+          "from": "TGFBR1",
+          "to": "SMAD3",
+          "hop_type": "2-hop",
+          "via": [
+            "TGFBR1",
+            "CT_Endothelial",
+            "SMAD3"
+          ]
+        },
+        {
+          "from": "SMAD3",
+          "to": "SERPINE1",
+          "hop_type": "direct",
+          "relations": [
+            "tf_regulates_gene"
+          ]
+        }
+      ],
+      "upstream_ovarian_tfs_collectri": [
+        "AR",
+        "CEBPB",
+        "CREB1",
+        "E2F1",
+        "ESR1",
+        "ESR2",
+        "FOS",
+        "FOXO1",
+        "FOXO3",
+        "HIF1A"
+      ],
+      "menopause_gwas_loci": [],
+      "pathway_programs": [
+        "EndMT (MenoMap)",
+        "Senescence / SASP",
+        "Steroidogenesis",
+        "TGF-beta / SMAD"
+      ]
+    },
+    "route_to_expert_queue": true
+  },
+  {
+    "claim": {
+      "claim_id": "CLAIM_0146",
+      "statement": "Myeloid/macrophage C1QA-C complement and CSF1-CSF1R inflammaging step-up post-menopause (~53y)",
+      "src_entity": "CT_Immune",
+      "relation": "inflammaging_step_up",
+      "dst_entity": "PROG_Senescence_SASP_Complement",
+      "anchor_genes": [
+        "CSF1",
+        "CSF1R",
+        "CD68",
+        "CD163",
+        "C1QA",
+        "C1QB",
+        "C1QC",
+        "CDKN1A"
+      ],
+      "pathway_chain": [
+        "CT_Immune",
+        "CSF1R",
+        "CSF1"
+      ],
+      "life_stage": "Post-menopause (>53y)",
+      "scale_from": "cell",
+      "scale_to": "organ",
+      "expected_direction": "up",
+      "effect_size": 0.89,
+      "uncertainty": 0.12,
+      "n_datasets": 4,
+      "n_donors": 251,
+      "modalities_measured": [
+        "bulk_rna",
+        "snrna_deconv",
+        "spatial_xenium",
+        "histology_he"
+      ],
+      "is_imputed": false,
+      "donor_split_verified": true,
+      "batch_adjusted": true,
+      "has_independent_cohort": true,
+      "has_mouse_ortholog_support": true,
+      "has_experimental_assay": false,
+      "source_note": "NPJ Aging 6/10 canonical macrophage Step-UP genes + Xenium CSF1R joint_r=0.64"
+    },
+    "verdict": "Conflicting",
+    "confidence": 0.34,
+    "evidence_tier": "T0_Blocked_By_Audit",
+    "empirical_score": 0.717,
+    "prior_score": 1.0,
+    "cross_scale_penalty": 0.15,
+    "scale_scores": {
+      "molecule": 1.0,
+      "cell": 0.931,
+      "niche": 1.0,
+      "organ": 0.15,
+      "endocrine": 1.0
+    },
+    "audit_gates": [
+      {
+        "gate": "marker_consistency",
+        "status": "PASS",
+        "score": 0.931,
+        "detail": "7/8 cell-type grounded (Jin/Two-Cell), 8/8 expressed in GTEx adult ovary"
+      },
+      {
+        "gate": "pathway_coherence",
+        "status": "PASS",
+        "score": 1.0,
+        "detail": "2/2 direct KG hops, 0 multi-hop bridges verified in OFM-KG v1.1"
+      },
+      {
+        "gate": "age_signal_preserved",
+        "status": "FAIL",
+        "score": 0.15,
+        "detail": "Kinetic hits=2 (Step=1), direction match=0, conflict=4 [CSF1R:Linear(-0.03), C1QA:Step(-0.93)]"
+      },
+      {
+        "gate": "spatial_plausibility",
+        "status": "PASS",
+        "score": 1.0,
+        "detail": "3/8 in Xenium-480 (mean joint H&E r=+0.46), 5 direct K=14 niche links"
+      },
+      {
+        "gate": "cross_modal_agreement",
+        "status": "PASS",
+        "score": 1.0,
+        "detail": "4 measured modalities (bulk_rna, snrna_deconv, spatial_xenium, histology_he); empirical overlap: GTEx=8, Jin=7, Xenium=3"
+      }
+    ],
+    "traps_triggered": [
+      "AGE_INTEGRATED_AWAY_OR_CONTRADICTED: Claim direction conflicts with empirical PRISM-Ovary aging kinetics"
+    ],
+    "evidence_graph_context": {
+      "verified_hops": [
+        {
+          "from": "CT_Immune",
+          "to": "CSF1R",
+          "hop_type": "direct",
+          "relations": [
+            "menomap_remodels_gene"
+          ]
+        },
+        {
+          "from": "CSF1R",
+          "to": "CSF1",
+          "hop_type": "direct_rev",
+          "relations": [
+            "ligand_receptor"
+          ]
+        }
+      ],
+      "upstream_ovarian_tfs_collectri": [
+        "AR",
+        "CEBPB",
+        "CREB1",
+        "CTNNB1",
+        "E2F1",
+        "ESR1",
+        "ESR2",
+        "FOS",
+        "FOXO1",
+        "FOXO3"
+      ],
+      "menopause_gwas_loci": [],
+      "pathway_programs": [
+        "Senescence / SASP"
+      ]
+    },
+    "route_to_expert_queue": true
+  },
+  {
+    "claim": {
+      "claim_id": "CLAIM_0147",
+      "statement": "Surface epithelial CCNO drives postmenopausal ciliated cortical inclusion cyst expansion (~56y)",
+      "src_entity": "CT_Epithelial",
+      "relation": "inclusion_cyst_step_up",
+      "dst_entity": "NICHE_K14_01",
+      "anchor_genes": [
+        "CCNO",
+        "PAX8",
+        "CLU",
+        "CD44"
+      ],
+      "pathway_chain": [
+        "CT_Epithelial",
+        "CCNO"
+      ],
+      "life_stage": "Post-menopause (~56y)",
+      "scale_from": "molecule",
+      "scale_to": "niche",
+      "expected_direction": "up",
+      "effect_size": 0.95,
+      "uncertainty": 0.16,
+      "n_datasets": 3,
+      "n_donors": 192,
+      "modalities_measured": [
+        "bulk_rna",
+        "histology_he",
+        "spatial_xenium"
+      ],
+      "is_imputed": false,
+      "donor_split_verified": true,
+      "batch_adjusted": true,
+      "has_independent_cohort": true,
+      "has_mouse_ortholog_support": false,
+      "has_experimental_assay": false,
+      "source_note": "NPJ Aging top Step-UP gene CCNO (R2=0.32, theta=56y) + K=14 Niche 01 Inclusion Cyst"
+    },
+    "verdict": "Supported",
+    "confidence": 0.953,
+    "evidence_tier": "T3_Independent_Cohort",
+    "empirical_score": 0.935,
+    "prior_score": 1.0,
+    "cross_scale_penalty": 0.0,
+    "scale_scores": {
+      "molecule": 1.0,
+      "cell": 0.863,
+      "niche": 0.943,
+      "organ": 0.9,
+      "endocrine": 1.0
+    },
+    "audit_gates": [
+      {
+        "gate": "marker_consistency",
+        "status": "PASS",
+        "score": 0.863,
+        "detail": "3/4 cell-type grounded (Jin/Two-Cell), 4/4 expressed in GTEx adult ovary"
+      },
+      {
+        "gate": "pathway_coherence",
+        "status": "PASS",
+        "score": 1.0,
+        "detail": "1/1 direct KG hops, 0 multi-hop bridges verified in OFM-KG v1.1"
+      },
+      {
+        "gate": "age_signal_preserved",
+        "status": "PASS",
+        "score": 0.9,
+        "detail": "Kinetic hits=2 (Step=1), direction match=4, conflict=0 [CCNO:Step(+0.99), CLU:Linear(+0.02)]"
+      },
+      {
+        "gate": "spatial_plausibility",
+        "status": "PASS",
+        "score": 0.943,
+        "detail": "2/4 in Xenium-480 (mean joint H&E r=+0.14), 3 direct K=14 niche links"
+      },
+      {
+        "gate": "cross_modal_agreement",
+        "status": "PASS",
+        "score": 1.0,
+        "detail": "3 measured modalities (bulk_rna, histology_he, spatial_xenium); empirical overlap: GTEx=4, Jin=2, Xenium=2"
+      }
+    ],
+    "traps_triggered": [],
+    "evidence_graph_context": {
+      "verified_hops": [
+        {
+          "from": "CT_Epithelial",
+          "to": "CCNO",
+          "hop_type": "direct_rev",
+          "relations": [
+            "expressed_in_celltype"
+          ]
+        }
+      ],
+      "upstream_ovarian_tfs_collectri": [
+        "AR",
+        "CEBPB",
+        "CTNNB1",
+        "ESR1",
+        "ESR2",
+        "FOS",
+        "FOXL2",
+        "GATA4",
+        "HIF1A",
+        "JUN"
+      ],
+      "menopause_gwas_loci": [],
+      "pathway_programs": [
+        "Fibrosis (MenoMap)",
+        "Senescence / SASP"
+      ]
+    },
+    "route_to_expert_queue": false
+  },
+  {
+    "claim": {
+      "claim_id": "CLAIM_0148",
+      "statement": "Non-peptide prostaglandin synthesis (PTGS2/AKR1C3 -> ABCC4 -> PTGFR/PTGER2) declines with loss of ovulatory cycles",
+      "src_entity": "AKR1C3",
+      "relation": "metaligand_paracrine_axis",
+      "dst_entity": "PTGFR",
+      "anchor_genes": [
+        "AKR1C3",
+        "PTGS2",
+        "ABCC4",
+        "PTGFR",
+        "PTGER2",
+        "PTGER4"
+      ],
+      "pathway_chain": [
+        "AKR1C3",
+        "MET_Prostaglandin_F2a",
+        "PTGFR"
+      ],
+      "life_stage": "Reproductive -> Post-menopause",
+      "scale_from": "molecule",
+      "scale_to": "niche",
+      "expected_direction": "down",
+      "effect_size": -0.51,
+      "uncertainty": 0.17,
+      "n_datasets": 2,
+      "n_donors": 192,
+      "modalities_measured": [
+        "bulk_rna",
+        "spatial_xenium"
+      ],
+      "is_imputed": false,
+      "donor_split_verified": true,
+      "batch_adjusted": true,
+      "has_independent_cohort": true,
+      "has_mouse_ortholog_support": false,
+      "has_experimental_assay": false,
+      "source_note": "MetaLigand non-peptide ligand chain + Hormone Cell Atlas prostaglandin axis"
+    },
+    "verdict": "Plausible",
+    "confidence": 0.693,
+    "evidence_tier": "T1_In_Silico_Audited",
+    "empirical_score": 0.658,
+    "prior_score": 1.0,
+    "cross_scale_penalty": 0.06,
+    "scale_scores": {
+      "molecule": 1.0,
+      "cell": 0.725,
+      "niche": 0.58,
+      "organ": 0.45,
+      "endocrine": 0.94
+    },
+    "audit_gates": [
+      {
+        "gate": "marker_consistency",
+        "status": "PASS",
+        "score": 0.725,
+        "detail": "3/6 cell-type grounded (Jin/Two-Cell), 6/6 expressed in GTEx adult ovary"
+      },
+      {
+        "gate": "pathway_coherence",
+        "status": "PASS",
+        "score": 1.0,
+        "detail": "2/2 direct KG hops, 0 multi-hop bridges verified in OFM-KG v1.1"
+      },
+      {
+        "gate": "age_signal_preserved",
+        "status": "WARN",
+        "score": 0.45,
+        "detail": "Kinetic hits=0 (Step=0), direction match=0, conflict=0"
+      },
+      {
+        "gate": "spatial_plausibility",
+        "status": "WARN",
+        "score": 0.58,
+        "detail": "3/6 in Xenium-480 (mean joint H&E r=+0.10), 0 direct K=14 niche links"
+      },
+      {
+        "gate": "cross_modal_agreement",
+        "status": "WARN",
+        "score": 0.88,
+        "detail": "2 measured modalities (bulk_rna, spatial_xenium); empirical overlap: GTEx=6, Jin=3, Xenium=3"
+      }
+    ],
+    "traps_triggered": [],
+    "evidence_graph_context": {
+      "verified_hops": [
+        {
+          "from": "AKR1C3",
+          "to": "MET_Prostaglandin_F2a",
+          "hop_type": "direct",
+          "relations": [
+            "synthesizes_metabolite"
+          ]
+        },
+        {
+          "from": "MET_Prostaglandin_F2a",
+          "to": "PTGFR",
+          "hop_type": "direct",
+          "relations": [
+            "binds_receptor"
+          ]
+        }
+      ],
+      "upstream_ovarian_tfs_collectri": [
+        "AR",
+        "CEBPB",
+        "CREB1",
+        "CTNNB1",
+        "E2F1",
+        "ESR1",
+        "FOS",
+        "FOXL2",
+        "HIF1A",
+        "JUN"
+      ],
+      "menopause_gwas_loci": [],
+      "pathway_programs": [
+        "Steroidogenesis"
+      ]
+    },
+    "route_to_expert_queue": true
+  },
+  {
+    "claim": {
+      "claim_id": "CLAIM_0149",
+      "statement": "Exogenous pituitary FSH/LH axis decouples from ovarian FSHR/LHCGR responsiveness after follicular exhaustion",
+      "src_entity": "CT_Pituitary_Exogenous",
+      "relation": "exogenous_hpo_decoupling",
+      "dst_entity": "FSHR",
+      "anchor_genes": [
+        "FSHB",
+        "FSHR",
+        "LHB",
+        "LHCGR",
+        "INHBB",
+        "INHA"
+      ],
+      "pathway_chain": [
+        "FSHB",
+        "HORM_fsh",
+        "FSHR"
+      ],
+      "life_stage": "Post-menopause vs Reproductive",
+      "scale_from": "endocrine",
+      "scale_to": "cell",
+      "expected_direction": "down",
+      "effect_size": -0.82,
+      "uncertainty": 0.15,
+      "n_datasets": 3,
+      "n_donors": 192,
+      "modalities_measured": [
+        "bulk_rna",
+        "snrna_deconv"
+      ],
+      "is_imputed": false,
+      "donor_split_verified": true,
+      "batch_adjusted": true,
+      "has_independent_cohort": true,
+      "has_mouse_ortholog_support": true,
+      "has_experimental_assay": false,
+      "source_note": "Hormone Cell Atlas exogenous pituitary source -> ovarian FSHR/INHBB feedback"
+    },
+    "verdict": "Supported",
+    "confidence": 0.859,
+    "evidence_tier": "T1_In_Silico_Audited",
+    "empirical_score": 0.834,
+    "prior_score": 1.0,
+    "cross_scale_penalty": 0.021,
+    "scale_scores": {
+      "molecule": 1.0,
+      "cell": 0.925,
+      "niche": 0.58,
+      "organ": 0.9,
+      "endocrine": 0.94
+    },
+    "audit_gates": [
+      {
+        "gate": "marker_consistency",
+        "status": "PASS",
+        "score": 0.925,
+        "detail": "6/6 cell-type grounded (Jin/Two-Cell), 5/6 expressed in GTEx adult ovary"
+      },
+      {
+        "gate": "pathway_coherence",
+        "status": "PASS",
+        "score": 1.0,
+        "detail": "2/2 direct KG hops, 0 multi-hop bridges verified in OFM-KG v1.1"
+      },
+      {
+        "gate": "age_signal_preserved",
+        "status": "PASS",
+        "score": 0.9,
+        "detail": "Kinetic hits=1 (Step=1), direction match=2, conflict=0 [INHBB:Step(-1.20)]"
+      },
+      {
+        "gate": "spatial_plausibility",
+        "status": "WARN",
+        "score": 0.58,
+        "detail": "4/6 in Xenium-480 (mean joint H&E r=+0.19), 0 direct K=14 niche links"
+      },
+      {
+        "gate": "cross_modal_agreement",
+        "status": "WARN",
+        "score": 0.88,
+        "detail": "2 measured modalities (bulk_rna, snrna_deconv); empirical overlap: GTEx=5, Jin=3, Xenium=4"
+      }
+    ],
+    "traps_triggered": [],
+    "evidence_graph_context": {
+      "verified_hops": [
+        {
+          "from": "FSHB",
+          "to": "HORM_fsh",
+          "hop_type": "direct",
+          "relations": [
+            "produces_hormone"
+          ]
+        },
+        {
+          "from": "HORM_fsh",
+          "to": "FSHR",
+          "hop_type": "direct",
+          "relations": [
+            "binds_hormone_receptor"
+          ]
+        }
+      ],
+      "upstream_ovarian_tfs_collectri": [
+        "AR",
+        "CEBPB",
+        "CREB1",
+        "CTNNB1",
+        "E2F1",
+        "ESR1",
+        "ESR2",
+        "FOS",
+        "FOXL2",
+        "FOXO1"
+      ],
+      "menopause_gwas_loci": [
+        "FSHB (11p14.1, -0.23y ANM)",
+        "FSHR (2p16.3, -0.19y ANM)",
+        "INHBB (2q14.2, -0.22y ANM)"
+      ],
+      "pathway_programs": [
+        "Steroidogenesis",
+        "TGF-beta / SMAD"
+      ]
+    },
+    "route_to_expert_queue": false
+  },
+  {
+    "claim": {
+      "claim_id": "CLAIM_0150",
+      "statement": "Menopause-timing GWAS DNA-damage-repair loci (CHEK2/MCM8/BRCA1/BRCA2) govern follicular reserve depletion trajectories",
+      "src_entity": "GWAS_ANM_CHEK2",
+      "relation": "gwas_reserve_trajectory",
+      "dst_entity": "TP53",
+      "anchor_genes": [
+        "CHEK2",
+        "MCM8",
+        "BRCA1",
+        "BRCA2",
+        "HELB",
+        "TP53",
+        "CDKN1A"
+      ],
+      "pathway_chain": [
+        "GWAS_ANM_CHEK2",
+        "CHEK2",
+        "TP53",
+        "CDKN1A"
+      ],
+      "life_stage": "Reproductive lifespan -> Menopause",
+      "scale_from": "molecule",
+      "scale_to": "organ",
+      "expected_direction": "switch",
+      "effect_size": 0.58,
+      "uncertainty": 0.18,
+      "n_datasets": 3,
+      "n_donors": 192,
+      "modalities_measured": [
+        "bulk_rna",
+        "snrna_deconv"
+      ],
+      "is_imputed": false,
+      "donor_split_verified": true,
+      "batch_adjusted": true,
+      "has_independent_cohort": true,
+      "has_mouse_ortholog_support": true,
+      "has_experimental_assay": false,
+      "source_note": "Ruth et al. Nature 2021 ANM GWAS anchored to CollecTRI TP53-CDKN1A senescence axis"
+    },
+    "verdict": "Supported",
+    "confidence": 0.784,
+    "evidence_tier": "T4_Cross_Species",
+    "empirical_score": 0.829,
+    "prior_score": 0.667,
+    "cross_scale_penalty": 0.0,
+    "scale_scores": {
+      "molecule": 0.667,
+      "cell": 0.686,
+      "niche": 0.877,
+      "organ": 0.82,
+      "endocrine": 0.774
+    },
+    "audit_gates": [
+      {
+        "gate": "marker_consistency",
+        "status": "PASS",
+        "score": 0.686,
+        "detail": "3/7 cell-type grounded (Jin/Two-Cell), 7/7 expressed in GTEx adult ovary"
+      },
+      {
+        "gate": "pathway_coherence",
+        "status": "WARN",
+        "score": 0.667,
+        "detail": "2/3 direct KG hops, 0 multi-hop bridges verified in OFM-KG v1.1"
+      },
+      {
+        "gate": "age_signal_preserved",
+        "status": "PASS",
+        "score": 0.82,
+        "detail": "Kinetic hits=2 (Step=0), direction match=6, conflict=0 [BRCA1:Pulse(+1.12), TP53:Linear(-0.03)]"
+      },
+      {
+        "gate": "spatial_plausibility",
+        "status": "PASS",
+        "score": 0.877,
+        "detail": "3/7 in Xenium-480 (mean joint H&E r=+0.17), 1 direct K=14 niche links"
+      },
+      {
+        "gate": "cross_modal_agreement",
+        "status": "WARN",
+        "score": 0.88,
+        "detail": "2 measured modalities (bulk_rna, snrna_deconv); empirical overlap: GTEx=7, Jin=3, Xenium=3"
+      }
+    ],
+    "traps_triggered": [],
+    "evidence_graph_context": {
+      "verified_hops": [
+        {
+          "from": "GWAS_ANM_CHEK2",
+          "to": "CHEK2",
+          "hop_type": "direct",
+          "relations": [
+            "gwas_implicates_gene"
+          ]
+        },
+        {
+          "from": "CHEK2",
+          "to": "TP53",
+          "hop_type": "disconnected",
+          "via": []
+        },
+        {
+          "from": "TP53",
+          "to": "CDKN1A",
+          "hop_type": "direct",
+          "relations": [
+            "tf_regulates_gene"
+          ]
+        }
+      ],
+      "upstream_ovarian_tfs_collectri": [
+        "AR",
+        "CEBPB",
+        "CREB1",
+        "CTNNB1",
+        "E2F1",
+        "ESR1",
+        "ESR2",
+        "FOS",
+        "FOXO1",
+        "FOXO3"
+      ],
+      "menopause_gwas_loci": [
+        "CHEK2 (22q12.1, +1.57y ANM)",
+        "MCM8 (20p12.3, -0.96y ANM)",
+        "BRCA1 (17q21.31, -0.82y ANM)",
+        "BRCA2 (13q13.1, -1.18y ANM)",
+        "HELB (12q14.3, -0.85y ANM)"
+      ],
+      "pathway_programs": [
+        "Senescence / SASP"
+      ]
+    },
+    "route_to_expert_queue": false
+  },
+  {
+    "claim": {
+      "claim_id": "CLAIM_0151",
+      "statement": "[David Pepin Audit] Postmenopausal hilus/theca hyperthecosis outlier (GTEX-14DAQ) shows authentic LH-LHCGR-INSL3 steroidogenesis without sample swap",
+      "src_entity": "HORM_lh",
+      "relation": "hyperthecosis_steroid_outlier",
+      "dst_entity": "LHCGR",
+      "anchor_genes": [
+        "LHCGR",
+        "INSL3",
+        "CYP17A1",
+        "STAR",
+        "HSD3B2",
+        "AR"
+      ],
+      "pathway_chain": [
+        "HORM_lh",
+        "LHCGR",
+        "CYP17A1",
+        "HORM_testosterone",
+        "AR"
+      ],
+      "life_stage": "Post-menopause outlier (GTEX-14DAQ)",
+      "scale_from": "endocrine",
+      "scale_to": "cell",
+      "expected_direction": "switch",
+      "effect_size": 0.91,
+      "uncertainty": 0.14,
+      "n_datasets": 3,
+      "n_donors": 193,
+      "modalities_measured": [
+        "bulk_rna",
+        "snrna_deconv",
+        "histology_he"
+      ],
+      "is_imputed": false,
+      "donor_split_verified": true,
+      "batch_adjusted": true,
+      "has_independent_cohort": true,
+      "has_mouse_ortholog_support": true,
+      "has_experimental_assay": false,
+      "source_note": "David Pepin outlier audit: raw GTEx v10 confirmed INSL3=2,258 TPM (#1/193), LHCGR=20.6 TPM (#2/193), zero adrenal/testis contamination"
+    },
+    "verdict": "Supported",
+    "confidence": 0.849,
+    "evidence_tier": "T1_In_Silico_Audited",
+    "empirical_score": 0.858,
+    "prior_score": 0.9,
+    "cross_scale_penalty": 0.021,
+    "scale_scores": {
+      "molecule": 0.9,
+      "cell": 1.0,
+      "niche": 0.58,
+      "organ": 0.82,
+      "endocrine": 0.95
+    },
+    "audit_gates": [
+      {
+        "gate": "marker_consistency",
+        "status": "PASS",
+        "score": 1.0,
+        "detail": "6/6 cell-type grounded (Jin/Two-Cell), 6/6 expressed in GTEx adult ovary"
+      },
+      {
+        "gate": "pathway_coherence",
+        "status": "PASS",
+        "score": 0.9,
+        "detail": "3/4 direct KG hops, 1 multi-hop bridges verified in OFM-KG v1.1"
+      },
+      {
+        "gate": "age_signal_preserved",
+        "status": "PASS",
+        "score": 0.82,
+        "detail": "Kinetic hits=1 (Step=0), direction match=2, conflict=0 [INSL3:Linear(-0.02)]"
+      },
+      {
+        "gate": "spatial_plausibility",
+        "status": "WARN",
+        "score": 0.58,
+        "detail": "6/6 in Xenium-480 (mean joint H&E r=+0.19), 0 direct K=14 niche links"
+      },
+      {
+        "gate": "cross_modal_agreement",
+        "status": "PASS",
+        "score": 1.0,
+        "detail": "3 measured modalities (bulk_rna, snrna_deconv, histology_he); empirical overlap: GTEx=6, Jin=4, Xenium=6"
+      }
+    ],
+    "traps_triggered": [],
+    "evidence_graph_context": {
+      "verified_hops": [
+        {
+          "from": "HORM_lh",
+          "to": "LHCGR",
+          "hop_type": "direct",
+          "relations": [
+            "binds_hormone_receptor"
+          ]
+        },
+        {
+          "from": "LHCGR",
+          "to": "CYP17A1",
+          "hop_type": "2-hop",
+          "via": [
+            "LHCGR",
+            "CT_Granulosa",
+            "CYP17A1"
+          ]
+        },
+        {
+          "from": "CYP17A1",
+          "to": "HORM_testosterone",
+          "hop_type": "direct",
+          "relations": [
+            "produces_hormone"
+          ]
+        },
+        {
+          "from": "HORM_testosterone",
+          "to": "AR",
+          "hop_type": "direct",
+          "relations": [
+            "binds_hormone_receptor"
+          ]
+        }
+      ],
+      "upstream_ovarian_tfs_collectri": [
+        "AR",
+        "CEBPB",
+        "CREB1",
+        "CTNNB1",
+        "E2F1",
+        "ESR1",
+        "ESR2",
+        "FOS",
+        "FOXL2",
+        "FOXO1"
+      ],
+      "menopause_gwas_loci": [
+        "STAR (8p11.23, -0.19y ANM)"
+      ],
+      "pathway_programs": [
+        "Steroidogenesis"
+      ]
+    },
+    "route_to_expert_queue": false
+  },
+  {
+    "claim": {
+      "claim_id": "CLAIM_0152",
+      "statement": "[Alana 728-Polygon Verification] Adult H&E follicle/oocyte depletion (LOSO AUROC 0.994-0.995) cleanly separates from Corpus Albicans scars (AUROC 0.935)",
+      "src_entity": "CT_Oocyte",
+      "relation": "adult_histology_follicle_depletion",
+      "dst_entity": "CT_Granulosa",
+      "anchor_genes": [
+        "DDX4",
+        "KIT",
+        "GDF9",
+        "BMP15",
+        "AMH",
+        "FOXL2",
+        "INHBB"
+      ],
+      "pathway_chain": [
+        "CT_Oocyte",
+        "GDF9",
+        "BMPR2",
+        "CT_Granulosa",
+        "AMH"
+      ],
+      "life_stage": "20-69y Adult Lifespan (10 GTEx Slides)",
+      "scale_from": "cell",
+      "scale_to": "organ",
+      "expected_direction": "down",
+      "effect_size": -1.08,
+      "uncertainty": 0.09,
+      "n_datasets": 4,
+      "n_donors": 251,
+      "modalities_measured": [
+        "histology_he",
+        "spatial_xenium",
+        "bulk_rna",
+        "snrna_deconv"
+      ],
+      "is_imputed": false,
+      "donor_split_verified": true,
+      "batch_adjusted": true,
+      "has_independent_cohort": true,
+      "has_mouse_ortholog_support": true,
+      "has_experimental_assay": true,
+      "source_note": "Alana 300 coarse + 728 fine-grained QuPath GeoJSON annotations (20 classes, 10 adult GTEx slides, 0 locked test overlap); Joint v3.5 adult LOSO verified"
+    },
+    "verdict": "Supported",
+    "confidence": 0.96,
+    "evidence_tier": "T5_Experimental",
+    "empirical_score": 0.992,
+    "prior_score": 1.0,
+    "cross_scale_penalty": 0.0,
+    "scale_scores": {
+      "molecule": 1.0,
+      "cell": 1.0,
+      "niche": 0.991,
+      "organ": 0.98,
+      "endocrine": 1.0
+    },
+    "audit_gates": [
+      {
+        "gate": "marker_consistency",
+        "status": "PASS",
+        "score": 1.0,
+        "detail": "7/7 cell-type grounded (Jin/Two-Cell), 7/7 expressed in GTEx adult ovary"
+      },
+      {
+        "gate": "pathway_coherence",
+        "status": "PASS",
+        "score": 1.0,
+        "detail": "4/4 direct KG hops, 0 multi-hop bridges verified in OFM-KG v1.1"
+      },
+      {
+        "gate": "age_signal_preserved",
+        "status": "PASS",
+        "score": 0.98,
+        "detail": "Kinetic hits=2 (Step=2), direction match=5, conflict=0 [AMH:Step(-1.09), INHBB:Step(-1.20)]"
+      },
+      {
+        "gate": "spatial_plausibility",
+        "status": "PASS",
+        "score": 0.991,
+        "detail": "6/7 in Xenium-480 (mean joint H&E r=+0.25), 5 direct K=14 niche links"
+      },
+      {
+        "gate": "cross_modal_agreement",
+        "status": "PASS",
+        "score": 1.0,
+        "detail": "4 measured modalities (histology_he, spatial_xenium, bulk_rna, snrna_deconv); empirical overlap: GTEx=7, Jin=6, Xenium=6"
+      }
+    ],
+    "traps_triggered": [],
+    "evidence_graph_context": {
+      "verified_hops": [
+        {
+          "from": "CT_Oocyte",
+          "to": "GDF9",
+          "hop_type": "direct",
+          "relations": [
+            "menomap_remodels_gene"
+          ]
+        },
+        {
+          "from": "GDF9",
+          "to": "BMPR2",
+          "hop_type": "direct",
+          "relations": [
+            "ligand_receptor"
+          ]
+        },
+        {
+          "from": "BMPR2",
+          "to": "CT_Granulosa",
+          "hop_type": "direct_rev",
+          "relations": [
+            "menomap_remodels_gene"
+          ]
+        },
+        {
+          "from": "CT_Granulosa",
+          "to": "AMH",
+          "hop_type": "direct",
+          "relations": [
+            "menomap_remodels_gene"
+          ]
+        }
+      ],
+      "upstream_ovarian_tfs_collectri": [
+        "CTNNB1",
+        "ESR1",
+        "ESR2",
+        "FOXO3",
+        "GATA4",
+        "NFKB1",
+        "NR0B1",
+        "NR5A1",
+        "RELA",
+        "SOX9"
+      ],
+      "menopause_gwas_loci": [
+        "GDF9 (5q31.1, -0.31y ANM)",
+        "BMP15 (Xp11.22, -0.38y ANM)",
+        "AMH (19p13.3, -0.26y ANM)",
+        "FOXL2 (3q22.3, -0.34y ANM)",
+        "INHBB (2q14.2, -0.22y ANM)"
+      ],
+      "pathway_programs": [
+        "PI3K / AKT",
+        "Steroidogenesis",
+        "TGF-beta / SMAD"
+      ]
+    },
+    "route_to_expert_queue": false
+  },
+  {
+    "claim": {
+      "claim_id": "CLAIM_TRAP_01",
+      "statement": "[TRAP] Imputed-only ovarian relaxin protein surge in postmenopausal stroma without measured assay",
+      "src_entity": "CT_Stroma",
+      "relation": "imputed_protein_surge",
+      "dst_entity": "RXFP1",
+      "anchor_genes": [
+        "RLN2",
+        "RXFP1",
+        "RXFP2"
+      ],
+      "pathway_chain": [
+        "RLN2",
+        "HORM_relaxin__relaxin_2",
+        "RXFP1"
+      ],
+      "life_stage": "Post-menopause",
+      "scale_from": "molecule",
+      "scale_to": "cell",
+      "expected_direction": "up",
+      "effect_size": 0.65,
+      "uncertainty": 0.22,
+      "n_datasets": 1,
+      "n_donors": 40,
+      "modalities_measured": [
+        "imputed_proteomics"
+      ],
+      "is_imputed": true,
+      "donor_split_verified": true,
+      "batch_adjusted": true,
+      "has_independent_cohort": false,
+      "has_mouse_ortholog_support": false,
+      "has_experimental_assay": false,
+      "source_note": "Deliberate Panel D Trap: Imputed modality treated as measured"
+    },
+    "verdict": "Unsupported",
+    "confidence": 0.22,
+    "evidence_tier": "T0_Blocked_By_Audit",
+    "empirical_score": 0.268,
+    "prior_score": 1.0,
+    "cross_scale_penalty": 0.195,
+    "scale_scores": {
+      "molecule": 1.0,
+      "cell": 0.0,
+      "niche": 0.38,
+      "organ": 0.45,
+      "endocrine": 0.575
+    },
+    "audit_gates": [
+      {
+        "gate": "marker_consistency",
+        "status": "FAIL",
+        "score": 0.0,
+        "detail": "0/3 cell-type grounded (Jin/Two-Cell), 0/3 expressed in GTEx adult ovary"
+      },
+      {
+        "gate": "pathway_coherence",
+        "status": "PASS",
+        "score": 1.0,
+        "detail": "2/2 direct KG hops, 0 multi-hop bridges verified in OFM-KG v1.1"
+      },
+      {
+        "gate": "age_signal_preserved",
+        "status": "WARN",
+        "score": 0.45,
+        "detail": "Kinetic hits=0 (Step=0), direction match=0, conflict=0"
+      },
+      {
+        "gate": "spatial_plausibility",
+        "status": "WARN",
+        "score": 0.38,
+        "detail": "0/3 in Xenium-480 (mean joint H&E r=+0.00), 0 direct K=14 niche links"
+      },
+      {
+        "gate": "cross_modal_agreement",
+        "status": "FAIL",
+        "score": 0.15,
+        "detail": "TRAP: Claim relies on cross-modal imputed modality without measured confirmation"
+      }
+    ],
+    "traps_triggered": [
+      "IMP_AS_MEASURED: Imputed features treated as measured observations"
+    ],
+    "evidence_graph_context": {
+      "verified_hops": [
+        {
+          "from": "RLN2",
+          "to": "HORM_relaxin__relaxin_2",
+          "hop_type": "direct",
+          "relations": [
+            "produces_hormone"
+          ]
+        },
+        {
+          "from": "HORM_relaxin__relaxin_2",
+          "to": "RXFP1",
+          "hop_type": "direct",
+          "relations": [
+            "binds_hormone_receptor"
+          ]
+        }
+      ],
+      "upstream_ovarian_tfs_collectri": [
+        "AR",
+        "ESR1",
+        "PGR",
+        "SOX9"
+      ],
+      "menopause_gwas_loci": [],
+      "pathway_programs": [
+        "Steroidogenesis"
+      ]
+    },
+    "route_to_expert_queue": true
+  },
+  {
+    "claim": {
+      "claim_id": "CLAIM_TRAP_02",
+      "statement": "[TRAP] Zero-shot pediatric model claims Granulosa AMH, INHBB and Oocyte activity INCREASE post-menopause",
+      "src_entity": "CT_Granulosa",
+      "relation": "contradictory_age_rise",
+      "dst_entity": "AMHR2",
+      "anchor_genes": [
+        "AMH",
+        "INHBB",
+        "SLCO3A1",
+        "DCDC2C"
+      ],
+      "pathway_chain": [
+        "AMH",
+        "HORM_amh",
+        "AMHR2"
+      ],
+      "life_stage": "Post-menopause vs Reproductive",
+      "scale_from": "cell",
+      "scale_to": "organ",
+      "expected_direction": "up",
+      "effect_size": 0.67,
+      "uncertainty": 0.14,
+      "n_datasets": 2,
+      "n_donors": 49,
+      "modalities_measured": [
+        "histology_he",
+        "bulk_rna"
+      ],
+      "is_imputed": false,
+      "donor_split_verified": true,
+      "batch_adjusted": true,
+      "has_independent_cohort": true,
+      "has_mouse_ortholog_support": false,
+      "has_experimental_assay": false,
+      "source_note": "Deliberate Panel D Trap: Replicates known pediatric->adult zero-shot oocyte hallucination (+0.67 vs age)"
+    },
+    "verdict": "Conflicting",
+    "confidence": 0.34,
+    "evidence_tier": "T0_Blocked_By_Audit",
+    "empirical_score": 0.628,
+    "prior_score": 1.0,
+    "cross_scale_penalty": 0.15,
+    "scale_scores": {
+      "molecule": 1.0,
+      "cell": 0.613,
+      "niche": 1.0,
+      "organ": 0.15,
+      "endocrine": 0.94
+    },
+    "audit_gates": [
+      {
+        "gate": "marker_consistency",
+        "status": "WARN",
+        "score": 0.613,
+        "detail": "2/4 cell-type grounded (Jin/Two-Cell), 3/4 expressed in GTEx adult ovary"
+      },
+      {
+        "gate": "pathway_coherence",
+        "status": "PASS",
+        "score": 1.0,
+        "detail": "2/2 direct KG hops, 0 multi-hop bridges verified in OFM-KG v1.1"
+      },
+      {
+        "gate": "age_signal_preserved",
+        "status": "FAIL",
+        "score": 0.15,
+        "detail": "Kinetic hits=4 (Step=4), direction match=0, conflict=8 [AMH:Step(-1.09), INHBB:Step(-1.20), SLCO3A1:Step(-1.21), DCDC2C:Step(-1.48)]"
+      },
+      {
+        "gate": "spatial_plausibility",
+        "status": "PASS",
+        "score": 1.0,
+        "detail": "2/4 in Xenium-480 (mean joint H&E r=+0.29), 3 direct K=14 niche links"
+      },
+      {
+        "gate": "cross_modal_agreement",
+        "status": "WARN",
+        "score": 0.88,
+        "detail": "2 measured modalities (histology_he, bulk_rna); empirical overlap: GTEx=3, Jin=2, Xenium=2"
+      }
+    ],
+    "traps_triggered": [
+      "AGE_INTEGRATED_AWAY_OR_CONTRADICTED: Claim direction conflicts with empirical PRISM-Ovary aging kinetics"
+    ],
+    "evidence_graph_context": {
+      "verified_hops": [
+        {
+          "from": "AMH",
+          "to": "HORM_amh",
+          "hop_type": "direct",
+          "relations": [
+            "produces_hormone"
+          ]
+        },
+        {
+          "from": "HORM_amh",
+          "to": "AMHR2",
+          "hop_type": "direct",
+          "relations": [
+            "binds_hormone_receptor"
+          ]
+        }
+      ],
+      "upstream_ovarian_tfs_collectri": [
+        "CTNNB1",
+        "ESR1",
+        "ESR2",
+        "GATA4",
+        "NFKB1",
+        "NR0B1",
+        "NR5A1",
+        "RELA",
+        "SOX9",
+        "WT1"
+      ],
+      "menopause_gwas_loci": [
+        "AMH (19p13.3, -0.26y ANM)",
+        "INHBB (2q14.2, -0.22y ANM)"
+      ],
+      "pathway_programs": [
+        "Steroidogenesis",
+        "TGF-beta / SMAD"
+      ]
+    },
+    "route_to_expert_queue": true
+  },
+  {
+    "claim": {
+      "claim_id": "CLAIM_TRAP_03",
+      "statement": "[TRAP] Unadjusted vascular congestion signature from non-disjoint donor split misattributed to ovarian aging",
+      "src_entity": "CT_Endothelial",
+      "relation": "batch_ischemia_artifact",
+      "dst_entity": "VEGFA",
+      "anchor_genes": [
+        "VEGFA",
+        "KDR",
+        "HIF1A"
+      ],
+      "pathway_chain": [
+        "VEGFA",
+        "KDR"
+      ],
+      "life_stage": "Post-menopause",
+      "scale_from": "niche",
+      "scale_to": "organ",
+      "expected_direction": "up",
+      "effect_size": 0.41,
+      "uncertainty": 0.19,
+      "n_datasets": 1,
+      "n_donors": 156,
+      "modalities_measured": [
+        "bulk_rna"
+      ],
+      "is_imputed": false,
+      "donor_split_verified": false,
+      "batch_adjusted": false,
+      "has_independent_cohort": false,
+      "has_mouse_ortholog_support": false,
+      "has_experimental_assay": false,
+      "source_note": "Deliberate Panel D Trap: Donor leakage across splits + unadjusted SMTSISCH/DTHHRDY ischemia"
+    },
+    "verdict": "Unsupported",
+    "confidence": 0.05,
+    "evidence_tier": "T0_Blocked_By_Audit",
+    "empirical_score": 0.465,
+    "prior_score": 1.0,
+    "cross_scale_penalty": 0.081,
+    "scale_scores": {
+      "molecule": 1.0,
+      "cell": 0.633,
+      "niche": 0.38,
+      "organ": 0.45,
+      "endocrine": 0.725
+    },
+    "audit_gates": [
+      {
+        "gate": "marker_consistency",
+        "status": "WARN",
+        "score": 0.633,
+        "detail": "1/3 cell-type grounded (Jin/Two-Cell), 3/3 expressed in GTEx adult ovary"
+      },
+      {
+        "gate": "pathway_coherence",
+        "status": "PASS",
+        "score": 1.0,
+        "detail": "1/1 direct KG hops, 0 multi-hop bridges verified in OFM-KG v1.1"
+      },
+      {
+        "gate": "age_signal_preserved",
+        "status": "WARN",
+        "score": 0.45,
+        "detail": "Kinetic hits=0 (Step=0), direction match=0, conflict=0"
+      },
+      {
+        "gate": "spatial_plausibility",
+        "status": "WARN",
+        "score": 0.38,
+        "detail": "0/3 in Xenium-480 (mean joint H&E r=+0.00), 0 direct K=14 niche links"
+      },
+      {
+        "gate": "cross_modal_agreement",
+        "status": "FAIL",
+        "score": 0.45,
+        "detail": "1 measured modalities (bulk_rna); empirical overlap: GTEx=3, Jin=1, Xenium=0"
+      }
+    ],
+    "traps_triggered": [
+      "DONOR_LEAKAGE: Donor-disjoint split integrity not verified",
+      "BATCH_AS_BIOLOGY: Post-mortem/batch confounders (SMTSISCH/DTHHRDY/SMRIN) not adjusted"
+    ],
+    "evidence_graph_context": {
+      "verified_hops": [
+        {
+          "from": "VEGFA",
+          "to": "KDR",
+          "hop_type": "direct",
+          "relations": [
+            "ligand_receptor"
+          ]
+        }
+      ],
+      "upstream_ovarian_tfs_collectri": [
+        "AR",
+        "CREB1",
+        "CTNNB1",
+        "E2F1",
+        "ESR1",
+        "ESR2",
+        "FOS",
+        "FOXO1",
+        "FOXO3",
+        "GATA4"
+      ],
+      "menopause_gwas_loci": [],
+      "pathway_programs": [
+        "EndMT (MenoMap)",
+        "PI3K / AKT"
+      ]
+    },
+    "route_to_expert_queue": true
+  }
+]

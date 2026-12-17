@@ -1,0 +1,16 @@
+candidate_id,rank,hormone_id,hormone_name,candidate_receptor,gnn_score,in_xenium480,receptor_kinetic,is_anm_gwas,panel_e_tier
+NOVEL_HR_001,1,HORM_kisspeptin,Kisspeptin,RAMP1,0.997,False,—,False,T1_In_Silico_Hypothesis
+NOVEL_HR_002,2,HORM_gnrh,Gonadotropin releasing hormone,RAMP1,0.9968,False,—,False,T1_In_Silico_Hypothesis
+NOVEL_HR_003,3,HORM_gnrh,Gonadotropin releasing hormone,VIPR2,0.9959,False,Linear(+0.02),False,T1_In_Silico_Hypothesis
+NOVEL_HR_004,4,HORM_pg_d2,Prostaglandin D2,PTGER3,0.9936,True,—,False,T1_In_Silico_Hypothesis
+NOVEL_HR_005,5,HORM_kisspeptin,Kisspeptin,VIPR2,0.9927,False,Linear(+0.02),False,T1_In_Silico_Hypothesis
+NOVEL_HR_006,6,HORM_pg_F2alpha,Prostaglandin F2alpha,PTGER3,0.9925,True,—,False,T1_In_Silico_Hypothesis
+NOVEL_HR_007,7,HORM_estradiol_17beta,Estradiol (from androgens),PTGER2,0.9924,True,—,False,T1_In_Silico_Hypothesis
+NOVEL_HR_008,8,HORM_estrogens,Estrogens (from androgens),PTGER2,0.9922,True,—,False,T1_In_Silico_Hypothesis
+NOVEL_HR_009,9,HORM_amh,Anti-mullerian hormone,ACVR2B,0.9909,True,—,False,T1_In_Silico_Hypothesis
+NOVEL_HR_010,10,HORM_testosterone,Testosterone (from cholesterol),ESR2,0.9907,True,—,False,T1_In_Silico_Hypothesis
+NOVEL_HR_011,11,HORM_estradiol_17beta,Estradiol (from androgens),AR,0.99,True,—,False,T1_In_Silico_Hypothesis
+NOVEL_HR_012,12,HORM_lh,Luteinizing hormone,RAMP3,0.9899,False,—,False,T1_In_Silico_Hypothesis
+NOVEL_HR_013,13,HORM_estrogens,Estrogens (from androgens),AR,0.9898,True,—,False,T1_In_Silico_Hypothesis
+NOVEL_HR_014,14,HORM_testosterone,Testosterone (from cholesterol),GPER1,0.9896,True,—,False,T1_In_Silico_Hypothesis
+NOVEL_HR_015,15,HORM_aldosterone,Aldosterone (from cholesterol),ESR2,0.989,True,—,False,T1_In_Silico_Hypothesis

@@ -1,0 +1,26 @@
+candidate_id,rank,ligand,receptor,gnn_link_prob,rank_score,age_dynamic,expected_direction,shared_programs,n_shared_celltypes,both_in_xenium480,n_xenium480,n_npj_kinetic,n_menopause_step,n_anm_gwas,ligand_kinetic,receptor_kinetic,audit_verdict,audit_confidence,panel_e_tier,collectri_tfs,gwas_support
+NOVEL_LR_001,1,AMH,ACVR2A,0.956,1.356,Loss_at_Menopause,down,Steroidogenesis;TGFB_SMAD,7,True,2,2,1,1,Step(-1.09),Linear(-0.02),Supported,0.844,T2_Spatial_Colocalized,"ESR1, ESR2, GATA4, NFKB1","AMH (19p13.3, -0.26y ANM)"
+NOVEL_LR_002,2,INHBB,BMPR1B,0.9756,1.3456,Loss_at_Menopause,down,Steroidogenesis;TGFB_SMAD,5,True,2,1,1,1,Step(-1.20),—,Supported,0.827,T2_Spatial_Colocalized,CTNNB1,"INHBB (2q14.2, -0.22y ANM)"
+NOVEL_LR_003,3,INHBB,BMPR1A,0.9845,1.3345,Loss_at_Menopause,down,Steroidogenesis;TGFB_SMAD,0,False,1,2,1,1,Step(-1.20),Linear(-0.03),Supported,0.816,T1_In_Silico_Audited,"CTNNB1, SP1","INHBB (2q14.2, -0.22y ANM)"
+NOVEL_LR_004,4,AMH,ACVR2B,0.9637,1.3337,Loss_at_Menopause,down,Steroidogenesis;TGFB_SMAD,7,True,2,1,1,1,Step(-1.09),—,Supported,0.85,T2_Spatial_Colocalized,"ESR1, ESR2, GATA4, NFKB1","AMH (19p13.3, -0.26y ANM)"
+NOVEL_LR_005,5,INHBB,AMHR2,0.9564,1.3264,Loss_at_Menopause,down,Steroidogenesis;TGFB_SMAD,1,False,1,1,1,2,Step(-1.20),—,Supported,0.833,T1_In_Silico_Audited,"CTNNB1, NR5A1, TCF7L2, WT1","INHBB (2q14.2, -0.22y ANM); AMHR2 (12q13.13, -0.21y ANM)"
+NOVEL_LR_006,6,AMH,ACVR1B,0.9056,1.3256,Loss_at_Menopause,down,Steroidogenesis;TGFB_SMAD,0,False,1,2,2,1,Step(-1.09),Step(-1.12),Supported,0.84,T1_In_Silico_Audited,"ESR1, ESR2, GATA4, NFKB1","AMH (19p13.3, -0.26y ANM)"
+NOVEL_LR_007,7,GDF9,ACVR1,0.9725,1.2925,Loss_at_Menopause,down,Steroidogenesis;TGFB_SMAD,0,False,1,1,1,1,—,Step(-0.91),Supported,0.826,T1_In_Silico_Audited,,"GDF9 (5q31.1, -0.31y ANM)"
+NOVEL_LR_008,8,CDH5,ITGB1,0.9923,1.2823,Loss_at_Menopause,down,EndMT_Vascular,7,True,2,2,1,0,Linear(-0.03),Step(-1.12),Supported,0.847,T2_Spatial_Colocalized,"CTNNB1, HIF1A, JUN, LEF1",
+NOVEL_LR_009,9,DLL4,ITGB1,0.9903,1.2803,Loss_at_Menopause,down,EndMT_Vascular,7,True,2,2,1,0,Linear(-0.02),Step(-1.12),Supported,0.842,T2_Spatial_Colocalized,"CTNNB1, HIF1A, JUN, LEF1",
+NOVEL_LR_010,10,JAG1,ITGB1,0.9843,1.2743,Loss_at_Menopause,down,EndMT_Vascular,7,True,2,2,1,0,Linear(-0.03),Step(-1.12),Supported,0.846,T2_Spatial_Colocalized,"CTNNB1, JUN, LEF1, NFKB1",
+NOVEL_LR_011,11,ITGB1,CDH5,0.9781,1.2681,Loss_at_Menopause,down,EndMT_Vascular,7,True,2,2,1,0,Step(-1.12),Linear(-0.03),Supported,0.847,T2_Spatial_Colocalized,"CTNNB1, HIF1A, JUN, LEF1",
+NOVEL_LR_012,12,ITGB1,SDC1,0.9952,1.2552,Loss_at_Menopause,down,Collagen_Integrin_Fibrosis,7,True,2,1,1,0,Step(-1.12),—,Supported,0.836,T2_Spatial_Colocalized,"CTNNB1, HIF1A, JUN, LEF1",
+NOVEL_LR_013,13,ITGB1,CD44,0.9937,1.2537,Loss_at_Menopause,down,Collagen_Integrin_Fibrosis,7,True,2,1,1,0,Step(-1.12),—,Supported,0.836,T2_Spatial_Colocalized,"CEBPB, CTNNB1, ESR1, FOS",
+NOVEL_LR_014,14,BMP8B,ACVR1B,0.9805,1.2505,Loss_at_Menopause,down,Steroidogenesis;TGFB_SMAD,0,False,1,1,1,0,—,Step(-1.12),Supported,0.773,T1_In_Silico_Audited,,
+NOVEL_LR_015,15,BMP8A,ACVR1B,0.9804,1.2504,Loss_at_Menopause,down,Steroidogenesis;TGFB_SMAD,0,False,1,1,1,0,—,Step(-1.12),Supported,0.773,T1_In_Silico_Audited,,
+NOVEL_LR_016,16,C1QA,TNFRSF1B,0.9749,1.2349,Loss_at_Menopause,down,Senescence_SASP_Complement,0,False,0,2,2,0,Step(-0.93),Step(-1.25),Plausible,0.637,T1_In_Silico_Audited,"AR, FOS, FOXO3, JUN",
+NOVEL_LR_017,17,INSL3,FSHR,0.9856,1.2256,Loss_at_Menopause,down,Steroidogenesis,7,True,2,1,0,1,Linear(-0.02),—,Supported,0.804,T2_Spatial_Colocalized,"E2F1, GATA4, JUN, NR0B1","FSHR (2p16.3, -0.19y ANM)"
+NOVEL_LR_018,18,INSL3,ACVR1,0.9745,1.2145,Loss_at_Menopause,down,Steroidogenesis,0,False,1,2,1,0,Linear(-0.02),Step(-0.91),Supported,0.811,T1_In_Silico_Audited,NR5A1,
+NOVEL_LR_019,19,VWF,FLT4,0.9917,1.2117,Loss_at_Menopause,down,EndMT_Vascular,7,True,2,2,0,0,Linear(-0.03),Linear(-0.03),Supported,0.823,T2_Spatial_Colocalized,"NFKB1, NR2F2, RELA",
+NOVEL_LR_020,20,VWF,CDH5,0.9916,1.2116,Loss_at_Menopause,down,EndMT_Vascular,7,True,2,2,0,0,Linear(-0.03),Linear(-0.03),Supported,0.825,T2_Spatial_Colocalized,"HIF1A, NFKB1, RELA, SNAI1",
+NOVEL_LR_021,21,JAG1,CDH5,0.9905,1.2105,Loss_at_Menopause,down,EndMT_Vascular,7,True,2,2,0,0,Linear(-0.03),Linear(-0.03),Supported,0.824,T2_Spatial_Colocalized,"HIF1A, NFKB1, PPARG, RELA",
+NOVEL_LR_022,22,VWF,NOTCH1,0.9903,1.2103,Loss_at_Menopause,down,EndMT_Vascular,7,True,2,2,0,0,Linear(-0.03),Linear(-0.02),Supported,0.819,T2_Spatial_Colocalized,"AR, CTNNB1, ESR2, FOXO3",
+NOVEL_LR_023,23,ITGA9,ITGA1,0.9981,1.2081,Loss_at_Menopause,down,Collagen_Integrin_Fibrosis,0,False,1,1,1,0,Step(-1.14),—,Supported,0.811,T1_In_Silico_Audited,CTNNB1,
+NOVEL_LR_024,24,CDH5,JAG1,0.9872,1.2072,Loss_at_Menopause,down,EndMT_Vascular,7,True,2,2,0,0,Linear(-0.03),Linear(-0.03),Supported,0.824,T2_Spatial_Colocalized,"HIF1A, NFKB1, PPARG, RELA",
+NOVEL_LR_025,25,ITGA9,SDC1,0.9958,1.2058,Loss_at_Menopause,down,Collagen_Integrin_Fibrosis,0,False,1,1,1,0,Step(-1.14),—,Supported,0.773,T1_In_Silico_Audited,"HIF1A, NFKB1, PPARG, RELA",
